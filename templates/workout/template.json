@@ -1,0 +1,1477 @@
+{
+  "schema": "qikit.template/1",
+  "id": "workout",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "אימון היום",
+      "en": "Workout of the day",
+      "ar": "تمرين اليوم"
+    },
+    "category": "post",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "workout",
+      "fitness",
+      "gym",
+      "training",
+      "sport"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5000
+  },
+  "brand": {
+    "color": {
+      "primary": "#C6F432",
+      "bg": "#111315",
+      "card": "#1F2226",
+      "ink": "#F4F4F1",
+      "muted": "#8B8F95"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.bg",
+      "color.card",
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "title": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 30,
+      "default": {
+        "he": "אימון היום",
+        "en": "Today's workout",
+        "ar": "تمرين اليوم"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Title",
+        "ar": "العنوان"
+      }
+    },
+    "sub": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 50,
+      "default": {
+        "he": "20 דקות, בלי ציוד, בבית",
+        "en": "20 minutes, no gear, at home",
+        "ar": "20 دقيقة، بلا معدات، في البيت"
+      },
+      "label": {
+        "he": "שורת פירוט",
+        "en": "Detail line",
+        "ar": "سطر التفاصيل"
+      }
+    },
+    "ex1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 24,
+      "default": {
+        "he": "סקוואט",
+        "en": "Squats",
+        "ar": "سكوات"
+      },
+      "label": {
+        "he": "תרגיל 1",
+        "en": "Exercise 1",
+        "ar": "التمرين 1"
+      }
+    },
+    "reps1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 14,
+      "default": {
+        "he": "3 × 15",
+        "en": "3 × 15",
+        "ar": "3 × 15"
+      },
+      "label": {
+        "he": "סטים × חזרות 1",
+        "en": "Sets × reps 1",
+        "ar": "مجموعات × تكرارات 1"
+      }
+    },
+    "ex2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 24,
+      "default": {
+        "he": "שכיבות סמיכה",
+        "en": "Push-ups",
+        "ar": "تمارين الضغط"
+      },
+      "label": {
+        "he": "תרגיל 2",
+        "en": "Exercise 2",
+        "ar": "التمرين 2"
+      }
+    },
+    "reps2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 14,
+      "default": {
+        "he": "3 × 10",
+        "en": "3 × 10",
+        "ar": "3 × 10"
+      },
+      "label": {
+        "he": "סטים × חזרות 2",
+        "en": "Sets × reps 2",
+        "ar": "مجموعات × تكرارات 2"
+      }
+    },
+    "ex3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 24,
+      "default": {
+        "he": "פלאנק",
+        "en": "Plank",
+        "ar": "بلانك"
+      },
+      "label": {
+        "he": "תרגיל 3",
+        "en": "Exercise 3",
+        "ar": "التمرين 3"
+      }
+    },
+    "reps3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 14,
+      "default": {
+        "he": "3 × 40 שניות",
+        "en": "3 × 40s",
+        "ar": "3 × 40 ث"
+      },
+      "label": {
+        "he": "סטים × חזרות 3",
+        "en": "Sets × reps 3",
+        "ar": "مجموعات × تكرارات 3"
+      }
+    },
+    "ex4": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 24,
+      "default": {
+        "he": "לאנג'ים",
+        "en": "Lunges",
+        "ar": "الطعنات"
+      },
+      "label": {
+        "he": "תרגיל 4",
+        "en": "Exercise 4",
+        "ar": "التمرين 4"
+      }
+    },
+    "reps4": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 14,
+      "default": {
+        "he": "3 × 12",
+        "en": "3 × 12",
+        "ar": "3 × 12"
+      },
+      "label": {
+        "he": "סטים × חזרות 4",
+        "en": "Sets × reps 4",
+        "ar": "مجموعات × تكرارات 4"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 11,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 5.4,
+      "formats": {
+        "square": {
+          "size": 9,
+          "minSize": 4.6,
+          "frame": {
+            "start": 0.06,
+            "top": 0.06,
+            "w": 0.88,
+            "h": 0.11
+          }
+        },
+        "og": {
+          "size": 11,
+          "minSize": 5,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.04,
+            "top": 0.12,
+            "w": 0.36,
+            "h": 0.34
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 0,
+          "dur": 400
+        },
+        {
+          "preset": "slideIn",
+          "from": "start",
+          "at": 0,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.12,
+        "w": 0.88,
+        "h": 0.08
+      }
+    },
+    {
+      "id": "sub",
+      "type": "text",
+      "content": "{{sub}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "body",
+      "size": 4.6,
+      "weight": 600,
+      "color": "$color.primary",
+      "minSize": 2.6,
+      "formats": {
+        "square": {
+          "size": 4,
+          "frame": {
+            "start": 0.06,
+            "top": 0.18,
+            "w": 0.88,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 4.8,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.04,
+            "top": 0.48,
+            "w": 0.36,
+            "h": 0.16
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 350,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.205,
+        "w": 0.88,
+        "h": 0.035
+      }
+    },
+    {
+      "id": "track",
+      "type": "shape",
+      "shape": "line",
+      "mirror": true,
+      "stroke": {
+        "color": "$color.card",
+        "width": 1.4
+      },
+      "frame": {
+        "start": 0.06,
+        "top": 0.85,
+        "w": 0.88,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.905,
+            "w": 0.88,
+            "h": 0.001
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.04,
+            "top": 0.78,
+            "w": 0.34,
+            "h": 0.001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 300,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "timer",
+      "type": "shape",
+      "shape": "line",
+      "mirror": true,
+      "stroke": {
+        "color": "$color.primary",
+        "width": 1.4
+      },
+      "frame": {
+        "start": 0.06,
+        "top": 0.85,
+        "w": 0.88,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.905,
+            "w": 0.88,
+            "h": 0.001
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.04,
+            "top": 0.78,
+            "w": 0.34,
+            "h": 0.001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 600,
+          "dur": 4400,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "id": "card1",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 2.4,
+      "frame": {
+        "start": 0.06,
+        "top": 0.3,
+        "w": 0.88,
+        "h": 0.11
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.27,
+            "w": 0.88,
+            "h": 0.135
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.43,
+            "top": 0.08,
+            "w": 0.53,
+            "h": 0.18
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 900,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 900,
+          "dur": 450
+        }
+      ]
+    },
+    {
+      "id": "num1",
+      "type": "text",
+      "content": {
+        "he": "01",
+        "en": "01",
+        "ar": "01"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.1,
+            "top": 0.29500000000000004,
+            "w": 0.1,
+            "h": 0.085
+          }
+        },
+        "og": {
+          "size": 6,
+          "frame": {
+            "start": 0.455,
+            "top": 0.115,
+            "w": 0.06,
+            "h": 0.11
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1050,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1000,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.325,
+        "w": 0.12,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "ex1",
+      "type": "text",
+      "content": "{{ex1}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 5.8,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 5,
+          "minSize": 2.6,
+          "frame": {
+            "start": 0.22,
+            "top": 0.30500000000000005,
+            "w": 0.44,
+            "h": 0.065
+          }
+        },
+        "og": {
+          "size": 5.8,
+          "minSize": 2.8,
+          "frame": {
+            "start": 0.53,
+            "top": 0.12,
+            "w": 0.24,
+            "h": 0.1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1100,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1050,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.24,
+        "top": 0.32999999999999996,
+        "w": 0.42,
+        "h": 0.05
+      }
+    },
+    {
+      "id": "pill1",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "radius": 10,
+      "frame": {
+        "start": 0.68,
+        "top": 0.32999999999999996,
+        "w": 0.22,
+        "h": 0.05
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.68,
+            "top": 0.30000000000000004,
+            "w": 0.22,
+            "h": 0.075
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.79,
+            "top": 0.115,
+            "w": 0.15,
+            "h": 0.11
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 1250,
+          "dur": 350,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "reps1",
+      "type": "text",
+      "content": "{{reps1}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 4.4,
+      "weight": 900,
+      "color": "$color.bg",
+      "minSize": 2.4,
+      "formats": {
+        "square": {
+          "size": 3.8,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.6976,
+            "top": 0.30900000000000005,
+            "w": 0.1848,
+            "h": 0.056999999999999995
+          }
+        },
+        "og": {
+          "size": 4.6,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.802,
+            "top": 0.1282,
+            "w": 0.126,
+            "h": 0.08360000000000001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1350,
+          "dur": 250
+        }
+      ],
+      "frame": {
+        "start": 0.6976,
+        "top": 0.33599999999999997,
+        "w": 0.1848,
+        "h": 0.038000000000000006
+      }
+    },
+    {
+      "id": "card2",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 2.4,
+      "frame": {
+        "start": 0.06,
+        "top": 0.43,
+        "w": 0.88,
+        "h": 0.11
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.42500000000000004,
+            "w": 0.88,
+            "h": 0.135
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.43,
+            "top": 0.295,
+            "w": 0.53,
+            "h": 0.18
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1350,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1350,
+          "dur": 450
+        }
+      ]
+    },
+    {
+      "id": "num2",
+      "type": "text",
+      "content": {
+        "he": "02",
+        "en": "02",
+        "ar": "02"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.1,
+            "top": 0.45000000000000007,
+            "w": 0.1,
+            "h": 0.085
+          }
+        },
+        "og": {
+          "size": 6,
+          "frame": {
+            "start": 0.455,
+            "top": 0.32999999999999996,
+            "w": 0.06,
+            "h": 0.11
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1500,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1450,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.455,
+        "w": 0.12,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "ex2",
+      "type": "text",
+      "content": "{{ex2}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 5.8,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 5,
+          "minSize": 2.6,
+          "frame": {
+            "start": 0.22,
+            "top": 0.4600000000000001,
+            "w": 0.44,
+            "h": 0.065
+          }
+        },
+        "og": {
+          "size": 5.8,
+          "minSize": 2.8,
+          "frame": {
+            "start": 0.53,
+            "top": 0.33499999999999996,
+            "w": 0.24,
+            "h": 0.1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1550,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1500,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.24,
+        "top": 0.45999999999999996,
+        "w": 0.42,
+        "h": 0.05
+      }
+    },
+    {
+      "id": "pill2",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "radius": 10,
+      "frame": {
+        "start": 0.68,
+        "top": 0.45999999999999996,
+        "w": 0.22,
+        "h": 0.05
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.68,
+            "top": 0.45500000000000007,
+            "w": 0.22,
+            "h": 0.075
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.79,
+            "top": 0.32999999999999996,
+            "w": 0.15,
+            "h": 0.11
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 1700,
+          "dur": 350,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "reps2",
+      "type": "text",
+      "content": "{{reps2}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 4.4,
+      "weight": 900,
+      "color": "$color.bg",
+      "minSize": 2.4,
+      "formats": {
+        "square": {
+          "size": 3.8,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.6976,
+            "top": 0.4640000000000001,
+            "w": 0.1848,
+            "h": 0.056999999999999995
+          }
+        },
+        "og": {
+          "size": 4.6,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.802,
+            "top": 0.34319999999999995,
+            "w": 0.126,
+            "h": 0.08360000000000001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1800,
+          "dur": 250
+        }
+      ],
+      "frame": {
+        "start": 0.6976,
+        "top": 0.46599999999999997,
+        "w": 0.1848,
+        "h": 0.038000000000000006
+      }
+    },
+    {
+      "id": "card3",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 2.4,
+      "frame": {
+        "start": 0.06,
+        "top": 0.56,
+        "w": 0.88,
+        "h": 0.11
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.5800000000000001,
+            "w": 0.88,
+            "h": 0.135
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.43,
+            "top": 0.51,
+            "w": 0.53,
+            "h": 0.18
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1800,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1800,
+          "dur": 450
+        }
+      ]
+    },
+    {
+      "id": "num3",
+      "type": "text",
+      "content": {
+        "he": "03",
+        "en": "03",
+        "ar": "03"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.1,
+            "top": 0.6050000000000001,
+            "w": 0.1,
+            "h": 0.085
+          }
+        },
+        "og": {
+          "size": 6,
+          "frame": {
+            "start": 0.455,
+            "top": 0.545,
+            "w": 0.06,
+            "h": 0.11
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1950,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1900,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.5850000000000001,
+        "w": 0.12,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "ex3",
+      "type": "text",
+      "content": "{{ex3}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 5.8,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 5,
+          "minSize": 2.6,
+          "frame": {
+            "start": 0.22,
+            "top": 0.6150000000000001,
+            "w": 0.44,
+            "h": 0.065
+          }
+        },
+        "og": {
+          "size": 5.8,
+          "minSize": 2.8,
+          "frame": {
+            "start": 0.53,
+            "top": 0.55,
+            "w": 0.24,
+            "h": 0.1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2000,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1950,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.24,
+        "top": 0.5900000000000001,
+        "w": 0.42,
+        "h": 0.05
+      }
+    },
+    {
+      "id": "pill3",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "radius": 10,
+      "frame": {
+        "start": 0.68,
+        "top": 0.5900000000000001,
+        "w": 0.22,
+        "h": 0.05
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.68,
+            "top": 0.6100000000000001,
+            "w": 0.22,
+            "h": 0.075
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.79,
+            "top": 0.545,
+            "w": 0.15,
+            "h": 0.11
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2150,
+          "dur": 350,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "reps3",
+      "type": "text",
+      "content": "{{reps3}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 4.4,
+      "weight": 900,
+      "color": "$color.bg",
+      "minSize": 2.4,
+      "formats": {
+        "square": {
+          "size": 3.8,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.6976,
+            "top": 0.6190000000000001,
+            "w": 0.1848,
+            "h": 0.056999999999999995
+          }
+        },
+        "og": {
+          "size": 4.6,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.802,
+            "top": 0.5582,
+            "w": 0.126,
+            "h": 0.08360000000000001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2250,
+          "dur": 250
+        }
+      ],
+      "frame": {
+        "start": 0.6976,
+        "top": 0.5960000000000001,
+        "w": 0.1848,
+        "h": 0.038000000000000006
+      }
+    },
+    {
+      "id": "card4",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 2.4,
+      "frame": {
+        "start": 0.06,
+        "top": 0.69,
+        "w": 0.88,
+        "h": 0.11
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.735,
+            "w": 0.88,
+            "h": 0.135
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.43,
+            "top": 0.725,
+            "w": 0.53,
+            "h": 0.18
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2250,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 2250,
+          "dur": 450
+        }
+      ]
+    },
+    {
+      "id": "num4",
+      "type": "text",
+      "content": {
+        "he": "04",
+        "en": "04",
+        "ar": "04"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.1,
+            "top": 0.76,
+            "w": 0.1,
+            "h": 0.085
+          }
+        },
+        "og": {
+          "size": 6,
+          "frame": {
+            "start": 0.455,
+            "top": 0.76,
+            "w": 0.06,
+            "h": 0.11
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2400,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 2350,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.715,
+        "w": 0.12,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "ex4",
+      "type": "text",
+      "content": "{{ex4}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 5.8,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 5,
+          "minSize": 2.6,
+          "frame": {
+            "start": 0.22,
+            "top": 0.77,
+            "w": 0.44,
+            "h": 0.065
+          }
+        },
+        "og": {
+          "size": 5.8,
+          "minSize": 2.8,
+          "frame": {
+            "start": 0.53,
+            "top": 0.765,
+            "w": 0.24,
+            "h": 0.1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2450,
+          "dur": 300
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 2400,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.24,
+        "top": 0.72,
+        "w": 0.42,
+        "h": 0.05
+      }
+    },
+    {
+      "id": "pill4",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "radius": 10,
+      "frame": {
+        "start": 0.68,
+        "top": 0.72,
+        "w": 0.22,
+        "h": 0.05
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.68,
+            "top": 0.765,
+            "w": 0.22,
+            "h": 0.075
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.79,
+            "top": 0.76,
+            "w": 0.15,
+            "h": 0.11
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2600,
+          "dur": 350,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "reps4",
+      "type": "text",
+      "content": "{{reps4}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 4.4,
+      "weight": 900,
+      "color": "$color.bg",
+      "minSize": 2.4,
+      "formats": {
+        "square": {
+          "size": 3.8,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.6976,
+            "top": 0.774,
+            "w": 0.1848,
+            "h": 0.056999999999999995
+          }
+        },
+        "og": {
+          "size": 4.6,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.802,
+            "top": 0.7732,
+            "w": 0.126,
+            "h": 0.08360000000000001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2700,
+          "dur": 250
+        }
+      ],
+      "frame": {
+        "start": 0.6976,
+        "top": 0.726,
+        "w": 0.1848,
+        "h": 0.038000000000000006
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.9,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.04,
+            "top": 0.88,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

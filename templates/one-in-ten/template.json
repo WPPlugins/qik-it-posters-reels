@@ -1,0 +1,2449 @@
+{
+  "schema": "qikit.template/1",
+  "id": "one-in-ten",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "אחד מתוך עשרה",
+      "en": "One in ten",
+      "ar": "واحد من عشرة"
+    },
+    "category": "data",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "statistic",
+      "ratio",
+      "people",
+      "infographic",
+      "data"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5000
+  },
+  "brand": {
+    "color": {
+      "primary": "#3D5AFE",
+      "bg": "#F7F6F2",
+      "off": "#D9D6CF",
+      "ink": "#16171A",
+      "muted": "#77746E"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.off",
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "count": {
+      "type": "choice",
+      "source": "manual",
+      "default": "n3",
+      "label": {
+        "he": "כמה מתוך 10",
+        "en": "How many out of 10",
+        "ar": "كم من 10"
+      },
+      "options": {
+        "n1": {
+          "he": "1 מתוך 10",
+          "en": "1 out of 10",
+          "ar": "1 من 10"
+        },
+        "n2": {
+          "he": "2 מתוך 10",
+          "en": "2 out of 10",
+          "ar": "2 من 10"
+        },
+        "n3": {
+          "he": "3 מתוך 10",
+          "en": "3 out of 10",
+          "ar": "3 من 10"
+        },
+        "n4": {
+          "he": "4 מתוך 10",
+          "en": "4 out of 10",
+          "ar": "4 من 10"
+        },
+        "n5": {
+          "he": "5 מתוך 10",
+          "en": "5 out of 10",
+          "ar": "5 من 10"
+        },
+        "n6": {
+          "he": "6 מתוך 10",
+          "en": "6 out of 10",
+          "ar": "6 من 10"
+        },
+        "n7": {
+          "he": "7 מתוך 10",
+          "en": "7 out of 10",
+          "ar": "7 من 10"
+        },
+        "n8": {
+          "he": "8 מתוך 10",
+          "en": "8 out of 10",
+          "ar": "8 من 10"
+        },
+        "n9": {
+          "he": "9 מתוך 10",
+          "en": "9 out of 10",
+          "ar": "9 من 10"
+        }
+      }
+    },
+    "sentence": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 80,
+      "default": {
+        "he": "מהלקוחות שלנו מזמינים שוב בתוך חודש.",
+        "en": "of our customers order again within a month.",
+        "ar": "من عملائنا يطلبون مرة أخرى خلال شهر."
+      },
+      "label": {
+        "he": "המשפט",
+        "en": "The sentence",
+        "ar": "الجملة"
+      }
+    },
+    "source": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 50,
+      "optional": true,
+      "default": {
+        "he": "מתוך סקר הלקוחות שלנו, 2026",
+        "en": "From our 2026 customer survey",
+        "ar": "من استطلاع عملائنا 2026"
+      },
+      "label": {
+        "he": "מקור הנתון (לא חובה)",
+        "en": "Source of the figure (optional)",
+        "ar": "مصدر الرقم (اختياري)"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "people",
+      "type": "group",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "p1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 200,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 270,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.415,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 340,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.615,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 410,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.815,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 480,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.015,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 550,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.215,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 620,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.415,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 690,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.615,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 760,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.off",
+          "frame": {
+            "start": 0.815,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 830,
+              "dur": 350
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hi1",
+      "type": "group",
+      "visibleIf": "count=n1",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi1_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat1",
+      "type": "text",
+      "content": {
+        "he": "1 מתוך 10",
+        "en": "1 out of 10",
+        "ar": "1 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n1",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 420
+        },
+        {
+          "preset": "pulse",
+          "at": 1820,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "hi2",
+      "type": "group",
+      "visibleIf": "count=n2",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi2_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi2_2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1520,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat2",
+      "type": "text",
+      "content": {
+        "he": "2 מתוך 10",
+        "en": "2 out of 10",
+        "ar": "2 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n2",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 640
+        },
+        {
+          "preset": "pulse",
+          "at": 2040,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "hi3",
+      "type": "group",
+      "visibleIf": "count=n3",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi3_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi3_2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1520,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi3_3",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1740,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat3",
+      "type": "text",
+      "content": {
+        "he": "3 מתוך 10",
+        "en": "3 out of 10",
+        "ar": "3 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n3",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 860
+        },
+        {
+          "preset": "pulse",
+          "at": 2260,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "hi4",
+      "type": "group",
+      "visibleIf": "count=n4",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi4_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi4_2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1520,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi4_3",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1740,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi4_4",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.615,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1960,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat4",
+      "type": "text",
+      "content": {
+        "he": "4 מתוך 10",
+        "en": "4 out of 10",
+        "ar": "4 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n4",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 1080
+        },
+        {
+          "preset": "pulse",
+          "at": 2480,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "hi5",
+      "type": "group",
+      "visibleIf": "count=n5",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi5_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi5_2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1520,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi5_3",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1740,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi5_4",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.615,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1960,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi5_5",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.815,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2180,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat5",
+      "type": "text",
+      "content": {
+        "he": "5 מתוך 10",
+        "en": "5 out of 10",
+        "ar": "5 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n5",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 1300
+        },
+        {
+          "preset": "pulse",
+          "at": 2700,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "hi6",
+      "type": "group",
+      "visibleIf": "count=n6",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi6_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi6_2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1520,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi6_3",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1740,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi6_4",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.615,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1960,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi6_5",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.815,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2180,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi6_6",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2400,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat6",
+      "type": "text",
+      "content": {
+        "he": "6 מתוך 10",
+        "en": "6 out of 10",
+        "ar": "6 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n6",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 1520
+        },
+        {
+          "preset": "pulse",
+          "at": 2920,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "hi7",
+      "type": "group",
+      "visibleIf": "count=n7",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi7_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi7_2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1520,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi7_3",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1740,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi7_4",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.615,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1960,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi7_5",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.815,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2180,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi7_6",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2400,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi7_7",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2620,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat7",
+      "type": "text",
+      "content": {
+        "he": "7 מתוך 10",
+        "en": "7 out of 10",
+        "ar": "7 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n7",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 1740
+        },
+        {
+          "preset": "pulse",
+          "at": 3140,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "hi8",
+      "type": "group",
+      "visibleIf": "count=n8",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi8_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi8_2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1520,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi8_3",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1740,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi8_4",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.615,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1960,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi8_5",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.815,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2180,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi8_6",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2400,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi8_7",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2620,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi8_8",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2840,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat8",
+      "type": "text",
+      "content": {
+        "he": "8 מתוך 10",
+        "en": "8 out of 10",
+        "ar": "8 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n8",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 1960
+        },
+        {
+          "preset": "pulse",
+          "at": 3360,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "hi9",
+      "type": "group",
+      "visibleIf": "count=n9",
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.3024
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.15,
+            "top": 0.21,
+            "w": 0.7,
+            "h": 0.448
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.2,
+            "w": 0.44,
+            "h": 0.5364
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "hi9_1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1300,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi9_2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1520,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi9_3",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1740,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi9_4",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.615,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1960,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi9_5",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.815,
+            "top": 0.03,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2180,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi9_6",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.015,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2400,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi9_7",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.215,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2620,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi9_8",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.415,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2840,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        },
+        {
+          "id": "hi9_9",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.32 0.19 A0.18 0.1125 0 1 1 0.68 0.19 A0.18 0.1125 0 1 1 0.32 0.19 Z M0.1 0.94 L0.1 0.6 A0.4 0.22 0 0 1 0.9 0.6 L0.9 0.94 Z",
+          "mirror": false,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.615,
+            "top": 0.53,
+            "w": 0.17,
+            "h": 0.44
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 3060,
+              "dur": 380,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stat9",
+      "type": "text",
+      "content": {
+        "he": "9 מתוך 10",
+        "en": "9 out of 10",
+        "ar": "9 من 10"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "count=n9",
+      "font": "heading",
+      "size": 15,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 7,
+      "formats": {
+        "square": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.14,
+            "w": 0.42,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 250
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 2180
+        },
+        {
+          "preset": "pulse",
+          "at": 3580,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "sentence",
+      "type": "text",
+      "content": "{{sentence}}",
+      "fit": "shrink",
+      "maxLines": 3,
+      "align": "center",
+      "font": "heading",
+      "size": 6.4,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 3.4,
+      "formats": {
+        "square": {
+          "size": 5.8,
+          "minSize": 3,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.06,
+            "top": 0.69,
+            "w": 0.88,
+            "h": 0.16
+          }
+        },
+        "og": {
+          "size": 6.2,
+          "minSize": 3.2,
+          "maxLines": 3,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.41,
+            "w": 0.42,
+            "h": 0.33
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 3500,
+          "dur": 800
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.65,
+        "w": 0.84,
+        "h": 0.13
+      }
+    },
+    {
+      "id": "source",
+      "type": "text",
+      "content": "{{source}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "visibleIf": "source",
+      "font": "body",
+      "size": 3.4,
+      "weight": 400,
+      "color": "$color.muted",
+      "minSize": 2.2,
+      "formats": {
+        "square": {
+          "size": 3,
+          "frame": {
+            "start": 0.1,
+            "top": 0.86,
+            "w": 0.8,
+            "h": 0.04
+          }
+        },
+        "og": {
+          "size": 3.4,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.77,
+            "w": 0.42,
+            "h": 0.06
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 4300,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.8,
+        "w": 0.8,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.54,
+            "top": 0.9,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

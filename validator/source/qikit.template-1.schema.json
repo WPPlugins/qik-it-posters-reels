@@ -1,0 +1,611 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qik-it.com/schema/qikit.template-1.schema.json",
+  "title": "QIK-IT template, spec version 1",
+  "description": "Structural contract for qikit.template/1. Cross-reference rules (field refs exist, asset refs exist, font roles cover latin+hebrew+arabic, unique layer ids, 200KB limit, SVG content) are checked in code, not here.",
+  "type": "object",
+  "required": ["schema", "id", "version", "meta", "canvas", "timeline", "brand", "fields", "assets", "layers"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "qikit.template/1" },
+    "id": { "$ref": "#/$defs/slug" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "minEngine": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "meta": { "$ref": "#/$defs/meta" },
+    "canvas": { "$ref": "#/$defs/canvas" },
+    "timeline": { "$ref": "#/$defs/timeline" },
+    "brand": { "$ref": "#/$defs/brand" },
+    "fields": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/field" }
+    },
+    "assets": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9_]+$" },
+      "additionalProperties": { "$ref": "#/$defs/asset" }
+    },
+    "layers": { "type": "array", "items": { "$ref": "#/$defs/layer" } }
+  },
+
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]*$" },
+    "unit01": { "type": "number", "minimum": 0, "maximum": 1 },
+    "u": { "type": "number", "minimum": 0 },
+    "ms": { "type": "integer", "minimum": 0 },
+    "assetRef": { "type": "string", "pattern": "^assets\\.[a-z0-9_]+$" },
+    "fieldRef": { "type": "string", "pattern": "^\\{\\{(item\\.)?[a-z][a-zA-Z0-9_]*\\}\\}$" },
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$" },
+    "color": {
+      "type": "string",
+      "pattern": "^(\\$color\\.[a-z][a-zA-Z0-9]*|#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?)$"
+    },
+    "safeText": {
+      "description": "Fixed text. No URL schemes, no markup that could run.",
+      "type": "string",
+      "not": { "pattern": "([Hh][Tt][Tt][Pp][Ss]?:|[Jj][Aa][Vv][Aa][Ss][Cc][Rr][Ii][Pp][Tt]:|[Dd][Aa][Tt][Aa]:|<\\s*[Ss][Cc][Rr][Ii][Pp][Tt])" }
+    },
+    "locText": {
+      "description": "One string, or an object by language code. Engine picks site language, then en, then the first.",
+      "oneOf": [
+        { "$ref": "#/$defs/safeText" },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z]{2}$" },
+          "additionalProperties": { "$ref": "#/$defs/safeText" }
+        }
+      ]
+    },
+    "ease": {
+      "enum": [
+        "linear",
+        "inQuad", "outQuad", "inOutQuad",
+        "inCubic", "outCubic", "inOutCubic",
+        "inSine", "outSine", "inOutSine",
+        "inBack", "outBack", "inOutBack",
+        "outElastic", "outBounce"
+      ]
+    },
+
+    "meta": {
+      "type": "object",
+      "required": ["name", "category", "tier", "usage"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/locText" },
+        "category": { "$ref": "#/$defs/slug" },
+        "pack": { "$ref": "#/$defs/slug" },
+        "tier": { "enum": ["free", "pro"] },
+        "usage": { "enum": ["organic", "ads"] },
+        "tags": { "type": "array", "items": { "$ref": "#/$defs/slug" }, "uniqueItems": true },
+        "preview": { "$ref": "#/$defs/assetRef" }
+      }
+    },
+
+    "canvas": {
+      "type": "object",
+      "required": ["formats", "default", "background"],
+      "additionalProperties": false,
+      "properties": {
+        "formats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/format" },
+          "contains": { "type": "object", "properties": { "id": { "const": "og" } }, "required": ["id"] }
+        },
+        "default": { "enum": ["story", "square", "og", "carousel"] },
+        "background": {
+          "type": "object",
+          "required": ["fill"],
+          "additionalProperties": false,
+          "properties": { "fill": { "$ref": "#/$defs/paint" } }
+        }
+      }
+    },
+    "format": {
+      "type": "object",
+      "required": ["id", "w", "h", "safe"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "enum": ["story", "square", "og", "carousel"] },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 },
+        "slides": { "description": "carousel only: number of images; w x h is one image, the canvas is slides*w wide.", "type": "integer", "minimum": 2, "maximum": 10 },
+        "safe": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 0.5 },
+            { "type": "number", "minimum": 0, "maximum": 0.5 }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+
+    "timeline": {
+      "type": "object",
+      "required": ["duration", "fps", "poster"],
+      "additionalProperties": false,
+      "properties": {
+        "duration": { "$ref": "#/$defs/ms" },
+        "fps": { "const": 30 },
+        "poster": { "$ref": "#/$defs/ms" },
+        "loop": { "type": "boolean" },
+        "scenes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/scene" } }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": ["id", "duration", "layers"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/name" },
+        "duration": { "$ref": "#/$defs/ms" },
+        "transition": { "enum": ["cut", "fade", "slide"] },
+        "transitionDur": { "$ref": "#/$defs/ms" },
+        "layers": { "type": "array", "items": { "$ref": "#/$defs/layer" } }
+      }
+    },
+
+    "brand": {
+      "type": "object",
+      "required": ["color", "font"],
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-zA-Z0-9]*$" },
+          "additionalProperties": { "$ref": "#/$defs/hex" }
+        },
+        "font": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "heading": { "$ref": "#/$defs/fontRole" },
+            "body": { "$ref": "#/$defs/fontRole" },
+            "mono": { "$ref": "#/$defs/fontRole" }
+          }
+        },
+        "logo": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/assetRef" }] },
+        "locked": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^(color\\.[a-z][a-zA-Z0-9]*|font\\.(heading|body|mono)|logo)$" }
+        }
+      }
+    },
+    "fontRole": {
+      "description": "Assets in priority order. Per character, the first font whose scripts cover it wins.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/assetRef" }
+    },
+
+    "field": {
+      "type": "object",
+      "required": ["type", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["text", "longtext", "image", "color", "number", "list", "choice"] },
+        "source": {
+          "type": "string",
+          "pattern": "^(post\\.(title|excerpt|featured_image|url|headings)|site\\.(name|logo|season|last_month|month_posts|month_products|month_comments)|product\\.(price|regular_price|image|sale_end|sale_days_left|sale_last_day)|shop\\.top[1-3]_(name|image)|ai\\.[a-z][a-zA-Z0-9_]*|manual)$"
+        },
+        "label": { "$ref": "#/$defs/locText" },
+        "default": {},
+        "optional": { "type": "boolean" },
+        "maxChars": { "type": "integer", "minimum": 1 },
+        "options": {
+          "description": "choice: the allowed values (keys) and their labels for the editor. The value itself is never drawn.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+          "additionalProperties": { "$ref": "#/$defs/locText" }
+        },
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 1 },
+        "item": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(text|longtext|image|color|number|enum:[a-z0-9_]+(\\|[a-z0-9_]+)*)$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "description": "Every field has a default, unless it is optional.",
+          "if": { "properties": { "optional": { "const": true } }, "required": ["optional"] },
+          "else": { "required": ["default"] }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["text", "longtext"] } } },
+          "then": { "properties": { "default": { "$ref": "#/$defs/locText" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "image" } } },
+          "then": { "properties": { "default": { "$ref": "#/$defs/assetRef" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "color" } } },
+          "then": { "properties": { "default": { "$ref": "#/$defs/color" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "number" } } },
+          "then": { "properties": { "default": { "type": "number" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "list" } } },
+          "then": {
+            "required": ["item"],
+            "properties": { "default": { "type": "array", "items": { "type": "object" } } }
+          },
+          "else": { "not": { "required": ["item"] } }
+        },
+        {
+          "description": "choice needs options; its default is one option key (the validator checks which) or empty.",
+          "if": { "properties": { "type": { "const": "choice" } } },
+          "then": { "required": ["options"], "properties": { "default": { "type": "string" } } },
+          "else": { "not": { "required": ["options"] } }
+        }
+      ]
+    },
+
+    "asset": {
+      "type": "object",
+      "required": ["type", "file", "license", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["font", "svg", "image"] },
+        "file": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "license": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["own", "free"] },
+        "scripts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["latin", "hebrew", "arabic"] }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "font" } } },
+          "then": { "required": ["scripts"], "properties": { "file": { "pattern": "\\.woff2$" } } },
+          "else": { "not": { "required": ["scripts"] } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "svg" } } },
+          "then": { "properties": { "file": { "pattern": "\\.svg$" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "image" } } },
+          "then": { "properties": { "file": { "pattern": "\\.(png|jpe?g|webp)$" } } }
+        }
+      ]
+    },
+
+    "paint": {
+      "oneOf": [
+        { "$ref": "#/$defs/color" },
+        {
+          "type": "object",
+          "required": ["gradient", "stops"],
+          "additionalProperties": false,
+          "properties": {
+            "gradient": { "enum": ["linear", "radial"] },
+            "angle": { "type": "number" },
+            "stops": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "array",
+                "prefixItems": [{ "$ref": "#/$defs/unit01" }, { "$ref": "#/$defs/color" }],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": { "$ref": "#/$defs/unit01" },
+        "top": { "$ref": "#/$defs/unit01" },
+        "w": { "$ref": "#/$defs/unit01" },
+        "h": { "$ref": "#/$defs/unit01" }
+      }
+    },
+    "align": { "enum": ["start", "center", "end"] },
+
+    "formatOverride": {
+      "description": "Merged key by key over the layer for one format.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frame": { "$ref": "#/$defs/frame" },
+        "anchor": { "$ref": "#/$defs/layerBase/properties/anchor" },
+        "rotation": { "type": "number" },
+        "opacity": { "$ref": "#/$defs/unit01" },
+        "align": { "$ref": "#/$defs/align" },
+        "size": { "$ref": "#/$defs/u" },
+        "minSize": { "$ref": "#/$defs/u" },
+        "maxLines": { "type": "integer", "minimum": 1 },
+        "focus": { "$ref": "#/$defs/image/properties/focus" },
+        "layout": { "$ref": "#/$defs/group/properties/layout" },
+        "gap": { "$ref": "#/$defs/u" },
+        "visible": { "type": "boolean" }
+      }
+    },
+
+    "layerBase": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" },
+        "type": { "enum": ["text", "image", "shape", "group"] },
+        "frame": {
+          "description": "Omitted: fills the parent (the canvas, or the group frame).",
+          "allOf": [{ "$ref": "#/$defs/frame" }, { "required": ["start", "top", "w", "h"] }]
+        },
+        "anchor": {
+          "type": "array",
+          "prefixItems": [{ "$ref": "#/$defs/align" }, { "$ref": "#/$defs/align" }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "rotation": { "type": "number" },
+        "opacity": { "$ref": "#/$defs/unit01" },
+        "mirror": { "type": "boolean" },
+        "formats": {
+          "type": "object",
+          "propertyNames": { "enum": ["story", "square", "og", "carousel"] },
+          "additionalProperties": { "$ref": "#/$defs/formatOverride" }
+        },
+        "visibleIf": {
+          "description": "Field name: shown only when the field is filled. Prefix ! for: only when empty. name=value: only when the field equals value (a choice key); !name=value: only when it does not.",
+          "type": "string",
+          "pattern": "^!?(item\\.)?[a-z][a-zA-Z0-9_]*(=[a-z0-9]+(_[a-z0-9]+)*)?$"
+        },
+        "role": { "enum": ["badge", "logo"] },
+        "animations": { "type": "array", "items": { "$ref": "#/$defs/animation" } }
+      }
+    },
+
+    "layer": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "enum": ["text", "image", "shape", "group"] } },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "text" } } }, "then": { "$ref": "#/$defs/text" } },
+        { "if": { "properties": { "type": { "const": "image" } } }, "then": { "$ref": "#/$defs/image" } },
+        { "if": { "properties": { "type": { "const": "shape" } } }, "then": { "$ref": "#/$defs/shape" } },
+        { "if": { "properties": { "type": { "const": "group" } } }, "then": { "$ref": "#/$defs/group" } }
+      ]
+    },
+
+    "text": {
+      "allOf": [{ "$ref": "#/$defs/layerBase" }],
+      "required": ["content", "font", "size", "color"],
+      "properties": {
+        "content": { "$ref": "#/$defs/locText" },
+        "font": { "enum": ["heading", "body", "mono"] },
+        "size": { "$ref": "#/$defs/u" },
+        "weight": { "type": "integer", "minimum": 100, "maximum": 900, "multipleOf": 100 },
+        "lineHeight": { "type": "number", "minimum": 0 },
+        "letterSpacing": { "type": "number" },
+        "color": { "$ref": "#/$defs/color" },
+        "align": { "$ref": "#/$defs/align" },
+        "fit": { "enum": ["shrink", "clip", "ellipsis"] },
+        "minSize": { "$ref": "#/$defs/u" },
+        "maxLines": { "type": "integer", "minimum": 1 },
+        "highlight": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": { "$ref": "#/$defs/color" },
+            "fill": { "$ref": "#/$defs/paint" }
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+
+    "image": {
+      "allOf": [{ "$ref": "#/$defs/layerBase" }],
+      "required": ["src"],
+      "properties": {
+        "src": { "oneOf": [{ "$ref": "#/$defs/fieldRef" }, { "$ref": "#/$defs/assetRef" }] },
+        "fit": { "enum": ["cover", "contain"] },
+        "focus": {
+          "type": "array",
+          "prefixItems": [{ "$ref": "#/$defs/unit01" }, { "$ref": "#/$defs/unit01" }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "radius": { "$ref": "#/$defs/u" },
+        "mask": { "oneOf": [{ "enum": ["ellipse"] }, { "$ref": "#/$defs/assetRef" }] },
+        "filter": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "grayscale": { "type": "boolean" },
+            "blur": { "$ref": "#/$defs/u" },
+            "darken": { "$ref": "#/$defs/unit01" },
+            "tint": { "$ref": "#/$defs/color" }
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+
+    "shape": {
+      "allOf": [
+        { "$ref": "#/$defs/layerBase" },
+        {
+          "if": { "properties": { "shape": { "const": "path" } } },
+          "then": {
+            "oneOf": [
+              { "required": ["d"], "not": { "required": ["src"] } },
+              { "required": ["src"], "not": { "required": ["d"] } }
+            ]
+          },
+          "else": { "not": { "anyOf": [{ "required": ["d"] }, { "required": ["src"] }] } }
+        }
+      ],
+      "required": ["shape"],
+      "properties": {
+        "shape": { "enum": ["rect", "ellipse", "line", "path"] },
+        "d": { "type": "string", "pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9eE.,\\s-]+$" },
+        "src": { "$ref": "#/$defs/assetRef" },
+        "fill": { "$ref": "#/$defs/paint" },
+        "stroke": {
+          "type": "object",
+          "required": ["color", "width"],
+          "additionalProperties": false,
+          "properties": {
+            "color": { "$ref": "#/$defs/color" },
+            "width": { "$ref": "#/$defs/u" },
+            "dash": { "type": "array", "items": { "$ref": "#/$defs/u" } }
+          }
+        },
+        "radius": { "$ref": "#/$defs/u" },
+        "extent": {
+          "description": "Part of the stroke that is drawn: 0..1, or one field ({{name}}) whose first number is a percent.",
+          "oneOf": [
+            { "$ref": "#/$defs/unit01" },
+            { "type": "string", "pattern": "^\\{\\{(item\\.)?[a-z][a-zA-Z0-9_]*\\}\\}$" }
+          ]
+        },
+        "turn": {
+          "description": "Turns the shape (around its box centre, added to rotation) by from + (to - from) x value: value 0..1, or one field ({{name}}) whose first number is a percent. A drawIn on this layer turns it from `from` instead of drawing the stroke.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "from", "to"],
+          "properties": {
+            "value": {
+              "oneOf": [
+                { "$ref": "#/$defs/unit01" },
+                { "type": "string", "pattern": "^\\{\\{(item\\.)?[a-z][a-zA-Z0-9_]*\\}\\}$" }
+              ]
+            },
+            "from": { "type": "number", "minimum": -360, "maximum": 360 },
+            "to": { "type": "number", "minimum": -360, "maximum": 360 }
+          }
+        },
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": { "$ref": "#/$defs/color" },
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "blur": { "$ref": "#/$defs/u" }
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+
+    "group": {
+      "allOf": [
+        { "$ref": "#/$defs/layerBase" },
+        { "anyOf": [{ "required": ["children"] }, { "required": ["variants"] }] },
+        {
+          "if": { "required": ["variants"] },
+          "then": { "required": ["repeat"] }
+        }
+      ],
+      "properties": {
+        "children": { "type": "array", "items": { "$ref": "#/$defs/layer" } },
+        "layout": { "enum": ["none", "stack", "row"] },
+        "gap": { "$ref": "#/$defs/u" },
+        "repeat": {
+          "description": "List field name. Children are repeated per item; inside them {{item.key}} reads the item.",
+          "$ref": "#/$defs/name"
+        },
+        "variants": {
+          "description": "Per item, the children list of the case matching item[by].",
+          "type": "object",
+          "required": ["by", "cases"],
+          "additionalProperties": false,
+          "properties": {
+            "by": { "$ref": "#/$defs/name" },
+            "cases": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": { "pattern": "^[a-z0-9_]+$" },
+              "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/layer" } }
+            }
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+
+    "animation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["preset", "at", "dur"],
+          "additionalProperties": false,
+          "properties": {
+            "preset": {
+              "enum": [
+                "fadeIn", "slideIn", "scaleIn", "popIn", "maskReveal", "drawIn",
+                "typewriter", "wordByWord", "letterByLetter", "counter",
+                "pulse", "shake", "zoomPunch", "glitch", "highlightSweep",
+                "fadeOut", "slideOut", "scaleOut",
+                "float", "kenBurns", "scrollFeed"
+              ]
+            },
+            "at": { "$ref": "#/$defs/ms" },
+            "dur": { "$ref": "#/$defs/ms" },
+            "ease": { "$ref": "#/$defs/ease" },
+            "from": { "enum": ["start", "end", "top", "bottom"] },
+            "repeat": { "type": "integer", "minimum": 1 },
+            "stagger": { "$ref": "#/$defs/ms" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["keyframes"],
+          "additionalProperties": false,
+          "properties": {
+            "keyframes": {
+              "type": "object",
+              "required": ["prop", "values"],
+              "additionalProperties": false,
+              "properties": {
+                "prop": { "enum": ["x", "y", "scale", "rotation", "opacity", "color", "progress"] },
+                "values": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      { "$ref": "#/$defs/ms" },
+                      { "oneOf": [{ "type": "number" }, { "$ref": "#/$defs/color" }] }
+                    ],
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "ease": { "$ref": "#/$defs/ease" }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

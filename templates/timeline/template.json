@@ -1,0 +1,1009 @@
+{
+  "schema": "qikit.template/1",
+  "id": "timeline",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "ציר זמן",
+      "en": "Timeline",
+      "ar": "خط زمني"
+    },
+    "category": "structure",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "timeline",
+      "story",
+      "history",
+      "milestones",
+      "about"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5000
+  },
+  "brand": {
+    "color": {
+      "primary": "#2F6B4F",
+      "bg": "#F4F1EA",
+      "ink": "#1E2320",
+      "muted": "#6B6F69"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "title": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "איך הגענו לכאן",
+        "en": "How we got here",
+        "ar": "كيف وصلنا إلى هنا"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Title",
+        "ar": "العنوان"
+      }
+    },
+    "year1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 10,
+      "default": {
+        "he": "2016",
+        "en": "2016",
+        "ar": "2016"
+      },
+      "label": {
+        "he": "שנה 1",
+        "en": "Year 1",
+        "ar": "السنة 1"
+      }
+    },
+    "event1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 60,
+      "default": {
+        "he": "התחלנו במטבח של סבתא עם תנור אחד",
+        "en": "Started in grandma's kitchen with one oven",
+        "ar": "بدأنا في مطبخ الجدة بفرن واحد"
+      },
+      "label": {
+        "he": "מה קרה 1",
+        "en": "What happened 1",
+        "ar": "ماذا حدث 1"
+      }
+    },
+    "year2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 10,
+      "default": {
+        "he": "2019",
+        "en": "2019",
+        "ar": "2019"
+      },
+      "label": {
+        "he": "שנה 2",
+        "en": "Year 2",
+        "ar": "السنة 2"
+      }
+    },
+    "event2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 60,
+      "default": {
+        "he": "פתחנו את החנות הראשונה שלנו",
+        "en": "Opened our first shop",
+        "ar": "افتتحنا متجرنا الأول"
+      },
+      "label": {
+        "he": "מה קרה 2",
+        "en": "What happened 2",
+        "ar": "ماذا حدث 2"
+      }
+    },
+    "year3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 10,
+      "default": {
+        "he": "2022",
+        "en": "2022",
+        "ar": "2022"
+      },
+      "label": {
+        "he": "שנה 3",
+        "en": "Year 3",
+        "ar": "السنة 3"
+      }
+    },
+    "event3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 60,
+      "default": {
+        "he": "התחלנו לשלוח לכל הארץ",
+        "en": "Started shipping nationwide",
+        "ar": "بدأنا الشحن لكل البلاد"
+      },
+      "label": {
+        "he": "מה קרה 3",
+        "en": "What happened 3",
+        "ar": "ماذا حدث 3"
+      }
+    },
+    "year4": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 10,
+      "default": {
+        "he": "2026",
+        "en": "2026",
+        "ar": "2026"
+      },
+      "label": {
+        "he": "שנה 4",
+        "en": "Year 4",
+        "ar": "السنة 4"
+      }
+    },
+    "event4": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 60,
+      "default": {
+        "he": "10,000 לקוחות מרוצים, ועוד לא סיימנו",
+        "en": "10,000 happy customers, and counting",
+        "ar": "10,000 عميل سعيد، وما زلنا مستمرين"
+      },
+      "label": {
+        "he": "מה קרה 4",
+        "en": "What happened 4",
+        "ar": "ماذا حدث 4"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "fit": "shrink",
+      "maxLines": 2,
+      "align": "start",
+      "font": "heading",
+      "size": 9,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 4.6,
+      "formats": {
+        "square": {
+          "size": 7.6,
+          "minSize": 4,
+          "frame": {
+            "start": 0.08,
+            "top": 0.07,
+            "w": 0.84,
+            "h": 0.13
+          }
+        },
+        "og": {
+          "size": 12,
+          "minSize": 6,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.05,
+            "top": 0.08,
+            "w": 0.9,
+            "h": 0.18
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 0,
+          "dur": 500
+        },
+        {
+          "preset": "slideIn",
+          "from": "start",
+          "at": 0,
+          "dur": 600
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.14,
+        "w": 0.84,
+        "h": 0.12
+      }
+    },
+    {
+      "id": "line",
+      "type": "shape",
+      "shape": "line",
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.6
+      },
+      "frame": {
+        "start": 0.1,
+        "top": 0.36,
+        "w": 0.001,
+        "h": 0.53
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.1,
+            "top": 0.26,
+            "w": 0.001,
+            "h": 0.66
+          }
+        },
+        "og": {
+          "visible": false
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 600,
+          "dur": 2800,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lineOg",
+      "type": "shape",
+      "shape": "line",
+      "mirror": true,
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.6
+      },
+      "frame": {
+        "start": 0.05,
+        "top": 0.36,
+        "w": 0.9,
+        "h": 0.001
+      },
+      "formats": {
+        "story": {
+          "visible": false
+        },
+        "square": {
+          "visible": false
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 600,
+          "dur": 2800,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "id": "dot1",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "stroke": {
+        "color": "$color.bg",
+        "width": 0.8
+      },
+      "frame": {
+        "start": 0.08,
+        "top": 0.3545,
+        "w": 0.04,
+        "h": 0.0225
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.252,
+            "w": 0.04,
+            "h": 0.04
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.33,
+            "w": 0.03,
+            "h": 0.057
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 800,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "year1",
+      "type": "text",
+      "content": "{{year1}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 9,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4.4,
+      "formats": {
+        "square": {
+          "size": 6.6,
+          "minSize": 3.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.23,
+            "w": 0.75,
+            "h": 0.075
+          }
+        },
+        "og": {
+          "size": 10,
+          "minSize": 5,
+          "frame": {
+            "start": 0.05,
+            "top": 0.42,
+            "w": 0.21,
+            "h": 0.14
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 900,
+          "dur": 400
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 900,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.19,
+        "top": 0.33099999999999996,
+        "w": 0.73,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "event1",
+      "type": "text",
+      "content": "{{event1}}",
+      "fit": "shrink",
+      "maxLines": 2,
+      "align": "start",
+      "font": "body",
+      "size": 5.4,
+      "weight": 400,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 4,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.308,
+            "w": 0.75,
+            "h": 0.09
+          }
+        },
+        "og": {
+          "size": 5.6,
+          "minSize": 3.4,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.05,
+            "top": 0.57,
+            "w": 0.21,
+            "h": 0.34
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1100,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.19,
+        "top": 0.389,
+        "w": 0.73,
+        "h": 0.08
+      }
+    },
+    {
+      "id": "dot2",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "stroke": {
+        "color": "$color.bg",
+        "width": 0.8
+      },
+      "frame": {
+        "start": 0.08,
+        "top": 0.4995,
+        "w": 0.04,
+        "h": 0.0225
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.427,
+            "w": 0.04,
+            "h": 0.04
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.285,
+            "top": 0.33,
+            "w": 0.03,
+            "h": 0.057
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 1500,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "year2",
+      "type": "text",
+      "content": "{{year2}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 9,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4.4,
+      "formats": {
+        "square": {
+          "size": 6.6,
+          "minSize": 3.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.40499999999999997,
+            "w": 0.75,
+            "h": 0.075
+          }
+        },
+        "og": {
+          "size": 10,
+          "minSize": 5,
+          "frame": {
+            "start": 0.285,
+            "top": 0.42,
+            "w": 0.21,
+            "h": 0.14
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1600,
+          "dur": 400
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 1600,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.19,
+        "top": 0.476,
+        "w": 0.73,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "event2",
+      "type": "text",
+      "content": "{{event2}}",
+      "fit": "shrink",
+      "maxLines": 2,
+      "align": "start",
+      "font": "body",
+      "size": 5.4,
+      "weight": 400,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 4,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.483,
+            "w": 0.75,
+            "h": 0.09
+          }
+        },
+        "og": {
+          "size": 5.6,
+          "minSize": 3.4,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.285,
+            "top": 0.57,
+            "w": 0.21,
+            "h": 0.34
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1800,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.19,
+        "top": 0.534,
+        "w": 0.73,
+        "h": 0.08
+      }
+    },
+    {
+      "id": "dot3",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "stroke": {
+        "color": "$color.bg",
+        "width": 0.8
+      },
+      "frame": {
+        "start": 0.08,
+        "top": 0.6445000000000001,
+        "w": 0.04,
+        "h": 0.0225
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.602,
+            "w": 0.04,
+            "h": 0.04
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.52,
+            "top": 0.33,
+            "w": 0.03,
+            "h": 0.057
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2200,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "year3",
+      "type": "text",
+      "content": "{{year3}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 9,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4.4,
+      "formats": {
+        "square": {
+          "size": 6.6,
+          "minSize": 3.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.58,
+            "w": 0.75,
+            "h": 0.075
+          }
+        },
+        "og": {
+          "size": 10,
+          "minSize": 5,
+          "frame": {
+            "start": 0.52,
+            "top": 0.42,
+            "w": 0.21,
+            "h": 0.14
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2300,
+          "dur": 400
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 2300,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.19,
+        "top": 0.621,
+        "w": 0.73,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "event3",
+      "type": "text",
+      "content": "{{event3}}",
+      "fit": "shrink",
+      "maxLines": 2,
+      "align": "start",
+      "font": "body",
+      "size": 5.4,
+      "weight": 400,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 4,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.658,
+            "w": 0.75,
+            "h": 0.09
+          }
+        },
+        "og": {
+          "size": 5.6,
+          "minSize": 3.4,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.52,
+            "top": 0.57,
+            "w": 0.21,
+            "h": 0.34
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2500,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.19,
+        "top": 0.679,
+        "w": 0.73,
+        "h": 0.08
+      }
+    },
+    {
+      "id": "dot4",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "stroke": {
+        "color": "$color.bg",
+        "width": 0.8
+      },
+      "frame": {
+        "start": 0.08,
+        "top": 0.7895,
+        "w": 0.04,
+        "h": 0.0225
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.7769999999999999,
+            "w": 0.04,
+            "h": 0.04
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.755,
+            "top": 0.33,
+            "w": 0.03,
+            "h": 0.057
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2900,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "year4",
+      "type": "text",
+      "content": "{{year4}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 9,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4.4,
+      "formats": {
+        "square": {
+          "size": 6.6,
+          "minSize": 3.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.7549999999999999,
+            "w": 0.75,
+            "h": 0.075
+          }
+        },
+        "og": {
+          "size": 10,
+          "minSize": 5,
+          "frame": {
+            "start": 0.755,
+            "top": 0.42,
+            "w": 0.21,
+            "h": 0.14
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3000,
+          "dur": 400
+        },
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 3000,
+          "dur": 450
+        }
+      ],
+      "frame": {
+        "start": 0.19,
+        "top": 0.7659999999999999,
+        "w": 0.73,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "event4",
+      "type": "text",
+      "content": "{{event4}}",
+      "fit": "shrink",
+      "maxLines": 2,
+      "align": "start",
+      "font": "body",
+      "size": 5.4,
+      "weight": 400,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 4,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.833,
+            "w": 0.75,
+            "h": 0.09
+          }
+        },
+        "og": {
+          "size": 5.6,
+          "minSize": 3.4,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.755,
+            "top": 0.57,
+            "w": 0.21,
+            "h": 0.34
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3200,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.19,
+        "top": 0.824,
+        "w": 0.73,
+        "h": 0.08
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.37,
+            "top": 0.93,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

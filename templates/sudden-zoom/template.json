@@ -1,0 +1,572 @@
+{
+  "schema": "qikit.template/1",
+  "id": "sudden-zoom",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "זום פתאומי",
+      "en": "Sudden zoom",
+      "ar": "تكبير مفاجئ"
+    },
+    "category": "twist",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "zoom",
+      "typography",
+      "pattern-interrupt",
+      "message",
+      "kinetic"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5600
+  },
+  "brand": {
+    "color": {
+      "primary": "#FF5A1F",
+      "bg": "#F4F1EC",
+      "text": "#1A1A1A",
+      "onPrimary": "#FFFFFF"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.onPrimary"
+    ]
+  },
+  "fields": {
+    "before": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 84,
+      "default": {
+        "he": "הסוד של עסק שחוזרים אליו? לא המחיר, לא המיקום. זה",
+        "en": "The secret of a place people come back to? Not the price, not the location. It’s",
+        "ar": "سرّ المكان الذي يعود إليه الناس؟ لا السعر ولا الموقع. إنه"
+      },
+      "label": {
+        "he": "המשפט לפני המילה",
+        "en": "Sentence before the word",
+        "ar": "الجملة قبل الكلمة"
+      }
+    },
+    "word": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 12,
+      "default": {
+        "he": "יחס.",
+        "en": "care.",
+        "ar": "الاهتمام."
+      },
+      "label": {
+        "he": "המילה שעושים עליה זום",
+        "en": "The word to zoom into",
+        "ar": "الكلمة التي نكبّرها"
+      }
+    },
+    "after": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "פשוט ככה.",
+        "en": "That simple.",
+        "ar": "بهذه البساطة."
+      },
+      "label": {
+        "he": "המשך (לא חובה)",
+        "en": "After the word (optional)",
+        "ar": "بعد الكلمة (اختياري)"
+      },
+      "optional": true
+    },
+    "site": {
+      "type": "text",
+      "source": "site.name",
+      "maxChars": 30,
+      "default": {
+        "he": "שם העסק",
+        "en": "Your business",
+        "ar": "اسم العمل"
+      },
+      "label": {
+        "he": "חתימה",
+        "en": "Signature",
+        "ar": "التوقيع"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "flash",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "frame": {
+        "start": 0,
+        "top": 0,
+        "w": 1,
+        "h": 1
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                3620,
+                0
+              ],
+              [
+                3680,
+                1
+              ]
+            ],
+            "ease": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "type": "group",
+      "frame": {
+        "start": 0,
+        "top": 0,
+        "w": 1,
+        "h": 1
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "scale",
+            "values": [
+              [
+                0,
+                1
+              ],
+              [
+                3300,
+                1
+              ],
+              [
+                3680,
+                5
+              ]
+            ],
+            "ease": "inCubic"
+          }
+        },
+        {
+          "preset": "shake",
+          "at": 3680,
+          "dur": 380
+        }
+      ],
+      "children": [
+        {
+          "id": "before",
+          "type": "text",
+          "content": "{{before}}",
+          "font": "body",
+          "size": 5.2,
+          "weight": 400,
+          "color": "$color.text",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.6,
+          "maxLines": 3,
+          "lineHeight": 1.25,
+          "formats": {
+            "square": {
+              "size": 4.2,
+              "frame": {
+                "start": 0.1,
+                "top": 0.295,
+                "w": 0.8,
+                "h": 0.16
+              }
+            },
+            "og": {
+              "size": 6.2,
+              "minSize": 3.4,
+              "frame": {
+                "start": 0.1,
+                "top": 0.19,
+                "w": 0.8,
+                "h": 0.24
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "typewriter",
+              "at": 300,
+              "dur": 1500
+            },
+            {
+              "keyframes": {
+                "prop": "opacity",
+                "values": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3452,
+                    1
+                  ],
+                  [
+                    3680,
+                    0
+                  ]
+                ],
+                "ease": "linear"
+              }
+            }
+          ],
+          "frame": {
+            "start": 0.1,
+            "top": 0.3505,
+            "w": 0.8,
+            "h": 0.12
+          }
+        },
+        {
+          "id": "word",
+          "type": "text",
+          "content": "{{word}}",
+          "font": "heading",
+          "size": 4.6,
+          "weight": 900,
+          "color": "$color.text",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 1.6,
+          "maxLines": 1,
+          "formats": {
+            "square": {
+              "size": 4.6,
+              "frame": {
+                "start": 0.414,
+                "top": 0.47,
+                "w": 0.172,
+                "h": 0.06
+              }
+            },
+            "og": {
+              "size": 7,
+              "minSize": 2.4,
+              "frame": {
+                "start": 0.414,
+                "top": 0.45,
+                "w": 0.172,
+                "h": 0.1
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 1950,
+              "dur": 300
+            },
+            {
+              "keyframes": {
+                "prop": "color",
+                "values": [
+                  [
+                    0,
+                    "$color.text"
+                  ],
+                  [
+                    3620,
+                    "$color.text"
+                  ],
+                  [
+                    3680,
+                    "$color.onPrimary"
+                  ]
+                ],
+                "ease": "linear"
+              }
+            },
+            {
+              "preset": "zoomPunch",
+              "at": 4300,
+              "dur": 450
+            }
+          ],
+          "frame": {
+            "start": 0.414,
+            "top": 0.4825,
+            "w": 0.172,
+            "h": 0.035
+          }
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "content": "{{after}}",
+          "visibleIf": "after",
+          "font": "body",
+          "size": 5.2,
+          "weight": 400,
+          "color": "$color.text",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.6,
+          "maxLines": 2,
+          "lineHeight": 1.25,
+          "formats": {
+            "square": {
+              "size": 4.2,
+              "frame": {
+                "start": 0.1,
+                "top": 0.545,
+                "w": 0.8,
+                "h": 0.1
+              }
+            },
+            "og": {
+              "size": 6.2,
+              "minSize": 3.4,
+              "frame": {
+                "start": 0.1,
+                "top": 0.57,
+                "w": 0.8,
+                "h": 0.14
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 2300,
+              "dur": 400
+            },
+            {
+              "keyframes": {
+                "prop": "opacity",
+                "values": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3452,
+                    1
+                  ],
+                  [
+                    3680,
+                    0
+                  ]
+                ],
+                "ease": "linear"
+              }
+            }
+          ],
+          "frame": {
+            "start": 0.1,
+            "top": 0.5295,
+            "w": 0.8,
+            "h": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "type": "text",
+      "content": "{{site}}",
+      "font": "body",
+      "size": 4,
+      "weight": 700,
+      "color": "$color.onPrimary",
+      "align": "center",
+      "fit": "shrink",
+      "minSize": 2.4,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 3.6,
+          "frame": {
+            "start": 0.1,
+            "top": 0.83,
+            "w": 0.8,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 4.6,
+          "minSize": 2.6,
+          "frame": {
+            "start": 0.1,
+            "top": 0.82,
+            "w": 0.8,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 4700,
+          "dur": 500
+        },
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 4700,
+          "dur": 500,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.8,
+        "w": 0.8,
+        "h": 0.035
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.onPrimary",
+      "opacity": 0.75,
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.35,
+            "top": 0.92,
+            "w": 0.3,
+            "h": 0.05
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 4700,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

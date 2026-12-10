@@ -1,0 +1,922 @@
+{
+  "schema": "qikit.template/1",
+  "id": "month-recap",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "החודש באתר",
+      "en": "Last month on the site",
+      "ar": "الشهر الماضي في الموقع"
+    },
+    "category": "post",
+    "pack": "launch",
+    "tier": "pro",
+    "usage": "organic",
+    "tags": [
+      "recap",
+      "monthly",
+      "stats",
+      "calendar",
+      "site-data"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6500,
+    "fps": 30,
+    "poster": 5200
+  },
+  "brand": {
+    "color": {
+      "primary": "#1F7A5A",
+      "bg": "#EFE8DC",
+      "card": "#FFFDF8",
+      "ink": "#221F1B",
+      "muted": "#8B8278",
+      "ring": "#3A352F"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.bg",
+      "color.card",
+      "color.ink",
+      "color.muted",
+      "color.ring"
+    ]
+  },
+  "fields": {
+    "month": {
+      "type": "text",
+      "source": "site.last_month",
+      "maxChars": 12,
+      "default": {
+        "he": "נובמבר",
+        "en": "November",
+        "ar": "نوفمبر"
+      },
+      "label": {
+        "he": "החודש",
+        "en": "Month",
+        "ar": "الشهر"
+      }
+    },
+    "posts": {
+      "type": "text",
+      "source": "site.month_posts",
+      "maxChars": 6,
+      "default": "12",
+      "label": {
+        "he": "פוסטים חדשים",
+        "en": "New posts",
+        "ar": "منشورات جديدة"
+      }
+    },
+    "comments": {
+      "type": "text",
+      "source": "site.month_comments",
+      "maxChars": 6,
+      "default": "48",
+      "label": {
+        "he": "תגובות",
+        "en": "Comments",
+        "ar": "تعليقات"
+      }
+    },
+    "products": {
+      "type": "text",
+      "source": "site.month_products",
+      "maxChars": 6,
+      "optional": true,
+      "default": "3",
+      "label": {
+        "he": "מוצרים חדשים",
+        "en": "New products",
+        "ar": "منتجات جديدة"
+      }
+    },
+    "note": {
+      "type": "text",
+      "source": "ai.note",
+      "maxChars": 40,
+      "default": {
+        "he": "תודה שאתם איתנו כל חודש",
+        "en": "Thanks for being with us every month",
+        "ar": "شكراً لأنكم معنا كل شهر"
+      },
+      "label": {
+        "he": "שורת סיום",
+        "en": "Closing line",
+        "ar": "سطر الختام"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "page",
+      "type": "group",
+      "frame": {
+        "start": 0,
+        "top": 0,
+        "w": 1,
+        "h": 1
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "top",
+          "at": 0,
+          "dur": 700,
+          "ease": "outCubic"
+        }
+      ],
+      "children": [
+        {
+          "id": "card",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.card",
+          "radius": 3,
+          "shadow": {
+            "color": "#221F1B33",
+            "y": 1.2,
+            "blur": 3.5
+          },
+          "frame": {
+            "start": 0.1,
+            "top": 0.13,
+            "w": 0.8,
+            "h": 0.68
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.07,
+                "w": 0.86,
+                "h": 0.8
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.05,
+                "top": 0.1,
+                "w": 0.9,
+                "h": 0.8
+              }
+            }
+          }
+        },
+        {
+          "id": "band",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.primary",
+          "radius": 3,
+          "frame": {
+            "start": 0.1,
+            "top": 0.13,
+            "w": 0.8,
+            "h": 0.12
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.07,
+                "w": 0.86,
+                "h": 0.2
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.05,
+                "top": 0.1,
+                "w": 0.9,
+                "h": 0.27
+              }
+            }
+          }
+        },
+        {
+          "id": "band_base",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.1,
+            "top": 0.202,
+            "w": 0.8,
+            "h": 0.048
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.19,
+                "w": 0.86,
+                "h": 0.08000000000000002
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.05,
+                "top": 0.262,
+                "w": 0.9,
+                "h": 0.10800000000000001
+              }
+            }
+          }
+        },
+        {
+          "id": "ring1",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.ring",
+          "frame": {
+            "start": 0.3196296296296296,
+            "top": 0.11854166666666667,
+            "w": 0.040740740740740744,
+            "h": 0.022916666666666665
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.30762962962962964,
+                "top": 0.049629629629629635,
+                "w": 0.040740740740740744,
+                "h": 0.040740740740740744
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.3075,
+                "top": 0.0761904761904762,
+                "w": 0.025,
+                "h": 0.047619047619047616
+              }
+            }
+          }
+        },
+        {
+          "id": "ring2",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.ring",
+          "frame": {
+            "start": 0.6396296296296295,
+            "top": 0.11854166666666667,
+            "w": 0.040740740740740744,
+            "h": 0.022916666666666665
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.6516296296296296,
+                "top": 0.049629629629629635,
+                "w": 0.040740740740740744,
+                "h": 0.040740740740740744
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.6675000000000001,
+                "top": 0.0761904761904762,
+                "w": 0.025,
+                "h": 0.047619047619047616
+              }
+            }
+          }
+        },
+        {
+          "id": "head",
+          "type": "text",
+          "content": {
+            "he": "ב{{month}} באתר",
+            "en": "Our {{month}} on the site",
+            "ar": "{{month}} في الموقع"
+          },
+          "fit": "shrink",
+          "maxLines": 1,
+          "align": "center",
+          "font": "heading",
+          "size": 7.4,
+          "weight": 900,
+          "color": "$color.card",
+          "minSize": 3.6,
+          "formats": {
+            "square": {
+              "size": 7,
+              "frame": {
+                "start": 0.11000000000000001,
+                "top": 0.11400000000000002,
+                "w": 0.78,
+                "h": 0.132
+              }
+            },
+            "og": {
+              "size": 8.6,
+              "frame": {
+                "start": 0.09,
+                "top": 0.15940000000000001,
+                "w": 0.8200000000000001,
+                "h": 0.17820000000000003
+              }
+            }
+          },
+          "frame": {
+            "start": 0.14,
+            "top": 0.1564,
+            "w": 0.7200000000000001,
+            "h": 0.0792
+          }
+        }
+      ]
+    },
+    {
+      "id": "n_posts",
+      "type": "text",
+      "content": "{{posts}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 18,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 6,
+      "formats": {
+        "square": {
+          "size": 14,
+          "frame": {
+            "start": 0.09,
+            "top": 0.4,
+            "w": 0.27,
+            "h": 0.18
+          }
+        },
+        "og": {
+          "size": 18,
+          "frame": {
+            "start": 0.07,
+            "top": 0.43,
+            "w": 0.28,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 300
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 1600,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.14,
+        "top": 0.295,
+        "w": 0.72,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "l_posts",
+      "type": "text",
+      "content": {
+        "he": "פוסטים חדשים",
+        "en": "new posts",
+        "ar": "منشورات جديدة"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "body",
+      "size": 5.2,
+      "weight": 700,
+      "color": "$color.ink",
+      "minSize": 2.6,
+      "formats": {
+        "square": {
+          "size": 4.2,
+          "frame": {
+            "start": 0.09,
+            "top": 0.59,
+            "w": 0.27,
+            "h": 0.06
+          }
+        },
+        "og": {
+          "size": 5,
+          "frame": {
+            "start": 0.07,
+            "top": 0.68,
+            "w": 0.28,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1600,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.14,
+        "top": 0.395,
+        "w": 0.72,
+        "h": 0.04
+      }
+    },
+    {
+      "id": "sep1",
+      "type": "shape",
+      "shape": "line",
+      "opacity": 0.15,
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.3
+      },
+      "frame": {
+        "start": 0.2,
+        "top": 0.452,
+        "w": 0.6,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.362,
+            "top": 0.4,
+            "w": 0.001,
+            "h": 0.27
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.355,
+            "top": 0.43,
+            "w": 0.001,
+            "h": 0.33
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 1500,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "n_comments",
+      "type": "text",
+      "content": "{{comments}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 18,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 6,
+      "formats": {
+        "square": {
+          "size": 14,
+          "frame": {
+            "start": 0.365,
+            "top": 0.4,
+            "w": 0.27,
+            "h": 0.18
+          }
+        },
+        "og": {
+          "size": 18,
+          "frame": {
+            "start": 0.36,
+            "top": 0.43,
+            "w": 0.28,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1800,
+          "dur": 300
+        },
+        {
+          "preset": "counter",
+          "at": 1800,
+          "dur": 1600,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.14,
+        "top": 0.46499999999999997,
+        "w": 0.72,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "l_comments",
+      "type": "text",
+      "content": {
+        "he": "תגובות",
+        "en": "comments",
+        "ar": "تعليقات"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "body",
+      "size": 5.2,
+      "weight": 700,
+      "color": "$color.ink",
+      "minSize": 2.6,
+      "formats": {
+        "square": {
+          "size": 4.2,
+          "frame": {
+            "start": 0.365,
+            "top": 0.59,
+            "w": 0.27,
+            "h": 0.06
+          }
+        },
+        "og": {
+          "size": 5,
+          "frame": {
+            "start": 0.36,
+            "top": 0.68,
+            "w": 0.28,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2100,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.14,
+        "top": 0.5650000000000001,
+        "w": 0.72,
+        "h": 0.04
+      }
+    },
+    {
+      "id": "sep2",
+      "type": "shape",
+      "shape": "line",
+      "opacity": 0.15,
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.3
+      },
+      "visibleIf": "products",
+      "frame": {
+        "start": 0.2,
+        "top": 0.622,
+        "w": 0.6,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.637,
+            "top": 0.4,
+            "w": 0.001,
+            "h": 0.27
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.6449999999999999,
+            "top": 0.43,
+            "w": 0.001,
+            "h": 0.33
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 2000,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "n_products",
+      "type": "text",
+      "content": "{{products}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 18,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 6,
+      "visibleIf": "products",
+      "formats": {
+        "square": {
+          "size": 14,
+          "frame": {
+            "start": 0.64,
+            "top": 0.4,
+            "w": 0.27,
+            "h": 0.18
+          }
+        },
+        "og": {
+          "size": 18,
+          "frame": {
+            "start": 0.6499999999999999,
+            "top": 0.43,
+            "w": 0.28,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2300,
+          "dur": 300
+        },
+        {
+          "preset": "counter",
+          "at": 2300,
+          "dur": 1600,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.14,
+        "top": 0.635,
+        "w": 0.72,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "l_products",
+      "type": "text",
+      "content": {
+        "he": "מוצרים חדשים",
+        "en": "new products",
+        "ar": "منتجات جديدة"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "body",
+      "size": 5.2,
+      "weight": 700,
+      "color": "$color.ink",
+      "minSize": 2.6,
+      "visibleIf": "products",
+      "formats": {
+        "square": {
+          "size": 4.2,
+          "frame": {
+            "start": 0.64,
+            "top": 0.59,
+            "w": 0.27,
+            "h": 0.06
+          }
+        },
+        "og": {
+          "size": 5,
+          "frame": {
+            "start": 0.6499999999999999,
+            "top": 0.68,
+            "w": 0.28,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.14,
+        "top": 0.7350000000000001,
+        "w": 0.72,
+        "h": 0.04
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "content": "{{note}}",
+      "fit": "shrink",
+      "maxLines": 2,
+      "align": "center",
+      "font": "heading",
+      "size": 4.6,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 2.6,
+      "formats": {
+        "square": {
+          "size": 4.2,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.09,
+            "top": 0.76,
+            "w": 0.82,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "size": 5,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.07,
+            "top": 0.8,
+            "w": 0.86,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3400,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.83,
+        "w": 0.8,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.925,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.37,
+            "top": 0.94,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

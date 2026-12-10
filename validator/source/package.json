@@ -1,0 +1,13 @@
+{
+  "name": "qikit-validator-source",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds ../schema-validator.generated.js from qikit.template-1.schema.json (ajv standalone code, no eval at runtime).",
+  "scripts": {
+    "build": "node build-standalone.js qikit.template-1.schema.json ../schema-validator.generated.js"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "fast-deep-equal": "3.1.3"
+  }
+}

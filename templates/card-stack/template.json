@@ -1,0 +1,1269 @@
+{
+  "schema": "qikit.template/1",
+  "id": "card-stack",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "ערימת כרטיסים",
+      "en": "Card stack",
+      "ar": "كومة بطاقات"
+    },
+    "category": "structure",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "list",
+      "tips",
+      "reasons",
+      "cards",
+      "stack"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 7000,
+    "fps": 30,
+    "poster": 6400
+  },
+  "brand": {
+    "color": {
+      "primary": "#E4572E",
+      "bg": "#EFE9DF",
+      "ink": "#1D1D22",
+      "card": "#FFFFFF",
+      "onPrimary": "#FFFFFF",
+      "muted": "#8A857C"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.card",
+      "color.onPrimary",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "title": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "למה לקוחות חוזרים אלינו?",
+        "en": "Why do customers come back?",
+        "ar": "لماذا يعود إلينا العملاء؟"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Title",
+        "ar": "العنوان"
+      }
+    },
+    "point1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 50,
+      "default": {
+        "he": "שירות אישי מהרגע הראשון",
+        "en": "Personal service from the very first minute",
+        "ar": "خدمة شخصية من اللحظة الأولى"
+      },
+      "label": {
+        "he": "כרטיס 1",
+        "en": "Card 1",
+        "ar": "البطاقة 1"
+      }
+    },
+    "point2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 50,
+      "default": {
+        "he": "מחיר הוגן, בלי הפתעות בסוף",
+        "en": "A fair price, with no surprises at the end",
+        "ar": "سعر عادل بلا مفاجآت في النهاية"
+      },
+      "label": {
+        "he": "כרטיס 2",
+        "en": "Card 2",
+        "ar": "البطاقة 2"
+      }
+    },
+    "point3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 50,
+      "default": {
+        "he": "תוצאה שמחזיקה לאורך זמן",
+        "en": "Results that last",
+        "ar": "نتيجة تدوم طويلًا"
+      },
+      "label": {
+        "he": "כרטיס 3",
+        "en": "Card 3",
+        "ar": "البطاقة 3"
+      }
+    },
+    "final": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 50,
+      "default": {
+        "he": "ועכשיו תורכם. דברו איתנו היום",
+        "en": "Now it’s your turn. Talk to us today",
+        "ar": "والآن دوركم. تحدثوا إلينا اليوم"
+      },
+      "label": {
+        "he": "הכרטיס האחרון (נשאר למעלה)",
+        "en": "Last card (stays on top)",
+        "ar": "البطاقة الأخيرة (تبقى في الأعلى)"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "font": "heading",
+      "size": 9,
+      "weight": 900,
+      "color": "$color.ink",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 4.4,
+      "maxLines": 3,
+      "lineHeight": 1.1,
+      "formats": {
+        "square": {
+          "size": 7,
+          "minSize": 3.6,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.07,
+            "w": 0.84,
+            "h": 0.16
+          }
+        },
+        "og": {
+          "size": 10,
+          "minSize": 4.6,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.06,
+            "top": 0.28,
+            "w": 0.4,
+            "h": 0.34
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 200,
+          "dur": 450
+        },
+        {
+          "preset": "slideIn",
+          "from": "start",
+          "at": 200,
+          "dur": 500,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.09,
+        "top": 0.15,
+        "w": 0.82,
+        "h": 0.14
+      }
+    },
+    {
+      "id": "rule",
+      "type": "shape",
+      "shape": "rect",
+      "radius": 50,
+      "fill": "$color.primary",
+      "animations": [
+        {
+          "preset": "maskReveal",
+          "from": "start",
+          "at": 500,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.09,
+        "top": 0.3,
+        "w": 0.14,
+        "h": 0.006
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.235,
+            "w": 0.12,
+            "h": 0.01
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.65,
+            "w": 0.08,
+            "h": 0.016
+          }
+        }
+      }
+    },
+    {
+      "id": "card1",
+      "type": "group",
+      "mirror": false,
+      "rotation": -8,
+      "anchor": [
+        "center",
+        "center"
+      ],
+      "frame": {
+        "start": 0.4532,
+        "top": 0.562,
+        "w": 0.78,
+        "h": 0.4
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.4604,
+            "top": 0.5548,
+            "w": 0.66,
+            "h": 0.56
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.706,
+            "top": 0.4612,
+            "w": 0.4,
+            "h": 0.64
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1000,
+                0
+              ],
+              [
+                1160,
+                1
+              ]
+            ],
+            "ease": "linear"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "scale",
+            "values": [
+              [
+                0,
+                1.7
+              ],
+              [
+                1000,
+                1.7
+              ],
+              [
+                1480,
+                1
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                12
+              ],
+              [
+                1000,
+                12
+              ],
+              [
+                1480,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                1000,
+                -14
+              ],
+              [
+                1480,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2570,
+                0
+              ],
+              [
+                2660,
+                0.8
+              ],
+              [
+                2830,
+                0
+              ]
+            ],
+            "ease": "outQuad"
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "card1_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 4,
+          "fill": "$color.card",
+          "shadow": {
+            "color": "#1D1D2233",
+            "x": 0,
+            "y": 1.2,
+            "blur": 3.5
+          }
+        },
+        {
+          "id": "card1_dot",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.1094,
+            "top": 0.12,
+            "w": 0.155,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.1018,
+                "top": 0.12,
+                "w": 0.1442,
+                "h": 0.17
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.1008,
+                "top": 0.12,
+                "w": 0.1428,
+                "h": 0.17
+              }
+            }
+          }
+        },
+        {
+          "id": "card1_num",
+          "type": "text",
+          "content": "1",
+          "font": "heading",
+          "size": 6,
+          "weight": 900,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.1094,
+            "top": 0.12,
+            "w": 0.155,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.1018,
+                "top": 0.12,
+                "w": 0.1442,
+                "h": 0.17
+              },
+              "size": 5.2
+            },
+            "og": {
+              "frame": {
+                "start": 0.1008,
+                "top": 0.12,
+                "w": 0.1428,
+                "h": 0.17
+              },
+              "size": 5.4
+            }
+          }
+        },
+        {
+          "id": "card1_text",
+          "type": "text",
+          "content": "{{point1}}",
+          "font": "heading",
+          "weight": 900,
+          "size": 8.4,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 3.4,
+          "maxLines": 4,
+          "lineHeight": 1.15,
+          "frame": {
+            "start": 0.09,
+            "top": 0.35,
+            "w": 0.82,
+            "h": 0.56
+          },
+          "formats": {
+            "square": {
+              "size": 7.2
+            },
+            "og": {
+              "size": 7,
+              "minSize": 3.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "card2",
+      "type": "group",
+      "mirror": false,
+      "rotation": 6,
+      "anchor": [
+        "center",
+        "center"
+      ],
+      "frame": {
+        "start": 0.5468,
+        "top": 0.572,
+        "w": 0.78,
+        "h": 0.4
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.5396,
+            "top": 0.5688,
+            "w": 0.66,
+            "h": 0.56
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.754,
+            "top": 0.4772,
+            "w": 0.4,
+            "h": 0.64
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2150,
+                0
+              ],
+              [
+                2310,
+                1
+              ]
+            ],
+            "ease": "linear"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "scale",
+            "values": [
+              [
+                0,
+                1.7
+              ],
+              [
+                2150,
+                1.7
+              ],
+              [
+                2630,
+                1
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                -12
+              ],
+              [
+                2150,
+                -12
+              ],
+              [
+                2630,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2150,
+                -14
+              ],
+              [
+                2630,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                3720,
+                0
+              ],
+              [
+                3810,
+                0.8
+              ],
+              [
+                3980,
+                0
+              ]
+            ],
+            "ease": "outQuad"
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "card2_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 4,
+          "fill": "$color.card",
+          "shadow": {
+            "color": "#1D1D2233",
+            "x": 0,
+            "y": 1.2,
+            "blur": 3.5
+          }
+        },
+        {
+          "id": "card2_dot",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.1094,
+            "top": 0.12,
+            "w": 0.155,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.1018,
+                "top": 0.12,
+                "w": 0.1442,
+                "h": 0.17
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.1008,
+                "top": 0.12,
+                "w": 0.1428,
+                "h": 0.17
+              }
+            }
+          }
+        },
+        {
+          "id": "card2_num",
+          "type": "text",
+          "content": "2",
+          "font": "heading",
+          "size": 6,
+          "weight": 900,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.1094,
+            "top": 0.12,
+            "w": 0.155,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.1018,
+                "top": 0.12,
+                "w": 0.1442,
+                "h": 0.17
+              },
+              "size": 5.2
+            },
+            "og": {
+              "frame": {
+                "start": 0.1008,
+                "top": 0.12,
+                "w": 0.1428,
+                "h": 0.17
+              },
+              "size": 5.4
+            }
+          }
+        },
+        {
+          "id": "card2_text",
+          "type": "text",
+          "content": "{{point2}}",
+          "font": "heading",
+          "weight": 900,
+          "size": 8.4,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 3.4,
+          "maxLines": 4,
+          "lineHeight": 1.15,
+          "frame": {
+            "start": 0.09,
+            "top": 0.35,
+            "w": 0.82,
+            "h": 0.56
+          },
+          "formats": {
+            "square": {
+              "size": 7.2
+            },
+            "og": {
+              "size": 7,
+              "minSize": 3.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "card3",
+      "type": "group",
+      "mirror": false,
+      "rotation": -4,
+      "anchor": [
+        "center",
+        "center"
+      ],
+      "frame": {
+        "start": 0.4727,
+        "top": 0.594,
+        "w": 0.78,
+        "h": 0.4
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.4769,
+            "top": 0.5996,
+            "w": 0.66,
+            "h": 0.56
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.716,
+            "top": 0.5124,
+            "w": 0.4,
+            "h": 0.64
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                3300,
+                0
+              ],
+              [
+                3460,
+                1
+              ]
+            ],
+            "ease": "linear"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "scale",
+            "values": [
+              [
+                0,
+                1.7
+              ],
+              [
+                3300,
+                1.7
+              ],
+              [
+                3780,
+                1
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                12
+              ],
+              [
+                3300,
+                12
+              ],
+              [
+                3780,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                3300,
+                -14
+              ],
+              [
+                3780,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                4870,
+                0
+              ],
+              [
+                4960,
+                0.8
+              ],
+              [
+                5130,
+                0
+              ]
+            ],
+            "ease": "outQuad"
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "card3_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 4,
+          "fill": "$color.card",
+          "shadow": {
+            "color": "#1D1D2233",
+            "x": 0,
+            "y": 1.2,
+            "blur": 3.5
+          }
+        },
+        {
+          "id": "card3_dot",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.1094,
+            "top": 0.12,
+            "w": 0.155,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.1018,
+                "top": 0.12,
+                "w": 0.1442,
+                "h": 0.17
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.1008,
+                "top": 0.12,
+                "w": 0.1428,
+                "h": 0.17
+              }
+            }
+          }
+        },
+        {
+          "id": "card3_num",
+          "type": "text",
+          "content": "3",
+          "font": "heading",
+          "size": 6,
+          "weight": 900,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.1094,
+            "top": 0.12,
+            "w": 0.155,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.1018,
+                "top": 0.12,
+                "w": 0.1442,
+                "h": 0.17
+              },
+              "size": 5.2
+            },
+            "og": {
+              "frame": {
+                "start": 0.1008,
+                "top": 0.12,
+                "w": 0.1428,
+                "h": 0.17
+              },
+              "size": 5.4
+            }
+          }
+        },
+        {
+          "id": "card3_text",
+          "type": "text",
+          "content": "{{point3}}",
+          "font": "heading",
+          "weight": 900,
+          "size": 8.4,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 3.4,
+          "maxLines": 4,
+          "lineHeight": 1.15,
+          "frame": {
+            "start": 0.09,
+            "top": 0.35,
+            "w": 0.82,
+            "h": 0.56
+          },
+          "formats": {
+            "square": {
+              "size": 7.2
+            },
+            "og": {
+              "size": 7,
+              "minSize": 3.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "card4",
+      "type": "group",
+      "mirror": false,
+      "rotation": 0,
+      "anchor": [
+        "center",
+        "center"
+      ],
+      "frame": {
+        "start": 0.5,
+        "top": 0.58,
+        "w": 0.78,
+        "h": 0.4
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.5,
+            "top": 0.58,
+            "w": 0.66,
+            "h": 0.56
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.73,
+            "top": 0.49,
+            "w": 0.4,
+            "h": 0.64
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                4450,
+                0
+              ],
+              [
+                4610,
+                1
+              ]
+            ],
+            "ease": "linear"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "scale",
+            "values": [
+              [
+                0,
+                1.7
+              ],
+              [
+                4450,
+                1.7
+              ],
+              [
+                4930,
+                1
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                -12
+              ],
+              [
+                4450,
+                -12
+              ],
+              [
+                4930,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                4450,
+                -14
+              ],
+              [
+                4930,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "card4_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 4,
+          "fill": "$color.primary",
+          "shadow": {
+            "color": "#1D1D2233",
+            "x": 0,
+            "y": 1.2,
+            "blur": 3.5
+          }
+        },
+        {
+          "id": "card4_text",
+          "type": "text",
+          "content": "{{final}}",
+          "font": "heading",
+          "weight": 900,
+          "size": 11.5,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3.4,
+          "maxLines": 4,
+          "lineHeight": 1.15,
+          "frame": {
+            "start": 0.09,
+            "top": 0.12,
+            "w": 0.82,
+            "h": 0.76
+          },
+          "formats": {
+            "square": {
+              "size": 8.6
+            },
+            "og": {
+              "size": 8.4,
+              "minSize": 3.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.88,
+            "w": 0.3,
+            "h": 0.05
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 4450,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

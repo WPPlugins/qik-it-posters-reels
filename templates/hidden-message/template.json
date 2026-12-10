@@ -1,0 +1,419 @@
+{
+  "schema": "qikit.template/1",
+  "id": "hidden-message",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "משפט בתוך משפט",
+      "en": "Hidden message",
+      "ar": "رسالة مخفية"
+    },
+    "category": "twist",
+    "pack": "twist",
+    "tier": "pro",
+    "usage": "ads",
+    "tags": [
+      "twist",
+      "hidden",
+      "highlight",
+      "typography"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6500,
+    "fps": 30,
+    "poster": 5500
+  },
+  "brand": {
+    "color": {
+      "primary": "#FF5A36",
+      "bg": "#F4F0E6",
+      "ink": "#1B1B1B",
+      "onPrimary": "#FFFFFF",
+      "muted": "#77736B"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.ink",
+      "color.onPrimary",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "sentence": {
+      "type": "text",
+      "source": "ai.hidden",
+      "maxChars": 140,
+      "default": {
+        "he": "רוב האנשים מחכים לרגע המושלם. *תתחילו* לפני שאתם מרגישים מוכנים, כי *היום* הוא הרגע הכי טוב שיהיה לכם.",
+        "en": "Most people wait for the perfect moment. *Start* before you feel ready, because *today* is the best moment you will get.",
+        "ar": "معظم الناس ينتظرون اللحظة المثالية. *ابدأ* قبل أن تشعر بالاستعداد، لأن *اليوم* هو أفضل لحظة ستحصل عليها."
+      },
+      "label": {
+        "he": "המשפט (*מילה* = חלק מהמסר הנסתר)",
+        "en": "Sentence (*word* = part of the hidden message)",
+        "ar": "الجملة (*كلمة* = جزء من الرسالة المخفية)"
+      }
+    },
+    "hint": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "עכשיו קראו רק את המסומן",
+        "en": "Now read only the marked words",
+        "ar": "الآن اقرأ الكلمات المميزة فقط"
+      },
+      "label": {
+        "he": "רמז",
+        "en": "Hint",
+        "ar": "تلميح"
+      }
+    },
+    "cta": {
+      "type": "text",
+      "source": "ai.cta",
+      "maxChars": 50,
+      "default": {
+        "he": "שמרו את זה לרגע שתצטרכו",
+        "en": "Save this for when you need it",
+        "ar": "احفظ هذا لوقت حاجتك"
+      },
+      "label": {
+        "he": "סיום",
+        "en": "Ending",
+        "ar": "الخاتمة"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "rule",
+      "type": "shape",
+      "shape": "line",
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.5
+      },
+      "frame": {
+        "start": 0.08,
+        "top": 0.16,
+        "w": 0.2,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.1,
+            "w": 0.2,
+            "h": 0.001
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.1,
+            "w": 0.12,
+            "h": 0.001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 0,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "sentence",
+      "type": "text",
+      "content": "{{sentence}}",
+      "fit": "shrink",
+      "align": "start",
+      "font": "heading",
+      "size": 9.4,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 4,
+      "maxLines": 9,
+      "highlight": {
+        "fill": "$color.primary",
+        "color": "$color.onPrimary"
+      },
+      "formats": {
+        "square": {
+          "size": 7,
+          "minSize": 3.4,
+          "maxLines": 8,
+          "frame": {
+            "start": 0.08,
+            "top": 0.14,
+            "w": 0.84,
+            "h": 0.53
+          }
+        },
+        "og": {
+          "size": 8.6,
+          "minSize": 3.6,
+          "maxLines": 7,
+          "frame": {
+            "start": 0.05,
+            "top": 0.16,
+            "w": 0.6,
+            "h": 0.72
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 200,
+          "dur": 2000
+        },
+        {
+          "preset": "highlightSweep",
+          "at": 3200,
+          "dur": 900
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.2,
+        "w": 0.84,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "hint",
+      "type": "text",
+      "content": "{{hint}}",
+      "fit": "shrink",
+      "align": "start",
+      "font": "body",
+      "size": 4.4,
+      "weight": 700,
+      "color": "$color.primary",
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 3.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.7,
+            "w": 0.84,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "size": 5.4,
+          "minSize": 2.8,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.69,
+            "top": 0.22,
+            "w": 0.27,
+            "h": 0.24
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2600,
+          "dur": 400,
+          "ease": "outBack"
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.73,
+        "w": 0.84,
+        "h": 0.05
+      }
+    },
+    {
+      "id": "cta",
+      "type": "text",
+      "content": "{{cta}}",
+      "fit": "shrink",
+      "align": "start",
+      "font": "body",
+      "size": 4.8,
+      "weight": 600,
+      "color": "$color.ink",
+      "minSize": 2.8,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 3.8,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.08,
+            "top": 0.8,
+            "w": 0.84,
+            "h": 0.1
+          }
+        },
+        "og": {
+          "size": 5.2,
+          "minSize": 2.6,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.69,
+            "top": 0.52,
+            "w": 0.27,
+            "h": 0.3
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 4400,
+          "dur": 500,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.8,
+        "w": 0.84,
+        "h": 0.07
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.955,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.69,
+            "top": 0.9,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 4400,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

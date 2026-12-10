@@ -1,0 +1,2989 @@
+{
+  "schema": "qikit.template/1",
+  "id": "slot-machine",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "מכונת מזל",
+      "en": "Slot machine",
+      "ar": "آلة الحظ"
+    },
+    "category": "twist",
+    "pack": "twist",
+    "tier": "pro",
+    "usage": "organic",
+    "tags": [
+      "twist",
+      "slot",
+      "problem",
+      "solution",
+      "price"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5000
+  },
+  "brand": {
+    "color": {
+      "primary": "#E63B2E",
+      "bg": "#FFF3D6",
+      "card": "#FFFFFF",
+      "ink": "#1A1A1A",
+      "onPrimary": "#FFFFFF",
+      "muted": "#8A8378"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.card",
+      "color.ink",
+      "color.onPrimary",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "title": {
+      "type": "text",
+      "source": "ai.hook",
+      "maxChars": 50,
+      "default": {
+        "he": "משכנו בידית. הנה מה שיצא:",
+        "en": "We pulled the lever. Here's what came up:",
+        "ar": "سحبنا الذراع. هذا ما ظهر:"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Title",
+        "ar": "العنوان"
+      }
+    },
+    "label1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 12,
+      "default": {
+        "he": "הבעיה",
+        "en": "Problem",
+        "ar": "المشكلة"
+      },
+      "label": {
+        "he": "תווית 1",
+        "en": "Label 1",
+        "ar": "التسمية 1"
+      }
+    },
+    "label2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 12,
+      "default": {
+        "he": "הפתרון",
+        "en": "Solution",
+        "ar": "الحل"
+      },
+      "label": {
+        "he": "תווית 2",
+        "en": "Label 2",
+        "ar": "التسمية 2"
+      }
+    },
+    "label3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 12,
+      "default": {
+        "he": "המחיר",
+        "en": "Price",
+        "ar": "السعر"
+      },
+      "label": {
+        "he": "תווית 3",
+        "en": "Label 3",
+        "ar": "التسمية 3"
+      }
+    },
+    "slot1": {
+      "type": "text",
+      "source": "ai.problem",
+      "maxChars": 18,
+      "default": {
+        "he": "אין זמן לבשל",
+        "en": "No time to cook",
+        "ar": "لا وقت للطبخ"
+      },
+      "label": {
+        "he": "גלגל 1",
+        "en": "Reel 1",
+        "ar": "البكرة 1"
+      }
+    },
+    "slot2": {
+      "type": "text",
+      "source": "ai.solution",
+      "maxChars": 18,
+      "default": {
+        "he": "ארוחה מוכנה",
+        "en": "A ready meal",
+        "ar": "وجبة جاهزة"
+      },
+      "label": {
+        "he": "גלגל 2",
+        "en": "Reel 2",
+        "ar": "البكرة 2"
+      }
+    },
+    "slot3": {
+      "type": "text",
+      "source": "ai.price",
+      "maxChars": 12,
+      "default": {
+        "he": "₪39",
+        "en": "$12",
+        "ar": "39 ₪"
+      },
+      "label": {
+        "he": "גלגל 3",
+        "en": "Reel 3",
+        "ar": "البكرة 3"
+      }
+    },
+    "cta": {
+      "type": "text",
+      "source": "ai.cta",
+      "maxChars": 40,
+      "default": {
+        "he": "להזמנה: הקישור בביו",
+        "en": "Order: link in bio",
+        "ar": "للطلب: الرابط في البايو"
+      },
+      "label": {
+        "he": "קריאה לפעולה",
+        "en": "Call to action",
+        "ar": "دعوة للإجراء"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "fit": "shrink",
+      "align": "start",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 4,
+      "maxLines": 3,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "minSize": 3.4,
+          "frame": {
+            "start": 0.08,
+            "top": 0.05,
+            "w": 0.84,
+            "h": 0.16
+          }
+        },
+        "og": {
+          "size": 8,
+          "minSize": 3.6,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.04,
+            "top": 0.12,
+            "w": 0.38,
+            "h": 0.44
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 0,
+          "dur": 600
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.1,
+        "w": 0.84,
+        "h": 0.16
+      }
+    },
+    {
+      "id": "lever",
+      "type": "group",
+      "frame": {
+        "start": 0.88,
+        "top": 0.3,
+        "w": 0.07,
+        "h": 0.2
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.88,
+            "top": 0.24,
+            "w": 0.07,
+            "h": 0.25
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.91,
+            "top": 0.1,
+            "w": 0.05,
+            "h": 0.4
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "lever_stick",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.ink",
+          "radius": 1,
+          "frame": {
+            "start": 0.4,
+            "top": 0.08,
+            "w": 0.2,
+            "h": 0.92
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.4,
+                "top": 0.11,
+                "w": 0.2,
+                "h": 0.89
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.4,
+                "top": 0.095,
+                "w": 0.2,
+                "h": 0.905
+              }
+            }
+          }
+        },
+        {
+          "id": "lever_ball",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.1,
+            "top": 0,
+            "w": 0.8,
+            "h": 0.16
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.1,
+                "top": 0,
+                "w": 0.8,
+                "h": 0.22
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.1,
+                "top": 0,
+                "w": 0.8,
+                "h": 0.19
+              }
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                250,
+                20
+              ],
+              [
+                700,
+                0
+              ]
+            ],
+            "ease": "inOutSine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.ink",
+      "radius": 1,
+      "frame": {
+        "start": 0.124,
+        "top": 0.64,
+        "w": 0.672,
+        "h": 0.03
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.124,
+            "top": 0.6799999999999999,
+            "w": 0.672,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.49520000000000003,
+            "top": 0.82,
+            "w": 0.3696,
+            "h": 0.05
+          }
+        }
+      }
+    },
+    {
+      "id": "body",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "radius": 4,
+      "frame": {
+        "start": 0.06,
+        "top": 0.3,
+        "w": 0.8,
+        "h": 0.34
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.24,
+            "w": 0.8,
+            "h": 0.44
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.46,
+            "top": 0.1,
+            "w": 0.44,
+            "h": 0.72
+          }
+        }
+      }
+    },
+    {
+      "id": "window1",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 2,
+      "frame": {
+        "start": 0.092,
+        "top": 0.37,
+        "w": 0.224,
+        "h": 0.2
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.092,
+            "top": 0.33,
+            "w": 0.224,
+            "h": 0.26
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.4776,
+            "top": 0.25,
+            "w": 0.12319999999999999,
+            "h": 0.42
+          }
+        }
+      }
+    },
+    {
+      "id": "window2",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 2,
+      "frame": {
+        "start": 0.348,
+        "top": 0.37,
+        "w": 0.224,
+        "h": 0.2
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.348,
+            "top": 0.33,
+            "w": 0.224,
+            "h": 0.26
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.6184000000000001,
+            "top": 0.25,
+            "w": 0.12319999999999999,
+            "h": 0.42
+          }
+        }
+      }
+    },
+    {
+      "id": "window3",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 2,
+      "frame": {
+        "start": 0.604,
+        "top": 0.37,
+        "w": 0.224,
+        "h": 0.2
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.604,
+            "top": 0.33,
+            "w": 0.224,
+            "h": 0.26
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.7592,
+            "top": 0.25,
+            "w": 0.12319999999999999,
+            "h": 0.42
+          }
+        }
+      }
+    },
+    {
+      "id": "reel1_decoy1",
+      "type": "text",
+      "content": "{{slot2}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.102,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.48760000000000003,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                399,
+                0
+              ],
+              [
+                400,
+                1
+              ],
+              [
+                499,
+                1
+              ],
+              [
+                500,
+                0
+              ],
+              [
+                699,
+                0
+              ],
+              [
+                700,
+                1
+              ],
+              [
+                799,
+                1
+              ],
+              [
+                800,
+                0
+              ],
+              [
+                999,
+                0
+              ],
+              [
+                1000,
+                1
+              ],
+              [
+                1099,
+                1
+              ],
+              [
+                1100,
+                0
+              ],
+              [
+                1299,
+                0
+              ],
+              [
+                1300,
+                1
+              ],
+              [
+                1399,
+                1
+              ],
+              [
+                1400,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                400,
+                -3
+              ],
+              [
+                499,
+                3
+              ],
+              [
+                700,
+                -3
+              ],
+              [
+                799,
+                3
+              ],
+              [
+                1000,
+                -3
+              ],
+              [
+                1099,
+                3
+              ],
+              [
+                1300,
+                -3
+              ],
+              [
+                1399,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.102,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel1_decoy2",
+      "type": "text",
+      "content": "{{slot3}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.102,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.48760000000000003,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                499,
+                0
+              ],
+              [
+                500,
+                1
+              ],
+              [
+                599,
+                1
+              ],
+              [
+                600,
+                0
+              ],
+              [
+                799,
+                0
+              ],
+              [
+                800,
+                1
+              ],
+              [
+                899,
+                1
+              ],
+              [
+                900,
+                0
+              ],
+              [
+                1099,
+                0
+              ],
+              [
+                1100,
+                1
+              ],
+              [
+                1199,
+                1
+              ],
+              [
+                1200,
+                0
+              ],
+              [
+                1399,
+                0
+              ],
+              [
+                1400,
+                1
+              ],
+              [
+                1499,
+                1
+              ],
+              [
+                1500,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                500,
+                -3
+              ],
+              [
+                599,
+                3
+              ],
+              [
+                800,
+                -3
+              ],
+              [
+                899,
+                3
+              ],
+              [
+                1100,
+                -3
+              ],
+              [
+                1199,
+                3
+              ],
+              [
+                1400,
+                -3
+              ],
+              [
+                1499,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.102,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel1_decoy3",
+      "type": "text",
+      "content": "?",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.102,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.48760000000000003,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                599,
+                0
+              ],
+              [
+                600,
+                1
+              ],
+              [
+                699,
+                1
+              ],
+              [
+                700,
+                0
+              ],
+              [
+                899,
+                0
+              ],
+              [
+                900,
+                1
+              ],
+              [
+                999,
+                1
+              ],
+              [
+                1000,
+                0
+              ],
+              [
+                1199,
+                0
+              ],
+              [
+                1200,
+                1
+              ],
+              [
+                1299,
+                1
+              ],
+              [
+                1300,
+                0
+              ],
+              [
+                1499,
+                0
+              ],
+              [
+                1500,
+                1
+              ],
+              [
+                1599,
+                1
+              ],
+              [
+                1600,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                600,
+                -3
+              ],
+              [
+                699,
+                3
+              ],
+              [
+                900,
+                -3
+              ],
+              [
+                999,
+                3
+              ],
+              [
+                1200,
+                -3
+              ],
+              [
+                1299,
+                3
+              ],
+              [
+                1500,
+                -3
+              ],
+              [
+                1599,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.102,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel1",
+      "type": "text",
+      "content": "{{slot1}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.ink",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.102,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.48760000000000003,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1599,
+                0
+              ],
+              [
+                1600,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                1600,
+                -4
+              ],
+              [
+                1900,
+                0
+              ]
+            ],
+            "ease": "outBack"
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.102,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel2_decoy1",
+      "type": "text",
+      "content": "{{slot1}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.358,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.6284000000000001,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                399,
+                0
+              ],
+              [
+                400,
+                1
+              ],
+              [
+                499,
+                1
+              ],
+              [
+                500,
+                0
+              ],
+              [
+                699,
+                0
+              ],
+              [
+                700,
+                1
+              ],
+              [
+                799,
+                1
+              ],
+              [
+                800,
+                0
+              ],
+              [
+                999,
+                0
+              ],
+              [
+                1000,
+                1
+              ],
+              [
+                1099,
+                1
+              ],
+              [
+                1100,
+                0
+              ],
+              [
+                1299,
+                0
+              ],
+              [
+                1300,
+                1
+              ],
+              [
+                1399,
+                1
+              ],
+              [
+                1400,
+                0
+              ],
+              [
+                1599,
+                0
+              ],
+              [
+                1600,
+                1
+              ],
+              [
+                1699,
+                1
+              ],
+              [
+                1700,
+                0
+              ],
+              [
+                1899,
+                0
+              ],
+              [
+                1900,
+                1
+              ],
+              [
+                1999,
+                1
+              ],
+              [
+                2000,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                400,
+                -3
+              ],
+              [
+                499,
+                3
+              ],
+              [
+                700,
+                -3
+              ],
+              [
+                799,
+                3
+              ],
+              [
+                1000,
+                -3
+              ],
+              [
+                1099,
+                3
+              ],
+              [
+                1300,
+                -3
+              ],
+              [
+                1399,
+                3
+              ],
+              [
+                1600,
+                -3
+              ],
+              [
+                1699,
+                3
+              ],
+              [
+                1900,
+                -3
+              ],
+              [
+                1999,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.358,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel2_decoy2",
+      "type": "text",
+      "content": "{{slot3}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.358,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.6284000000000001,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                499,
+                0
+              ],
+              [
+                500,
+                1
+              ],
+              [
+                599,
+                1
+              ],
+              [
+                600,
+                0
+              ],
+              [
+                799,
+                0
+              ],
+              [
+                800,
+                1
+              ],
+              [
+                899,
+                1
+              ],
+              [
+                900,
+                0
+              ],
+              [
+                1099,
+                0
+              ],
+              [
+                1100,
+                1
+              ],
+              [
+                1199,
+                1
+              ],
+              [
+                1200,
+                0
+              ],
+              [
+                1399,
+                0
+              ],
+              [
+                1400,
+                1
+              ],
+              [
+                1499,
+                1
+              ],
+              [
+                1500,
+                0
+              ],
+              [
+                1699,
+                0
+              ],
+              [
+                1700,
+                1
+              ],
+              [
+                1799,
+                1
+              ],
+              [
+                1800,
+                0
+              ],
+              [
+                1999,
+                0
+              ],
+              [
+                2000,
+                1
+              ],
+              [
+                2099,
+                1
+              ],
+              [
+                2100,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                500,
+                -3
+              ],
+              [
+                599,
+                3
+              ],
+              [
+                800,
+                -3
+              ],
+              [
+                899,
+                3
+              ],
+              [
+                1100,
+                -3
+              ],
+              [
+                1199,
+                3
+              ],
+              [
+                1400,
+                -3
+              ],
+              [
+                1499,
+                3
+              ],
+              [
+                1700,
+                -3
+              ],
+              [
+                1799,
+                3
+              ],
+              [
+                2000,
+                -3
+              ],
+              [
+                2099,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.358,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel2_decoy3",
+      "type": "text",
+      "content": "?",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.358,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.6284000000000001,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                599,
+                0
+              ],
+              [
+                600,
+                1
+              ],
+              [
+                699,
+                1
+              ],
+              [
+                700,
+                0
+              ],
+              [
+                899,
+                0
+              ],
+              [
+                900,
+                1
+              ],
+              [
+                999,
+                1
+              ],
+              [
+                1000,
+                0
+              ],
+              [
+                1199,
+                0
+              ],
+              [
+                1200,
+                1
+              ],
+              [
+                1299,
+                1
+              ],
+              [
+                1300,
+                0
+              ],
+              [
+                1499,
+                0
+              ],
+              [
+                1500,
+                1
+              ],
+              [
+                1599,
+                1
+              ],
+              [
+                1600,
+                0
+              ],
+              [
+                1799,
+                0
+              ],
+              [
+                1800,
+                1
+              ],
+              [
+                1899,
+                1
+              ],
+              [
+                1900,
+                0
+              ],
+              [
+                2099,
+                0
+              ],
+              [
+                2100,
+                1
+              ],
+              [
+                2199,
+                1
+              ],
+              [
+                2200,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                600,
+                -3
+              ],
+              [
+                699,
+                3
+              ],
+              [
+                900,
+                -3
+              ],
+              [
+                999,
+                3
+              ],
+              [
+                1200,
+                -3
+              ],
+              [
+                1299,
+                3
+              ],
+              [
+                1500,
+                -3
+              ],
+              [
+                1599,
+                3
+              ],
+              [
+                1800,
+                -3
+              ],
+              [
+                1899,
+                3
+              ],
+              [
+                2100,
+                -3
+              ],
+              [
+                2199,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.358,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel2",
+      "type": "text",
+      "content": "{{slot2}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.ink",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.358,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.6284000000000001,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2199,
+                0
+              ],
+              [
+                2200,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                2200,
+                -4
+              ],
+              [
+                2500,
+                0
+              ]
+            ],
+            "ease": "outBack"
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.358,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel3_decoy1",
+      "type": "text",
+      "content": "{{slot1}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.614,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.7692,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                399,
+                0
+              ],
+              [
+                400,
+                1
+              ],
+              [
+                499,
+                1
+              ],
+              [
+                500,
+                0
+              ],
+              [
+                699,
+                0
+              ],
+              [
+                700,
+                1
+              ],
+              [
+                799,
+                1
+              ],
+              [
+                800,
+                0
+              ],
+              [
+                999,
+                0
+              ],
+              [
+                1000,
+                1
+              ],
+              [
+                1099,
+                1
+              ],
+              [
+                1100,
+                0
+              ],
+              [
+                1299,
+                0
+              ],
+              [
+                1300,
+                1
+              ],
+              [
+                1399,
+                1
+              ],
+              [
+                1400,
+                0
+              ],
+              [
+                1599,
+                0
+              ],
+              [
+                1600,
+                1
+              ],
+              [
+                1699,
+                1
+              ],
+              [
+                1700,
+                0
+              ],
+              [
+                1899,
+                0
+              ],
+              [
+                1900,
+                1
+              ],
+              [
+                1999,
+                1
+              ],
+              [
+                2000,
+                0
+              ],
+              [
+                2199,
+                0
+              ],
+              [
+                2200,
+                1
+              ],
+              [
+                2299,
+                1
+              ],
+              [
+                2300,
+                0
+              ],
+              [
+                2499,
+                0
+              ],
+              [
+                2500,
+                1
+              ],
+              [
+                2599,
+                1
+              ],
+              [
+                2600,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                400,
+                -3
+              ],
+              [
+                499,
+                3
+              ],
+              [
+                700,
+                -3
+              ],
+              [
+                799,
+                3
+              ],
+              [
+                1000,
+                -3
+              ],
+              [
+                1099,
+                3
+              ],
+              [
+                1300,
+                -3
+              ],
+              [
+                1399,
+                3
+              ],
+              [
+                1600,
+                -3
+              ],
+              [
+                1699,
+                3
+              ],
+              [
+                1900,
+                -3
+              ],
+              [
+                1999,
+                3
+              ],
+              [
+                2200,
+                -3
+              ],
+              [
+                2299,
+                3
+              ],
+              [
+                2500,
+                -3
+              ],
+              [
+                2599,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.614,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel3_decoy2",
+      "type": "text",
+      "content": "{{slot2}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.614,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.7692,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                499,
+                0
+              ],
+              [
+                500,
+                1
+              ],
+              [
+                599,
+                1
+              ],
+              [
+                600,
+                0
+              ],
+              [
+                799,
+                0
+              ],
+              [
+                800,
+                1
+              ],
+              [
+                899,
+                1
+              ],
+              [
+                900,
+                0
+              ],
+              [
+                1099,
+                0
+              ],
+              [
+                1100,
+                1
+              ],
+              [
+                1199,
+                1
+              ],
+              [
+                1200,
+                0
+              ],
+              [
+                1399,
+                0
+              ],
+              [
+                1400,
+                1
+              ],
+              [
+                1499,
+                1
+              ],
+              [
+                1500,
+                0
+              ],
+              [
+                1699,
+                0
+              ],
+              [
+                1700,
+                1
+              ],
+              [
+                1799,
+                1
+              ],
+              [
+                1800,
+                0
+              ],
+              [
+                1999,
+                0
+              ],
+              [
+                2000,
+                1
+              ],
+              [
+                2099,
+                1
+              ],
+              [
+                2100,
+                0
+              ],
+              [
+                2299,
+                0
+              ],
+              [
+                2300,
+                1
+              ],
+              [
+                2399,
+                1
+              ],
+              [
+                2400,
+                0
+              ],
+              [
+                2599,
+                0
+              ],
+              [
+                2600,
+                1
+              ],
+              [
+                2699,
+                1
+              ],
+              [
+                2700,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                500,
+                -3
+              ],
+              [
+                599,
+                3
+              ],
+              [
+                800,
+                -3
+              ],
+              [
+                899,
+                3
+              ],
+              [
+                1100,
+                -3
+              ],
+              [
+                1199,
+                3
+              ],
+              [
+                1400,
+                -3
+              ],
+              [
+                1499,
+                3
+              ],
+              [
+                1700,
+                -3
+              ],
+              [
+                1799,
+                3
+              ],
+              [
+                2000,
+                -3
+              ],
+              [
+                2099,
+                3
+              ],
+              [
+                2300,
+                -3
+              ],
+              [
+                2399,
+                3
+              ],
+              [
+                2600,
+                -3
+              ],
+              [
+                2699,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.614,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel3_decoy3",
+      "type": "text",
+      "content": "?",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.muted",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.614,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.7692,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                599,
+                0
+              ],
+              [
+                600,
+                1
+              ],
+              [
+                699,
+                1
+              ],
+              [
+                700,
+                0
+              ],
+              [
+                899,
+                0
+              ],
+              [
+                900,
+                1
+              ],
+              [
+                999,
+                1
+              ],
+              [
+                1000,
+                0
+              ],
+              [
+                1199,
+                0
+              ],
+              [
+                1200,
+                1
+              ],
+              [
+                1299,
+                1
+              ],
+              [
+                1300,
+                0
+              ],
+              [
+                1499,
+                0
+              ],
+              [
+                1500,
+                1
+              ],
+              [
+                1599,
+                1
+              ],
+              [
+                1600,
+                0
+              ],
+              [
+                1799,
+                0
+              ],
+              [
+                1800,
+                1
+              ],
+              [
+                1899,
+                1
+              ],
+              [
+                1900,
+                0
+              ],
+              [
+                2099,
+                0
+              ],
+              [
+                2100,
+                1
+              ],
+              [
+                2199,
+                1
+              ],
+              [
+                2200,
+                0
+              ],
+              [
+                2399,
+                0
+              ],
+              [
+                2400,
+                1
+              ],
+              [
+                2499,
+                1
+              ],
+              [
+                2500,
+                0
+              ],
+              [
+                2699,
+                0
+              ],
+              [
+                2700,
+                1
+              ],
+              [
+                2799,
+                1
+              ],
+              [
+                2800,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                600,
+                -3
+              ],
+              [
+                699,
+                3
+              ],
+              [
+                900,
+                -3
+              ],
+              [
+                999,
+                3
+              ],
+              [
+                1200,
+                -3
+              ],
+              [
+                1299,
+                3
+              ],
+              [
+                1500,
+                -3
+              ],
+              [
+                1599,
+                3
+              ],
+              [
+                1800,
+                -3
+              ],
+              [
+                1899,
+                3
+              ],
+              [
+                2100,
+                -3
+              ],
+              [
+                2199,
+                3
+              ],
+              [
+                2400,
+                -3
+              ],
+              [
+                2499,
+                3
+              ],
+              [
+                2700,
+                -3
+              ],
+              [
+                2799,
+                3
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.614,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "reel3",
+      "type": "text",
+      "content": "{{slot3}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "weight": 900,
+      "color": "$color.ink",
+      "size": 5.6,
+      "minSize": 2.6,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.2,
+          "frame": {
+            "start": 0.614,
+            "top": 0.3612,
+            "w": 0.20400000000000001,
+            "h": 0.1976
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "minSize": 2,
+          "frame": {
+            "start": 0.7692,
+            "top": 0.3004,
+            "w": 0.10319999999999999,
+            "h": 0.3192
+          }
+        }
+      },
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2799,
+                0
+              ],
+              [
+                2800,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                2800,
+                -4
+              ],
+              [
+                3100,
+                0
+              ]
+            ],
+            "ease": "outBack"
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.614,
+        "top": 0.394,
+        "w": 0.20400000000000001,
+        "h": 0.15200000000000002
+      }
+    },
+    {
+      "id": "band_top",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "frame": {
+        "start": 0.076,
+        "top": 0.32,
+        "w": 0.768,
+        "h": 0.05
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.076,
+            "top": 0.28,
+            "w": 0.768,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.4688,
+            "top": 0.2,
+            "w": 0.4224,
+            "h": 0.05
+          }
+        }
+      }
+    },
+    {
+      "id": "band_bottom",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "frame": {
+        "start": 0.076,
+        "top": 0.5700000000000001,
+        "w": 0.768,
+        "h": 0.05
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.076,
+            "top": 0.5900000000000001,
+            "w": 0.768,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.4688,
+            "top": 0.6699999999999999,
+            "w": 0.4224,
+            "h": 0.05
+          }
+        }
+      }
+    },
+    {
+      "id": "label1",
+      "type": "text",
+      "content": "{{label1}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "body",
+      "size": 3.4,
+      "weight": 700,
+      "color": "$color.onPrimary",
+      "minSize": 2,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 3,
+          "frame": {
+            "start": 0.092,
+            "top": 0.265,
+            "w": 0.224,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 3.6,
+          "frame": {
+            "start": 0.4776,
+            "top": 0.14,
+            "w": 0.12319999999999999,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 200,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.092,
+        "top": 0.325,
+        "w": 0.224,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "label2",
+      "type": "text",
+      "content": "{{label2}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "body",
+      "size": 3.4,
+      "weight": 700,
+      "color": "$color.onPrimary",
+      "minSize": 2,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 3,
+          "frame": {
+            "start": 0.348,
+            "top": 0.265,
+            "w": 0.224,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 3.6,
+          "frame": {
+            "start": 0.6184000000000001,
+            "top": 0.14,
+            "w": 0.12319999999999999,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 200,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.348,
+        "top": 0.325,
+        "w": 0.224,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "label3",
+      "type": "text",
+      "content": "{{label3}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "body",
+      "size": 3.4,
+      "weight": 700,
+      "color": "$color.onPrimary",
+      "minSize": 2,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 3,
+          "frame": {
+            "start": 0.604,
+            "top": 0.265,
+            "w": 0.224,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 3.6,
+          "frame": {
+            "start": 0.7592,
+            "top": 0.14,
+            "w": 0.12319999999999999,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 200,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.604,
+        "top": 0.325,
+        "w": 0.224,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "win_frame",
+      "type": "shape",
+      "shape": "rect",
+      "radius": 3,
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.8
+      },
+      "frame": {
+        "start": 0.076,
+        "top": 0.36,
+        "w": 0.768,
+        "h": 0.22
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.076,
+            "top": 0.32,
+            "w": 0.768,
+            "h": 0.28
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.4688,
+            "top": 0.24,
+            "w": 0.4224,
+            "h": 0.44
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3200,
+          "dur": 200
+        },
+        {
+          "preset": "pulse",
+          "at": 3400,
+          "dur": 600,
+          "repeat": 2
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "text",
+      "content": "{{cta}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "size": 5.6,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 3,
+      "maxLines": 2,
+      "formats": {
+        "square": {
+          "size": 4.4,
+          "minSize": 2.6,
+          "frame": {
+            "start": 0.08,
+            "top": 0.8,
+            "w": 0.84,
+            "h": 0.1
+          }
+        },
+        "og": {
+          "size": 5.2,
+          "minSize": 2.6,
+          "maxLines": 3,
+          "align": "start",
+          "frame": {
+            "start": 0.04,
+            "top": 0.64,
+            "w": 0.38,
+            "h": 0.2
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 3700,
+          "dur": 450,
+          "ease": "outBack"
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.72,
+        "w": 0.84,
+        "h": 0.08
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.9,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.955,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.04,
+            "top": 0.9,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3700,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

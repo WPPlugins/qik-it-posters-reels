@@ -1,0 +1,503 @@
+{
+  "schema": "qikit.template/1",
+  "id": "price-tag",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "תגית מחיר",
+      "en": "Price tag",
+      "ar": "بطاقة السعر"
+    },
+    "category": "commerce",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "product",
+      "price"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 4500
+  },
+  "brand": {
+    "color": {
+      "primary": "#D2372C",
+      "bg": "#E8E0D2",
+      "paper": "#FBF6EC",
+      "ink": "#1B1A17",
+      "muted": "#6B6459",
+      "string": "#3A332B"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.paper",
+      "color.ink",
+      "color.muted",
+      "color.string"
+    ]
+  },
+  "fields": {
+    "photo": {
+      "type": "image",
+      "source": "product.image",
+      "optional": true
+    },
+    "title": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 40,
+      "default": {
+        "he": "קפוצ'ון כותנה אורגנית",
+        "en": "Organic cotton hoodie",
+        "ar": "هودي قطن عضوي"
+      },
+      "label": {
+        "he": "שם המוצר",
+        "en": "Product name",
+        "ar": "اسم المنتج"
+      }
+    },
+    "price": {
+      "type": "text",
+      "source": "product.price",
+      "maxChars": 16,
+      "default": {
+        "he": "₪129.90",
+        "en": "$129.90",
+        "ar": "129.90 ر.س"
+      },
+      "label": {
+        "he": "מחיר",
+        "en": "Price",
+        "ar": "السعر"
+      }
+    },
+    "note": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 22,
+      "default": {
+        "he": "רק השבוע",
+        "en": "This week only",
+        "ar": "هذا الأسبوع فقط"
+      },
+      "label": {
+        "he": "מדבקה",
+        "en": "Sticker",
+        "ar": "ملصق"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "photo",
+      "type": "image",
+      "src": "{{photo}}",
+      "visibleIf": "photo",
+      "fit": "cover",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "filter": {
+        "darken": 0.35
+      },
+      "animations": [
+        {
+          "preset": "kenBurns",
+          "at": 0,
+          "dur": 6000
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "type": "group",
+      "frame": {
+        "start": 0.17,
+        "top": 0.16,
+        "w": 0.66,
+        "h": 0.66
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.24,
+            "top": 0.02,
+            "w": 0.52,
+            "h": 0.94
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.02,
+            "w": 0.4,
+            "h": 0.96
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "string",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.string",
+          "frame": {
+            "start": 0.494,
+            "top": 0,
+            "w": 0.012,
+            "h": 0.2
+          }
+        },
+        {
+          "id": "body",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 3,
+          "fill": "$color.paper",
+          "shadow": {
+            "color": "#00000055",
+            "y": 1.4,
+            "blur": 4
+          },
+          "frame": {
+            "start": 0,
+            "top": 0.16,
+            "w": 1,
+            "h": 0.84
+          }
+        },
+        {
+          "id": "hole",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.bg",
+          "stroke": {
+            "color": "$color.string",
+            "width": 0.5
+          },
+          "frame": {
+            "start": 0.455,
+            "top": 0.2,
+            "w": 0.09,
+            "h": 0.055
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.45,
+                "w": 0.1,
+                "h": 0.05
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.44,
+                "w": 0.12,
+                "h": 0.05
+              }
+            }
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "content": "{{title}}",
+          "font": "heading",
+          "size": 5.6,
+          "weight": 700,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3.6,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.31,
+            "w": 0.84,
+            "h": 0.18
+          },
+          "formats": {
+            "og": {
+              "size": 9,
+              "minSize": 5
+            }
+          }
+        },
+        {
+          "id": "rule",
+          "type": "shape",
+          "shape": "line",
+          "stroke": {
+            "color": "$color.muted",
+            "width": 0.35,
+            "dash": [
+              1.2,
+              1
+            ]
+          },
+          "frame": {
+            "start": 0.1,
+            "top": 0.52,
+            "w": 0.8,
+            "h": 0.001
+          }
+        },
+        {
+          "id": "price",
+          "type": "text",
+          "content": "{{price}}",
+          "font": "heading",
+          "size": 13,
+          "weight": 900,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 6,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.05,
+            "top": 0.55,
+            "w": 0.9,
+            "h": 0.2
+          },
+          "formats": {
+            "og": {
+              "size": 20,
+              "minSize": 9
+            }
+          },
+          "animations": [
+            {
+              "preset": "counter",
+              "at": 1300,
+              "dur": 1300,
+              "ease": "outCubic"
+            }
+          ]
+        },
+        {
+          "id": "pill",
+          "type": "group",
+          "frame": {
+            "start": 0.2,
+            "top": 0.8,
+            "w": 0.6,
+            "h": 0.1
+          },
+          "children": [
+            {
+              "id": "pill_bg",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 5,
+              "fill": "$color.primary"
+            },
+            {
+              "id": "note",
+              "type": "text",
+              "content": "{{note}}",
+              "font": "body",
+              "size": 3.8,
+              "weight": 700,
+              "color": "#FFFFFF",
+              "align": "center",
+              "fit": "shrink",
+              "minSize": 2.4,
+              "maxLines": 1,
+              "frame": {
+                "start": 0.06,
+                "top": 0.1,
+                "w": 0.88,
+                "h": 0.8
+              },
+              "formats": {
+                "og": {
+                  "size": 6,
+                  "minSize": 3.6
+                }
+              }
+            }
+          ],
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 2700,
+              "dur": 500
+            },
+            {
+              "preset": "pulse",
+              "at": 3300,
+              "dur": 600
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "top",
+          "at": 200,
+          "dur": 700,
+          "ease": "outBack"
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                900,
+                -7
+              ],
+              [
+                1300,
+                4
+              ],
+              [
+                1700,
+                -2
+              ],
+              [
+                2100,
+                0
+              ]
+            ],
+            "ease": "inOutSine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.86,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.965,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.72,
+            "top": 0.9,
+            "w": 0.26,
+            "h": 0.06
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

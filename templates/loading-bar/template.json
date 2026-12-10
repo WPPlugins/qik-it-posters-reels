@@ -1,0 +1,532 @@
+{
+  "schema": "qikit.template/1",
+  "id": "loading-bar",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "פס טעינה",
+      "en": "Loading bar",
+      "ar": "شريط التحميل"
+    },
+    "category": "funny",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "loading",
+      "funny",
+      "percent",
+      "ui"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 7000,
+    "fps": 30,
+    "poster": 6000
+  },
+  "brand": {
+    "color": {
+      "primary": "#FF6A1A",
+      "bg": "#F4F1EA",
+      "ink": "#16140F",
+      "card": "#FFFFFF",
+      "muted": "#77726A"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.ink",
+      "color.card",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "title": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 50,
+      "default": {
+        "he": "טוען את סוף השבוע...",
+        "en": "Loading the weekend...",
+        "ar": "جارٍ تحميل نهاية الأسبوع..."
+      },
+      "label": {
+        "he": "מה נטען",
+        "en": "What is loading",
+        "ar": "ما الذي يُحمَّل"
+      }
+    },
+    "percent": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 6,
+      "default": {
+        "he": "99%",
+        "en": "99%",
+        "ar": "99%"
+      },
+      "label": {
+        "he": "אחוז (הפס נעצר בו)",
+        "en": "Percent (the bar stops there)",
+        "ar": "النسبة (يتوقف الشريط عندها)"
+      }
+    },
+    "punch": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 70,
+      "default": {
+        "he": "נתקע. מישהו שכח לשים קפה.",
+        "en": "Stuck. Someone forgot the coffee.",
+        "ar": "توقّف. أحدهم نسي القهوة."
+      },
+      "label": {
+        "he": "הפאנץ'",
+        "en": "Punchline",
+        "ar": "النكتة"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "card",
+      "type": "shape",
+      "shape": "rect",
+      "radius": 3,
+      "fill": "$color.card",
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.7
+      },
+      "shadow": {
+        "color": "#16140F22",
+        "y": 1.2,
+        "blur": 3
+      },
+      "frame": {
+        "start": 0.08,
+        "top": 0.27,
+        "w": 0.84,
+        "h": 0.42
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.1,
+            "w": 0.84,
+            "h": 0.6
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.04,
+            "top": 0.07,
+            "w": 0.92,
+            "h": 0.66
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 0,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "fit": "shrink",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 3.6,
+      "maxLines": 2,
+      "align": "start",
+      "animations": [
+        {
+          "preset": "typewriter",
+          "at": 350,
+          "dur": 800
+        }
+      ],
+      "frame": {
+        "start": 0.14,
+        "top": 0.31,
+        "w": 0.72,
+        "h": 0.13
+      },
+      "formats": {
+        "square": {
+          "size": 7.4,
+          "frame": {
+            "start": 0.14,
+            "top": 0.16,
+            "w": 0.72,
+            "h": 0.18
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 5,
+          "frame": {
+            "start": 0.08,
+            "top": 0.12,
+            "w": 0.84,
+            "h": 0.24
+          }
+        }
+      }
+    },
+    {
+      "id": "track",
+      "type": "shape",
+      "shape": "rect",
+      "radius": 1.6,
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.6
+      },
+      "frame": {
+        "start": 0.14,
+        "top": 0.475,
+        "w": 0.72,
+        "h": 0.045
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.14,
+            "top": 0.38,
+            "w": 0.72,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.42,
+            "w": 0.64,
+            "h": 0.16
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1000,
+          "dur": 300
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "type": "shape",
+      "shape": "line",
+      "mirror": true,
+      "extent": "{{percent}}",
+      "stroke": {
+        "color": "$color.primary",
+        "width": 4.4
+      },
+      "frame": {
+        "start": 0.155,
+        "top": 0.4975,
+        "w": 0.69,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.155,
+            "top": 0.415,
+            "w": 0.69,
+            "h": 0.001
+          }
+        },
+        "og": {
+          "visible": false
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 1300,
+          "dur": 2600,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "barOg",
+      "type": "shape",
+      "shape": "line",
+      "mirror": true,
+      "extent": "{{percent}}",
+      "stroke": {
+        "color": "$color.primary",
+        "width": 9
+      },
+      "frame": {
+        "start": 0.095,
+        "top": 0.5,
+        "w": 0.61,
+        "h": 0.001
+      },
+      "formats": {
+        "story": {
+          "visible": false
+        },
+        "square": {
+          "visible": false
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 1300,
+          "dur": 2600,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "percent",
+      "type": "text",
+      "content": "{{percent}}",
+      "fit": "shrink",
+      "font": "heading",
+      "size": 12,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 5,
+      "maxLines": 1,
+      "align": "center",
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 200
+        },
+        {
+          "preset": "counter",
+          "at": 1300,
+          "dur": 2600,
+          "ease": "outCubic"
+        },
+        {
+          "preset": "shake",
+          "at": 4100,
+          "dur": 600
+        }
+      ],
+      "frame": {
+        "start": 0.14,
+        "top": 0.55,
+        "w": 0.72,
+        "h": 0.1
+      },
+      "formats": {
+        "square": {
+          "size": 11,
+          "frame": {
+            "start": 0.14,
+            "top": 0.48,
+            "w": 0.72,
+            "h": 0.15
+          }
+        },
+        "og": {
+          "size": 13,
+          "minSize": 6,
+          "frame": {
+            "start": 0.73,
+            "top": 0.38,
+            "w": 0.2,
+            "h": 0.24
+          }
+        }
+      }
+    },
+    {
+      "id": "punch",
+      "type": "text",
+      "content": "{{punch}}",
+      "fit": "shrink",
+      "font": "heading",
+      "size": 6.4,
+      "weight": 800,
+      "color": "$color.primary",
+      "minSize": 3.4,
+      "maxLines": 3,
+      "align": "center",
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 4800,
+          "dur": 700
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.73,
+        "w": 0.84,
+        "h": 0.14
+      },
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.06,
+            "top": 0.74,
+            "w": 0.88,
+            "h": 0.18
+          }
+        },
+        "og": {
+          "size": 9,
+          "minSize": 4,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.04,
+            "top": 0.76,
+            "w": 0.92,
+            "h": 0.16
+          }
+        }
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.955,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.37,
+            "top": 0.93,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

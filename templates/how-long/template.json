@@ -1,0 +1,803 @@
+{
+  "schema": "qikit.template/1",
+  "id": "how-long",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "כמה זמן זה לוקח",
+      "en": "How long it takes",
+      "ar": "كم يستغرق ذلك"
+    },
+    "category": "data",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "ads",
+    "tags": [
+      "time",
+      "clock",
+      "fast",
+      "easy",
+      "service"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 4800
+  },
+  "brand": {
+    "color": {
+      "primary": "#E4572E",
+      "bg": "#E6EEF2",
+      "face": "#FFFFFF",
+      "ink": "#15232B",
+      "muted": "#5E6E77"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.face",
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "question": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 50,
+      "default": {
+        "he": "כמה זמן לוקח להזמין שולחן אצלנו?",
+        "en": "How long does it take to book a table?",
+        "ar": "كم يستغرق حجز طاولة عندنا؟"
+      },
+      "label": {
+        "he": "השאלה",
+        "en": "Question",
+        "ar": "السؤال"
+      }
+    },
+    "time": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 14,
+      "default": {
+        "he": "2 דקות",
+        "en": "2 minutes",
+        "ar": "دقيقتان"
+      },
+      "label": {
+        "he": "כמה זמן",
+        "en": "How long",
+        "ar": "كم من الوقت"
+      }
+    },
+    "text": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 90,
+      "default": {
+        "he": "בלי לחכות על הקו. נכנסים לאתר, בוחרים שעה, וזהו.",
+        "en": "No waiting on hold. Open the site, pick a time, done.",
+        "ar": "بلا انتظار على الهاتف. ادخل الموقع، اختر الوقت، وانتهى."
+      },
+      "label": {
+        "he": "משפט",
+        "en": "Sentence",
+        "ar": "جملة"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "question",
+      "type": "text",
+      "content": "{{question}}",
+      "fit": "shrink",
+      "maxLines": 2,
+      "align": "center",
+      "font": "heading",
+      "size": 7.4,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 4.4,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "minSize": 3.8,
+          "align": "center",
+          "frame": {
+            "start": 0.07,
+            "top": 0.06,
+            "w": 0.86,
+            "h": 0.19
+          }
+        },
+        "og": {
+          "size": 8,
+          "minSize": 4.6,
+          "align": "start",
+          "frame": {
+            "start": 0.48,
+            "top": 0.1,
+            "w": 0.47,
+            "h": 0.3
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 100,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.11,
+        "w": 0.84,
+        "h": 0.11
+      }
+    },
+    {
+      "id": "clock",
+      "type": "group",
+      "frame": {
+        "start": 0.2,
+        "top": 0.25,
+        "w": 0.6,
+        "h": 0.3375
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.07,
+            "top": 0.3,
+            "w": 0.42,
+            "h": 0.42
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.14,
+            "w": 0.378,
+            "h": 0.72
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "face",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.face",
+          "stroke": {
+            "color": "$color.ink",
+            "width": 1.2
+          },
+          "shadow": {
+            "color": "#00000026",
+            "y": 1,
+            "blur": 3
+          }
+        },
+        {
+          "id": "ring",
+          "type": "shape",
+          "shape": "ellipse",
+          "extent": 1,
+          "stroke": {
+            "color": "$color.primary",
+            "width": 1.6
+          },
+          "frame": {
+            "start": 0.15,
+            "top": 0.15,
+            "w": 0.7,
+            "h": 0.7
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 700,
+              "dur": 2000,
+              "ease": "inOutCubic"
+            }
+          ]
+        },
+        {
+          "id": "tick0",
+          "type": "group",
+          "rotation": 0,
+          "children": [
+            {
+              "id": "tickm0",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 1,
+              "frame": {
+                "start": 0.482,
+                "top": 0.045,
+                "w": 0.036,
+                "h": 0.085
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick1",
+          "type": "group",
+          "rotation": 30,
+          "children": [
+            {
+              "id": "tickm1",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 0.5,
+              "frame": {
+                "start": 0.488,
+                "top": 0.05,
+                "w": 0.024,
+                "h": 0.055
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick2",
+          "type": "group",
+          "rotation": 60,
+          "children": [
+            {
+              "id": "tickm2",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 0.5,
+              "frame": {
+                "start": 0.488,
+                "top": 0.05,
+                "w": 0.024,
+                "h": 0.055
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick3",
+          "type": "group",
+          "rotation": 90,
+          "children": [
+            {
+              "id": "tickm3",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 1,
+              "frame": {
+                "start": 0.482,
+                "top": 0.045,
+                "w": 0.036,
+                "h": 0.085
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick4",
+          "type": "group",
+          "rotation": 120,
+          "children": [
+            {
+              "id": "tickm4",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 0.5,
+              "frame": {
+                "start": 0.488,
+                "top": 0.05,
+                "w": 0.024,
+                "h": 0.055
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick5",
+          "type": "group",
+          "rotation": 150,
+          "children": [
+            {
+              "id": "tickm5",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 0.5,
+              "frame": {
+                "start": 0.488,
+                "top": 0.05,
+                "w": 0.024,
+                "h": 0.055
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick6",
+          "type": "group",
+          "rotation": 180,
+          "children": [
+            {
+              "id": "tickm6",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 1,
+              "frame": {
+                "start": 0.482,
+                "top": 0.045,
+                "w": 0.036,
+                "h": 0.085
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick7",
+          "type": "group",
+          "rotation": 210,
+          "children": [
+            {
+              "id": "tickm7",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 0.5,
+              "frame": {
+                "start": 0.488,
+                "top": 0.05,
+                "w": 0.024,
+                "h": 0.055
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick8",
+          "type": "group",
+          "rotation": 240,
+          "children": [
+            {
+              "id": "tickm8",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 0.5,
+              "frame": {
+                "start": 0.488,
+                "top": 0.05,
+                "w": 0.024,
+                "h": 0.055
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick9",
+          "type": "group",
+          "rotation": 270,
+          "children": [
+            {
+              "id": "tickm9",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 1,
+              "frame": {
+                "start": 0.482,
+                "top": 0.045,
+                "w": 0.036,
+                "h": 0.085
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick10",
+          "type": "group",
+          "rotation": 300,
+          "children": [
+            {
+              "id": "tickm10",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 0.5,
+              "frame": {
+                "start": 0.488,
+                "top": 0.05,
+                "w": 0.024,
+                "h": 0.055
+              }
+            }
+          ]
+        },
+        {
+          "id": "tick11",
+          "type": "group",
+          "rotation": 330,
+          "children": [
+            {
+              "id": "tickm11",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.4,
+              "fill": "$color.ink",
+              "opacity": 0.5,
+              "frame": {
+                "start": 0.488,
+                "top": 0.05,
+                "w": 0.024,
+                "h": 0.055
+              }
+            }
+          ]
+        },
+        {
+          "id": "hourHand",
+          "type": "group",
+          "rotation": 300,
+          "children": [
+            {
+              "id": "hourHandm",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.8,
+              "fill": "$color.ink",
+              "frame": {
+                "start": 0.475,
+                "top": 0.25,
+                "w": 0.05,
+                "h": 0.27
+              }
+            }
+          ],
+          "animations": [
+            {
+              "keyframes": {
+                "prop": "rotation",
+                "values": [
+                  [
+                    700,
+                    0
+                  ],
+                  [
+                    2700,
+                    30
+                  ]
+                ],
+                "ease": "inOutCubic"
+              }
+            }
+          ]
+        },
+        {
+          "id": "minuteHand",
+          "type": "group",
+          "rotation": 0,
+          "children": [
+            {
+              "id": "minuteHandm",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 0.8,
+              "fill": "$color.ink",
+              "frame": {
+                "start": 0.484,
+                "top": 0.12,
+                "w": 0.032,
+                "h": 0.4
+              }
+            }
+          ],
+          "animations": [
+            {
+              "keyframes": {
+                "prop": "rotation",
+                "values": [
+                  [
+                    700,
+                    0
+                  ],
+                  [
+                    2700,
+                    360
+                  ]
+                ],
+                "ease": "inOutCubic"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hub",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.primary",
+          "stroke": {
+            "color": "$color.face",
+            "width": 0.5
+          },
+          "frame": {
+            "start": 0.46,
+            "top": 0.46,
+            "w": 0.08,
+            "h": 0.08
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "scaleIn",
+          "at": 0,
+          "dur": 500,
+          "ease": "outBack"
+        },
+        {
+          "preset": "pulse",
+          "at": 2750,
+          "dur": 450
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "type": "text",
+      "content": "{{time}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 17,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 8,
+      "formats": {
+        "square": {
+          "size": 12,
+          "minSize": 4.6,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.33,
+            "w": 0.4,
+            "h": 0.15
+          }
+        },
+        "og": {
+          "size": 15,
+          "minSize": 7,
+          "align": "start",
+          "frame": {
+            "start": 0.48,
+            "top": 0.42,
+            "w": 0.47,
+            "h": 0.2
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2850,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.6,
+        "w": 0.88,
+        "h": 0.11
+      }
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "content": "{{text}}",
+      "fit": "shrink",
+      "maxLines": 3,
+      "align": "center",
+      "font": "body",
+      "size": 5.4,
+      "color": "$color.ink",
+      "minSize": 3.2,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "minSize": 2.8,
+          "align": "start",
+          "frame": {
+            "start": 0.54,
+            "top": 0.5,
+            "w": 0.4,
+            "h": 0.22
+          }
+        },
+        "og": {
+          "size": 5.4,
+          "minSize": 3.4,
+          "align": "start",
+          "frame": {
+            "start": 0.48,
+            "top": 0.63,
+            "w": 0.47,
+            "h": 0.25
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3300,
+          "dur": 500
+        },
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 3300,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.72,
+        "w": 0.8,
+        "h": 0.13
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.9,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.92,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.48,
+            "top": 0.91,
+            "w": 0.47,
+            "h": 0.05
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3800,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

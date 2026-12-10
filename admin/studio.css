@@ -1,0 +1,17 @@
+.qikit-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.qikit-controls { flex: 0 1 320px; display: grid; gap: 12px; }
+.qikit-controls label { display: grid; gap: 4px; font-weight: 600; }
+.qikit-controls input, .qikit-controls select { min-height: 44px; font-weight: 400; }
+.qikit-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+.qikit-actions .button { min-height: 44px; }
+.qikit-status { margin: 0; min-height: 1.5em; }
+.qikit-status.is-error { color: #b32d2e; }
+.qikit-preview { flex: 1 1 360px; }
+.qikit-preview canvas { display: block; max-width: 100%; max-height: 75vh; width: auto; height: auto; box-shadow: 0 1px 4px rgb(0 0 0 / 20%); }
+.qikit-controls label.qikit-check { display: flex; align-items: center; gap: 8px; font-weight: 400; min-height: 44px; }
+.qikit-controls .qikit-check input[type="checkbox"] { min-height: 0; margin: 0; flex: none; }
+/* "Open on your phone": the QR keeps its own white quiet zone; never scaled below 1 px per module. */
+.qikit-phone { display: grid; gap: 8px; justify-items: start; }
+.qikit-phone p { margin: 0; font-weight: 600; }
+.qikit-phone canvas { display: block; width: auto; height: auto; max-width: 100%; image-rendering: pixelated; border: 1px solid #dcdcde; }
+.qikit-phone a { word-break: break-all; font-size: 12px; }

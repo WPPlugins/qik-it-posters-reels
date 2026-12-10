@@ -1,0 +1,811 @@
+{
+  "schema": "qikit.template/1",
+  "id": "post-carousel",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "קרוסלה מפוסט אחד",
+      "en": "One post, five images",
+      "ar": "منشور واحد، خمس صور"
+    },
+    "category": "content",
+    "pack": "launch",
+    "tier": "pro",
+    "usage": "organic",
+    "tags": [
+      "carousel",
+      "post",
+      "tips",
+      "list",
+      "instagram"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "carousel",
+        "w": 1080,
+        "h": 1350,
+        "slides": 5,
+        "safe": [
+          0.07,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "carousel",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 0,
+    "fps": 30,
+    "poster": 0
+  },
+  "brand": {
+    "color": {
+      "primary": "#FF5A1F",
+      "bg": "#F4F1EA",
+      "ink": "#16161D",
+      "muted": "#6E6A62"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "site": {
+      "type": "text",
+      "source": "site.name",
+      "maxChars": 30,
+      "default": {
+        "he": "שם העסק",
+        "en": "Your business",
+        "ar": "اسم العمل"
+      },
+      "label": {
+        "he": "שם האתר",
+        "en": "Site name",
+        "ar": "اسم الموقع"
+      }
+    },
+    "title": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 70,
+      "default": {
+        "he": "3 דברים שכדאי לדעת לפני שמתחילים",
+        "en": "3 things to know before you start",
+        "ar": "3 أشياء يجب معرفتها قبل أن تبدأ"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Title",
+        "ar": "العنوان"
+      }
+    },
+    "p1": {
+      "type": "text",
+      "source": "ai.point1",
+      "maxChars": 90,
+      "default": {
+        "he": "מתחילים קטן: צעד אחד ברור עדיף על תוכנית מושלמת",
+        "en": "Start small: one clear step beats a perfect plan",
+        "ar": "ابدأ صغيرًا: خطوة واضحة أفضل من خطة مثالية"
+      },
+      "label": {
+        "he": "נקודה 1",
+        "en": "Point 1",
+        "ar": "النقطة 1"
+      }
+    },
+    "p2": {
+      "type": "text",
+      "source": "ai.point2",
+      "maxChars": 90,
+      "default": {
+        "he": "קובעים זמן קבוע בשבוע, ולא מחכים להשראה",
+        "en": "Set a fixed time every week, don’t wait for inspiration",
+        "ar": "حدّد وقتًا ثابتًا كل أسبوع ولا تنتظر الإلهام"
+      },
+      "label": {
+        "he": "נקודה 2",
+        "en": "Point 2",
+        "ar": "النقطة 2"
+      }
+    },
+    "p3": {
+      "type": "text",
+      "source": "ai.point3",
+      "maxChars": 90,
+      "default": {
+        "he": "בודקים מה עבד, ומוותרים בלי רחמים על מה שלא",
+        "en": "Check what worked, and drop what didn’t",
+        "ar": "راجع ما نجح وتخلَّ عمّا لم ينجح"
+      },
+      "label": {
+        "he": "נקודה 3",
+        "en": "Point 3",
+        "ar": "النقطة 3"
+      }
+    },
+    "cta": {
+      "type": "text",
+      "source": "ai.cta",
+      "maxChars": 40,
+      "default": {
+        "he": "הכל בפוסט המלא, הקישור בביו",
+        "en": "The full post is linked in bio",
+        "ar": "المقال الكامل في الرابط بالسيرة"
+      },
+      "label": {
+        "he": "קריאה לפעולה",
+        "en": "Call to action",
+        "ar": "دعوة لاتخاذ إجراء"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "line",
+      "type": "shape",
+      "shape": "path",
+      "d": "M0.1 0.87778 C0.13333 0.87778 0.16667 0.83333 0.2 0.83333 C0.23333 0.83333 0.26667 0.87778 0.3 0.87778 C0.33333 0.87778 0.36667 0.83333 0.4 0.83333 C0.43333 0.83333 0.46667 0.87778 0.5 0.87778 C0.53333 0.87778 0.56667 0.83333 0.6 0.83333 C0.63333 0.83333 0.66667 0.87778 0.7 0.87778 C0.73333 0.87778 0.76667 0.83333 0.8 0.83333 C0.83333 0.83333 0.86667 0.87778 0.9 0.87778",
+      "stroke": {
+        "color": "$color.ink",
+        "width": 1.6
+      },
+      "frame": {
+        "start": 0,
+        "top": 0,
+        "w": 1,
+        "h": 1
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.8412698412698413,
+            "w": 0.9,
+            "h": 0.06349206349206349
+          }
+        }
+      }
+    },
+    {
+      "id": "station1",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.bg",
+      "stroke": {
+        "color": "$color.ink",
+        "width": 1.4
+      },
+      "frame": {
+        "start": 0.0937037037037037,
+        "top": 0.8525925925925926,
+        "w": 0.012592592592592593,
+        "h": 0.05037037037037037
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.13,
+            "top": 0.8779541446208112,
+            "w": 0.02,
+            "h": 0.0380952380952381
+          }
+        }
+      }
+    },
+    {
+      "id": "station2",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.ink",
+      "stroke": {
+        "color": "$color.bg",
+        "width": 0.9
+      },
+      "frame": {
+        "start": 0.29518518518518516,
+        "top": 0.8585185185185186,
+        "w": 0.00962962962962963,
+        "h": 0.03851851851851852
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.3125,
+            "top": 0.882716049382716,
+            "w": 0.015,
+            "h": 0.02857142857142857
+          }
+        }
+      }
+    },
+    {
+      "id": "station3",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.ink",
+      "stroke": {
+        "color": "$color.bg",
+        "width": 0.9
+      },
+      "frame": {
+        "start": 0.4951851851851852,
+        "top": 0.8585185185185186,
+        "w": 0.00962962962962963,
+        "h": 0.03851851851851852
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.4925,
+            "top": 0.882716049382716,
+            "w": 0.015,
+            "h": 0.02857142857142857
+          }
+        }
+      }
+    },
+    {
+      "id": "station4",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.ink",
+      "stroke": {
+        "color": "$color.bg",
+        "width": 0.9
+      },
+      "frame": {
+        "start": 0.6951851851851852,
+        "top": 0.8585185185185186,
+        "w": 0.00962962962962963,
+        "h": 0.03851851851851852
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.6725,
+            "top": 0.882716049382716,
+            "w": 0.015,
+            "h": 0.02857142857142857
+          }
+        }
+      }
+    },
+    {
+      "id": "station5",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "stroke": {
+        "color": "$color.ink",
+        "width": 1.4
+      },
+      "frame": {
+        "start": 0.8914814814814814,
+        "top": 0.8437037037037037,
+        "w": 0.017037037037037038,
+        "h": 0.06814814814814815
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.8466666666666667,
+            "top": 0.8716049382716049,
+            "w": 0.02666666666666667,
+            "h": 0.050793650793650794
+          }
+        }
+      }
+    },
+    {
+      "id": "siteName",
+      "type": "text",
+      "content": "{{site}}",
+      "font": "body",
+      "size": 3,
+      "weight": 400,
+      "color": "$color.muted",
+      "align": "start",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.014814814814814815,
+        "top": 0.06666666666666667,
+        "w": 0.12962962962962962,
+        "h": 0.044444444444444446
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.06666666666666667,
+            "top": 0.07936507936507936,
+            "w": 0.6333333333333333,
+            "h": 0.07936507936507936
+          },
+          "size": 3.4
+        }
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "font": "heading",
+      "size": 10.5,
+      "weight": 900,
+      "color": "$color.ink",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 5.6,
+      "maxLines": 5,
+      "frame": {
+        "start": 0.014814814814814815,
+        "top": 0.1925925925925926,
+        "w": 0.17037037037037037,
+        "h": 0.5185185185185185
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.06666666666666667,
+            "top": 0.19047619047619047,
+            "w": 0.8666666666666667,
+            "h": 0.5396825396825397
+          },
+          "size": 11,
+          "minSize": 6,
+          "maxLines": 3
+        }
+      }
+    },
+    {
+      "id": "swipe",
+      "type": "text",
+      "content": {
+        "he": "החליקו",
+        "en": "Swipe",
+        "ar": "اسحب"
+      },
+      "font": "body",
+      "size": 3,
+      "weight": 400,
+      "color": "$color.ink",
+      "align": "end",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.11851851851851852,
+        "top": 0.9259259259259259,
+        "w": 0.05555555555555555,
+        "h": 0.044444444444444446
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "swipeArrow",
+      "type": "shape",
+      "shape": "path",
+      "d": "M0.3 0.15 L0.7 0.5 L0.3 0.85",
+      "mirror": true,
+      "stroke": {
+        "color": "$color.primary",
+        "width": 0.8
+      },
+      "frame": {
+        "start": 0.17592592592592593,
+        "top": 0.9296296296296296,
+        "w": 0.009259259259259259,
+        "h": 0.037037037037037035
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "num1",
+      "type": "text",
+      "content": "01",
+      "font": "heading",
+      "size": 24,
+      "weight": 900,
+      "color": "$color.primary",
+      "align": "start",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.21481481481481482,
+        "top": 0.0962962962962963,
+        "w": 0.1037037037037037,
+        "h": 0.2074074074074074
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "point1",
+      "type": "text",
+      "content": "{{p1}}",
+      "font": "heading",
+      "size": 8.6,
+      "weight": 800,
+      "color": "$color.ink",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 4.6,
+      "maxLines": 6,
+      "frame": {
+        "start": 0.21481481481481482,
+        "top": 0.32592592592592595,
+        "w": 0.17037037037037037,
+        "h": 0.4148148148148148
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "num2",
+      "type": "text",
+      "content": "02",
+      "font": "heading",
+      "size": 24,
+      "weight": 900,
+      "color": "$color.primary",
+      "align": "start",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.4148148148148148,
+        "top": 0.0962962962962963,
+        "w": 0.1037037037037037,
+        "h": 0.2074074074074074
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "point2",
+      "type": "text",
+      "content": "{{p2}}",
+      "font": "heading",
+      "size": 8.6,
+      "weight": 800,
+      "color": "$color.ink",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 4.6,
+      "maxLines": 6,
+      "frame": {
+        "start": 0.4148148148148148,
+        "top": 0.32592592592592595,
+        "w": 0.17037037037037037,
+        "h": 0.4148148148148148
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "num3",
+      "type": "text",
+      "content": "03",
+      "font": "heading",
+      "size": 24,
+      "weight": 900,
+      "color": "$color.primary",
+      "align": "start",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.6148148148148148,
+        "top": 0.0962962962962963,
+        "w": 0.1037037037037037,
+        "h": 0.2074074074074074
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "point3",
+      "type": "text",
+      "content": "{{p3}}",
+      "font": "heading",
+      "size": 8.6,
+      "weight": 800,
+      "color": "$color.ink",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 4.6,
+      "maxLines": 6,
+      "frame": {
+        "start": 0.6148148148148148,
+        "top": 0.32592592592592595,
+        "w": 0.17037037037037037,
+        "h": 0.4148148148148148
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "type": "text",
+      "content": "{{cta}}",
+      "font": "heading",
+      "size": 8.6,
+      "weight": 900,
+      "color": "$color.ink",
+      "align": "center",
+      "fit": "shrink",
+      "minSize": 5,
+      "maxLines": 4,
+      "frame": {
+        "start": 0.8148148148148148,
+        "top": 0.24444444444444444,
+        "w": 0.17037037037037037,
+        "h": 0.3851851851851852
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "ctaSite",
+      "type": "text",
+      "content": "{{site}}",
+      "font": "body",
+      "size": 3.4,
+      "weight": 400,
+      "color": "$color.primary",
+      "align": "center",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.825925925925926,
+        "top": 0.6518518518518519,
+        "w": 0.14814814814814814,
+        "h": 0.05185185185185185
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "count1",
+      "type": "text",
+      "content": "1/5",
+      "font": "body",
+      "size": 2.6,
+      "weight": 400,
+      "color": "$color.muted",
+      "align": "end",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.15185185185185185,
+        "top": 0.06666666666666667,
+        "w": 0.03333333333333333,
+        "h": 0.044444444444444446
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "count2",
+      "type": "text",
+      "content": "2/5",
+      "font": "body",
+      "size": 2.6,
+      "weight": 400,
+      "color": "$color.muted",
+      "align": "end",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.35185185185185186,
+        "top": 0.06666666666666667,
+        "w": 0.03333333333333333,
+        "h": 0.044444444444444446
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "count3",
+      "type": "text",
+      "content": "3/5",
+      "font": "body",
+      "size": 2.6,
+      "weight": 400,
+      "color": "$color.muted",
+      "align": "end",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.5518518518518518,
+        "top": 0.06666666666666667,
+        "w": 0.03333333333333333,
+        "h": 0.044444444444444446
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "count4",
+      "type": "text",
+      "content": "4/5",
+      "font": "body",
+      "size": 2.6,
+      "weight": 400,
+      "color": "$color.muted",
+      "align": "end",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.7518518518518519,
+        "top": 0.06666666666666667,
+        "w": 0.03333333333333333,
+        "h": 0.044444444444444446
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "count5",
+      "type": "text",
+      "content": "5/5",
+      "font": "body",
+      "size": 2.6,
+      "weight": 400,
+      "color": "$color.muted",
+      "align": "end",
+      "fit": "shrink",
+      "maxLines": 1,
+      "frame": {
+        "start": 0.9518518518518518,
+        "top": 0.06666666666666667,
+        "w": 0.03333333333333333,
+        "h": 0.044444444444444446
+      },
+      "formats": {
+        "og": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.8629629629629629,
+        "top": 0.9407407407407408,
+        "w": 0.07407407407407407,
+        "h": 0.022222222222222223
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "start": 0.64,
+            "top": 0.9206349206349206,
+            "w": 0.32,
+            "h": 0.047619047619047616
+          }
+        }
+      }
+    }
+  ]
+}

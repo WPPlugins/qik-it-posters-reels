@@ -1,0 +1,1125 @@
+{
+  "schema": "qikit.template/1",
+  "id": "lesson-in-a-minute",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "שיעור בדקה",
+      "en": "Lesson in a minute",
+      "ar": "درس في دقيقة"
+    },
+    "category": "content",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "lesson",
+      "tips",
+      "whiteboard",
+      "education",
+      "how-to"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 7000,
+    "fps": 30,
+    "poster": 6500
+  },
+  "brand": {
+    "color": {
+      "primary": "#E0402F",
+      "bg": "#E8E5DF",
+      "text": "#23262B",
+      "board": "#FFFFFF",
+      "frame": "#A9AEB4",
+      "ink": "#1F4FB8",
+      "muted": "#7D7A74"
+    },
+    "font": {
+      "heading": [
+        "assets.font_hand",
+        "assets.font_hand_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.board",
+      "color.frame",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "kicker": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 24,
+      "default": {
+        "he": "שיעור בדקה",
+        "en": "Lesson in a minute",
+        "ar": "درس في دقيقة"
+      },
+      "label": {
+        "he": "כותרת קטנה",
+        "en": "Small title",
+        "ar": "عنوان صغير"
+      }
+    },
+    "topic": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "איך כותבים מייל שעונים עליו",
+        "en": "How to write an email people answer",
+        "ar": "كيف تكتب بريدًا يُرَد عليه"
+      },
+      "label": {
+        "he": "הנושא",
+        "en": "Topic",
+        "ar": "الموضوع"
+      }
+    },
+    "point1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 44,
+      "default": {
+        "he": "שורת נושא קצרה וברורה",
+        "en": "A short, clear subject line",
+        "ar": "سطر موضوع قصير وواضح"
+      },
+      "label": {
+        "he": "נקודה 1",
+        "en": "Point 1",
+        "ar": "النقطة 1"
+      }
+    },
+    "point2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 44,
+      "default": {
+        "he": "בקשה אחת, כבר בשורה הראשונה",
+        "en": "One request, in the very first line",
+        "ar": "طلب واحد في السطر الأول"
+      },
+      "label": {
+        "he": "נקודה 2",
+        "en": "Point 2",
+        "ar": "النقطة 2"
+      }
+    },
+    "point3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 44,
+      "default": {
+        "he": "לסיים בשאלה שקל לענות עליה",
+        "en": "End with a question that is easy to answer",
+        "ar": "اختم بسؤال سهل الإجابة"
+      },
+      "label": {
+        "he": "נקודה 3",
+        "en": "Point 3",
+        "ar": "النقطة 3"
+      }
+    },
+    "site": {
+      "type": "text",
+      "source": "site.name",
+      "maxChars": 30,
+      "default": {
+        "he": "שם העסק",
+        "en": "Your business",
+        "ar": "اسم العمل"
+      },
+      "label": {
+        "he": "חתימה",
+        "en": "Signature",
+        "ar": "التوقيع"
+      }
+    }
+  },
+  "assets": {
+    "font_hand": {
+      "type": "font",
+      "file": "amatic-sc-700.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_hand_ar": {
+      "type": "font",
+      "file": "aref-ruqaa-700.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "kicker",
+      "type": "text",
+      "content": "{{kicker}}",
+      "font": "body",
+      "size": 4.4,
+      "weight": 700,
+      "color": "$color.text",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 2.6,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 4,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.66,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 5.6,
+          "minSize": 3,
+          "frame": {
+            "start": 0.05,
+            "top": 0.04,
+            "w": 0.6,
+            "h": 0.09
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 200,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.145,
+        "w": 0.66,
+        "h": 0.04
+      }
+    },
+    {
+      "id": "ring_track",
+      "type": "shape",
+      "shape": "ellipse",
+      "stroke": {
+        "color": "$color.frame",
+        "width": 0.6
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 200,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.87,
+        "top": 0.1453,
+        "w": 0.07,
+        "h": 0.0394
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.87,
+            "top": 0.04,
+            "w": 0.07,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9028,
+            "top": 0.04,
+            "w": 0.0472,
+            "h": 0.09
+          }
+        }
+      }
+    },
+    {
+      "id": "ring",
+      "type": "shape",
+      "shape": "ellipse",
+      "rotation": -90,
+      "stroke": {
+        "color": "$color.primary",
+        "width": 0.6
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 300,
+          "dur": 6000,
+          "ease": "linear"
+        }
+      ],
+      "frame": {
+        "start": 0.87,
+        "top": 0.1453,
+        "w": 0.07,
+        "h": 0.0394
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.87,
+            "top": 0.04,
+            "w": 0.07,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9028,
+            "top": 0.04,
+            "w": 0.0472,
+            "h": 0.09
+          }
+        }
+      }
+    },
+    {
+      "id": "seconds",
+      "type": "text",
+      "content": "60",
+      "font": "body",
+      "size": 2.8,
+      "weight": 700,
+      "color": "$color.text",
+      "align": "center",
+      "fit": "shrink",
+      "minSize": 1.6,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.87,
+            "top": 0.04,
+            "w": 0.07,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "size": 3.8,
+          "minSize": 2,
+          "frame": {
+            "start": 0.9028,
+            "top": 0.04,
+            "w": 0.0472,
+            "h": 0.09
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "counter",
+          "at": 300,
+          "dur": 6000,
+          "ease": "linear"
+        }
+      ],
+      "frame": {
+        "start": 0.87,
+        "top": 0.1453,
+        "w": 0.07,
+        "h": 0.0394
+      }
+    },
+    {
+      "id": "board",
+      "type": "group",
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 300,
+          "dur": 350
+        },
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 300,
+          "dur": 550,
+          "ease": "outCubic"
+        }
+      ],
+      "children": [
+        {
+          "id": "board_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 1,
+          "fill": "$color.board",
+          "stroke": {
+            "color": "$color.frame",
+            "width": 1.1
+          },
+          "shadow": {
+            "color": "#00000026",
+            "x": 0,
+            "y": 1,
+            "blur": 3
+          },
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "id": "topic",
+          "type": "text",
+          "content": "{{topic}}",
+          "font": "heading",
+          "size": 12,
+          "weight": 700,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 5,
+          "maxLines": 2,
+          "lineHeight": 1,
+          "frame": {
+            "start": 0.06,
+            "top": 0.05,
+            "w": 0.88,
+            "h": 0.2
+          },
+          "formats": {
+            "square": {
+              "size": 10.5
+            },
+            "og": {
+              "size": 11,
+              "minSize": 5,
+              "maxLines": 1,
+              "frame": {
+                "start": 0.06,
+                "top": 0.06,
+                "w": 0.88,
+                "h": 0.18
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "maskReveal",
+              "from": "start",
+              "at": 900,
+              "dur": 800
+            }
+          ]
+        },
+        {
+          "id": "squiggle",
+          "type": "shape",
+          "shape": "path",
+          "mirror": true,
+          "stroke": {
+            "color": "$color.primary",
+            "width": 0.55
+          },
+          "d": "M0 0.5 Q0.0625 0 0.125 0.5 T0.25 0.5 T0.375 0.5 T0.5 0.5 T0.625 0.5 T0.75 0.5 T0.875 0.5 T1 0.5",
+          "frame": {
+            "start": 0.25,
+            "top": 0.26,
+            "w": 0.5,
+            "h": 0.03
+          },
+          "formats": {
+            "og": {
+              "frame": {
+                "start": 0.3,
+                "top": 0.255,
+                "w": 0.4,
+                "h": 0.045
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 1650,
+              "dur": 450
+            }
+          ]
+        },
+        {
+          "id": "circle1",
+          "type": "shape",
+          "shape": "ellipse",
+          "stroke": {
+            "color": "$color.primary",
+            "width": 0.55
+          },
+          "frame": {
+            "start": 0.07,
+            "top": 0.3863,
+            "w": 0.1,
+            "h": 0.0773
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.3621,
+                "w": 0.1,
+                "h": 0.1257
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.3587,
+                "w": 0.0526,
+                "h": 0.1326
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 2100,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "num1",
+          "type": "text",
+          "content": "1",
+          "font": "heading",
+          "size": 8,
+          "weight": 700,
+          "color": "$color.primary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.07,
+            "top": 0.3863,
+            "w": 0.1,
+            "h": 0.0773
+          },
+          "formats": {
+            "square": {
+              "size": 7,
+              "frame": {
+                "start": 0.07,
+                "top": 0.3621,
+                "w": 0.1,
+                "h": 0.1257
+              }
+            },
+            "og": {
+              "size": 8,
+              "frame": {
+                "start": 0.07,
+                "top": 0.3587,
+                "w": 0.0526,
+                "h": 0.1326
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 2250,
+              "dur": 250
+            }
+          ]
+        },
+        {
+          "id": "point1_text",
+          "type": "text",
+          "content": "{{point1}}",
+          "font": "heading",
+          "size": 9,
+          "weight": 700,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 4,
+          "maxLines": 2,
+          "lineHeight": 1.05,
+          "frame": {
+            "start": 0.21,
+            "top": 0.34,
+            "w": 0.73,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "size": 8,
+              "frame": {
+                "start": 0.21,
+                "top": 0.34,
+                "w": 0.73,
+                "h": 0.17
+              }
+            },
+            "og": {
+              "size": 9,
+              "minSize": 4.4,
+              "frame": {
+                "start": 0.1626,
+                "top": 0.34,
+                "w": 0.7774,
+                "h": 0.17
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "maskReveal",
+              "from": "start",
+              "at": 2350,
+              "dur": 750
+            }
+          ]
+        },
+        {
+          "id": "circle2",
+          "type": "shape",
+          "shape": "ellipse",
+          "stroke": {
+            "color": "$color.primary",
+            "width": 0.55
+          },
+          "frame": {
+            "start": 0.07,
+            "top": 0.5913,
+            "w": 0.1,
+            "h": 0.0773
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.5671,
+                "w": 0.1,
+                "h": 0.1257
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.5637,
+                "w": 0.0526,
+                "h": 0.1326
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 3200,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "num2",
+          "type": "text",
+          "content": "2",
+          "font": "heading",
+          "size": 8,
+          "weight": 700,
+          "color": "$color.primary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.07,
+            "top": 0.5913,
+            "w": 0.1,
+            "h": 0.0773
+          },
+          "formats": {
+            "square": {
+              "size": 7,
+              "frame": {
+                "start": 0.07,
+                "top": 0.5671,
+                "w": 0.1,
+                "h": 0.1257
+              }
+            },
+            "og": {
+              "size": 8,
+              "frame": {
+                "start": 0.07,
+                "top": 0.5637,
+                "w": 0.0526,
+                "h": 0.1326
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 3350,
+              "dur": 250
+            }
+          ]
+        },
+        {
+          "id": "point2_text",
+          "type": "text",
+          "content": "{{point2}}",
+          "font": "heading",
+          "size": 9,
+          "weight": 700,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 4,
+          "maxLines": 2,
+          "lineHeight": 1.05,
+          "frame": {
+            "start": 0.21,
+            "top": 0.545,
+            "w": 0.73,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "size": 8,
+              "frame": {
+                "start": 0.21,
+                "top": 0.545,
+                "w": 0.73,
+                "h": 0.17
+              }
+            },
+            "og": {
+              "size": 9,
+              "minSize": 4.4,
+              "frame": {
+                "start": 0.1626,
+                "top": 0.545,
+                "w": 0.7774,
+                "h": 0.17
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "maskReveal",
+              "from": "start",
+              "at": 3450,
+              "dur": 750
+            }
+          ]
+        },
+        {
+          "id": "circle3",
+          "type": "shape",
+          "shape": "ellipse",
+          "stroke": {
+            "color": "$color.primary",
+            "width": 0.55
+          },
+          "frame": {
+            "start": 0.07,
+            "top": 0.7963,
+            "w": 0.1,
+            "h": 0.0773
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.7721,
+                "w": 0.1,
+                "h": 0.1257
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.07,
+                "top": 0.7687,
+                "w": 0.0526,
+                "h": 0.1326
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 4300,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "num3",
+          "type": "text",
+          "content": "3",
+          "font": "heading",
+          "size": 8,
+          "weight": 700,
+          "color": "$color.primary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.07,
+            "top": 0.7963,
+            "w": 0.1,
+            "h": 0.0773
+          },
+          "formats": {
+            "square": {
+              "size": 7,
+              "frame": {
+                "start": 0.07,
+                "top": 0.7721,
+                "w": 0.1,
+                "h": 0.1257
+              }
+            },
+            "og": {
+              "size": 8,
+              "frame": {
+                "start": 0.07,
+                "top": 0.7687,
+                "w": 0.0526,
+                "h": 0.1326
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 4450,
+              "dur": 250
+            }
+          ]
+        },
+        {
+          "id": "point3_text",
+          "type": "text",
+          "content": "{{point3}}",
+          "font": "heading",
+          "size": 9,
+          "weight": 700,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 4,
+          "maxLines": 2,
+          "lineHeight": 1.05,
+          "frame": {
+            "start": 0.21,
+            "top": 0.75,
+            "w": 0.73,
+            "h": 0.17
+          },
+          "formats": {
+            "square": {
+              "size": 8,
+              "frame": {
+                "start": 0.21,
+                "top": 0.75,
+                "w": 0.73,
+                "h": 0.17
+              }
+            },
+            "og": {
+              "size": 9,
+              "minSize": 4.4,
+              "frame": {
+                "start": 0.1626,
+                "top": 0.75,
+                "w": 0.7774,
+                "h": 0.17
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "maskReveal",
+              "from": "start",
+              "at": 4550,
+              "dur": 750
+            }
+          ]
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.2,
+        "w": 0.88,
+        "h": 0.64
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.13,
+            "w": 0.88,
+            "h": 0.7
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.17,
+            "w": 0.9,
+            "h": 0.68
+          }
+        }
+      }
+    },
+    {
+      "id": "tray",
+      "type": "shape",
+      "shape": "rect",
+      "radius": 0.4,
+      "fill": "$color.frame",
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 600,
+          "dur": 300
+        }
+      ],
+      "frame": {
+        "start": 0.324,
+        "top": 0.84,
+        "w": 0.352,
+        "h": 0.009
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.324,
+            "top": 0.83,
+            "w": 0.352,
+            "h": 0.016
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.32,
+            "top": 0.85,
+            "w": 0.36,
+            "h": 0.025
+          }
+        }
+      }
+    },
+    {
+      "id": "marker",
+      "type": "shape",
+      "shape": "rect",
+      "radius": 50,
+      "fill": "$color.primary",
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 800,
+          "dur": 400,
+          "ease": "outCubic"
+        },
+        {
+          "preset": "fadeIn",
+          "at": 800,
+          "dur": 200
+        }
+      ],
+      "frame": {
+        "start": 0.544,
+        "top": 0.832,
+        "w": 0.1056,
+        "h": 0.008
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.544,
+            "top": 0.816,
+            "w": 0.1056,
+            "h": 0.014
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.545,
+            "top": 0.828,
+            "w": 0.108,
+            "h": 0.022
+          }
+        }
+      }
+    },
+    {
+      "id": "site",
+      "type": "text",
+      "content": "{{site}}",
+      "font": "body",
+      "size": 4,
+      "weight": 700,
+      "color": "$color.text",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 2.4,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 3.4,
+          "frame": {
+            "start": 0.06,
+            "top": 0.88,
+            "w": 0.6,
+            "h": 0.045
+          }
+        },
+        "og": {
+          "size": 4,
+          "minSize": 2.4,
+          "frame": {
+            "start": 0.05,
+            "top": 0.89,
+            "w": 0.5,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 5600,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.865,
+        "w": 0.88,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "end",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.6,
+        "top": 0.92,
+        "w": 0.34,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.6,
+            "top": 0.955,
+            "w": 0.34,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.65,
+            "top": 0.9,
+            "w": 0.3,
+            "h": 0.05
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 5600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

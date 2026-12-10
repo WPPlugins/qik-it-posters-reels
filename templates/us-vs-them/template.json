@@ -1,0 +1,1136 @@
+{
+  "schema": "qikit.template/1",
+  "id": "us-vs-them",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "אנחנו מול הם",
+      "en": "Us vs. them",
+      "ar": "نحن مقابل الآخرين"
+    },
+    "category": "structure",
+    "pack": "launch",
+    "tier": "pro",
+    "usage": "ads",
+    "tags": [
+      "comparison",
+      "versus",
+      "structure"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 4500
+  },
+  "brand": {
+    "color": {
+      "primary": "#0E7C66",
+      "bg": "#F6F4EF",
+      "them": "#E7E4DD",
+      "ink": "#1C1C1E",
+      "muted": "#8A8A8E",
+      "onPrimary": "#FFFFFF"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.them",
+      "color.ink",
+      "color.muted",
+      "color.onPrimary"
+    ]
+  },
+  "fields": {
+    "title": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 50,
+      "default": {
+        "he": "למה לקנות אצלנו?",
+        "en": "Why buy from us?",
+        "ar": "لماذا تشتري منا؟"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Title",
+        "ar": "العنوان"
+      }
+    },
+    "us": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 14,
+      "default": {
+        "he": "אנחנו",
+        "en": "Us",
+        "ar": "نحن"
+      },
+      "label": {
+        "he": "כותרת הטור שלנו",
+        "en": "Our column",
+        "ar": "عمودنا"
+      }
+    },
+    "them": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 14,
+      "default": {
+        "he": "אחרים",
+        "en": "Others",
+        "ar": "الآخرون"
+      },
+      "label": {
+        "he": "כותרת הטור השני",
+        "en": "Other column",
+        "ar": "العمود الآخر"
+      }
+    },
+    "us1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "משלוח עד הבית תוך יומיים",
+        "en": "Delivery in two days",
+        "ar": "توصيل خلال يومين"
+      },
+      "label": {
+        "he": "אנחנו - שורה 1",
+        "en": "Us - row 1",
+        "ar": "نحن - سطر 1"
+      }
+    },
+    "us2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "החזרה חינם תוך 30 יום",
+        "en": "Free returns for 30 days",
+        "ar": "إرجاع مجاني خلال 30 يومًا"
+      },
+      "label": {
+        "he": "אנחנו - שורה 2",
+        "en": "Us - row 2",
+        "ar": "نحن - سطر 2"
+      }
+    },
+    "us3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "שירות אישי בוואטסאפ",
+        "en": "A real person answers",
+        "ar": "خدمة شخصية"
+      },
+      "label": {
+        "he": "אנחנו - שורה 3",
+        "en": "Us - row 3",
+        "ar": "نحن - سطر 3"
+      }
+    },
+    "them1": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "מחכים שבועיים",
+        "en": "Two weeks of waiting",
+        "ar": "انتظار أسبوعين"
+      },
+      "label": {
+        "he": "הם - שורה 1",
+        "en": "Them - row 1",
+        "ar": "هم - سطر 1"
+      }
+    },
+    "them2": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "דמי החזרה",
+        "en": "Return fees",
+        "ar": "رسوم إرجاع"
+      },
+      "label": {
+        "he": "הם - שורה 2",
+        "en": "Them - row 2",
+        "ar": "هم - سطر 2"
+      }
+    },
+    "them3": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "בוט שלא מבין",
+        "en": "A bot that does not get it",
+        "ar": "روبوت لا يفهم"
+      },
+      "label": {
+        "he": "הם - שורה 3",
+        "en": "Them - row 3",
+        "ar": "هم - سطر 3"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "font": "heading",
+      "size": 7,
+      "weight": 900,
+      "color": "$color.ink",
+      "align": "center",
+      "fit": "shrink",
+      "minSize": 4,
+      "maxLines": 2,
+      "frame": {
+        "start": 0.06,
+        "top": 0.08,
+        "w": 0.88,
+        "h": 0.14
+      },
+      "formats": {
+        "square": {
+          "size": 5.6,
+          "minSize": 3.4,
+          "frame": {
+            "start": 0.06,
+            "top": 0.02,
+            "w": 0.88,
+            "h": 0.12
+          }
+        },
+        "og": {
+          "size": 8,
+          "minSize": 4.4,
+          "maxLines": 4,
+          "align": "start",
+          "frame": {
+            "start": 0.03,
+            "top": 0.1,
+            "w": 0.29,
+            "h": 0.8
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 100,
+          "dur": 600
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "type": "group",
+      "frame": {
+        "start": 0.06,
+        "top": 0.25,
+        "w": 0.43,
+        "h": 0.62
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.18,
+            "w": 0.43,
+            "h": 0.78
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.35,
+            "top": 0.06,
+            "w": 0.3,
+            "h": 0.88
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "us_bg",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.primary",
+          "radius": 3,
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "id": "us_head",
+          "type": "text",
+          "content": "{{us}}",
+          "font": "heading",
+          "size": 6,
+          "weight": 900,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.6,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.06,
+            "top": 0.03,
+            "w": 0.88,
+            "h": 0.09
+          },
+          "formats": {
+            "square": {
+              "size": 5,
+              "frame": {
+                "start": 0.04,
+                "top": 0.03,
+                "w": 0.78,
+                "h": 0.09
+              }
+            },
+            "og": {
+              "size": 5.6,
+              "frame": {
+                "start": 0.06,
+                "top": 0.04,
+                "w": 0.88,
+                "h": 0.12
+              }
+            }
+          }
+        },
+        {
+          "id": "us_mark1",
+          "type": "shape",
+          "shape": "path",
+          "mirror": false,
+          "d": "M0.12 0.55 L0.4 0.84 L0.9 0.16",
+          "stroke": {
+            "color": "$color.onPrimary",
+            "width": 1.3
+          },
+          "frame": {
+            "start": 0.4,
+            "top": 0.17,
+            "w": 0.2,
+            "h": 0.08
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.4,
+                "top": 0.16,
+                "w": 0.2,
+                "h": 0.1
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.42,
+                "top": 0.2,
+                "w": 0.16,
+                "h": 0.1
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 1500,
+              "dur": 400,
+              "ease": "outCubic"
+            }
+          ]
+        },
+        {
+          "id": "us_row1",
+          "type": "text",
+          "content": "{{us1}}",
+          "font": "body",
+          "size": 4.8,
+          "weight": 700,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.2,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.07,
+            "top": 0.26,
+            "w": 0.86,
+            "h": 0.16
+          },
+          "formats": {
+            "square": {
+              "size": 3.8,
+              "minSize": 2
+            },
+            "og": {
+              "size": 4.4,
+              "minSize": 2.6,
+              "maxLines": 2,
+              "frame": {
+                "start": 0.07,
+                "top": 0.30000000000000004,
+                "w": 0.86,
+                "h": 0.15
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 1650,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "us_mark2",
+          "type": "shape",
+          "shape": "path",
+          "mirror": false,
+          "d": "M0.12 0.55 L0.4 0.84 L0.9 0.16",
+          "stroke": {
+            "color": "$color.onPrimary",
+            "width": 1.3
+          },
+          "frame": {
+            "start": 0.4,
+            "top": 0.44,
+            "w": 0.2,
+            "h": 0.08
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.4,
+                "top": 0.43,
+                "w": 0.2,
+                "h": 0.1
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.42,
+                "top": 0.46,
+                "w": 0.16,
+                "h": 0.1
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 2200,
+              "dur": 400,
+              "ease": "outCubic"
+            }
+          ]
+        },
+        {
+          "id": "us_row2",
+          "type": "text",
+          "content": "{{us2}}",
+          "font": "body",
+          "size": 4.8,
+          "weight": 700,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.2,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.07,
+            "top": 0.53,
+            "w": 0.86,
+            "h": 0.16
+          },
+          "formats": {
+            "square": {
+              "size": 3.8,
+              "minSize": 2
+            },
+            "og": {
+              "size": 4.4,
+              "minSize": 2.6,
+              "maxLines": 2,
+              "frame": {
+                "start": 0.07,
+                "top": 0.56,
+                "w": 0.86,
+                "h": 0.15
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 2350,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "us_mark3",
+          "type": "shape",
+          "shape": "path",
+          "mirror": false,
+          "d": "M0.12 0.55 L0.4 0.84 L0.9 0.16",
+          "stroke": {
+            "color": "$color.onPrimary",
+            "width": 1.3
+          },
+          "frame": {
+            "start": 0.4,
+            "top": 0.71,
+            "w": 0.2,
+            "h": 0.08
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.4,
+                "top": 0.7,
+                "w": 0.2,
+                "h": 0.1
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.42,
+                "top": 0.72,
+                "w": 0.16,
+                "h": 0.1
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 2900,
+              "dur": 400,
+              "ease": "outCubic"
+            }
+          ]
+        },
+        {
+          "id": "us_row3",
+          "type": "text",
+          "content": "{{us3}}",
+          "font": "body",
+          "size": 4.8,
+          "weight": 700,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.2,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.07,
+            "top": 0.7999999999999999,
+            "w": 0.86,
+            "h": 0.16
+          },
+          "formats": {
+            "square": {
+              "size": 3.8,
+              "minSize": 2
+            },
+            "og": {
+              "size": 4.4,
+              "minSize": 2.6,
+              "maxLines": 2,
+              "frame": {
+                "start": 0.07,
+                "top": 0.82,
+                "w": 0.86,
+                "h": 0.15
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 3050,
+              "dur": 350
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "start",
+          "at": 400,
+          "dur": 600,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "them",
+      "type": "group",
+      "frame": {
+        "start": 0.51,
+        "top": 0.25,
+        "w": 0.43,
+        "h": 0.62
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.51,
+            "top": 0.18,
+            "w": 0.43,
+            "h": 0.78
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.67,
+            "top": 0.06,
+            "w": 0.3,
+            "h": 0.88
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "them_bg",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.them",
+          "radius": 3,
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "id": "them_head",
+          "type": "text",
+          "content": "{{them}}",
+          "font": "heading",
+          "size": 6,
+          "weight": 900,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.6,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.06,
+            "top": 0.03,
+            "w": 0.88,
+            "h": 0.09
+          },
+          "formats": {
+            "square": {
+              "size": 5,
+              "frame": {
+                "start": 0.18,
+                "top": 0.03,
+                "w": 0.78,
+                "h": 0.09
+              }
+            },
+            "og": {
+              "size": 5.6,
+              "frame": {
+                "start": 0.06,
+                "top": 0.04,
+                "w": 0.88,
+                "h": 0.12
+              }
+            }
+          }
+        },
+        {
+          "id": "them_mark1",
+          "type": "shape",
+          "shape": "path",
+          "mirror": false,
+          "d": "M0.18 0.18 L0.82 0.82 M0.82 0.18 L0.18 0.82",
+          "stroke": {
+            "color": "$color.muted",
+            "width": 1.3
+          },
+          "frame": {
+            "start": 0.4,
+            "top": 0.17,
+            "w": 0.2,
+            "h": 0.08
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.4,
+                "top": 0.16,
+                "w": 0.2,
+                "h": 0.1
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.42,
+                "top": 0.2,
+                "w": 0.16,
+                "h": 0.1
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 1200,
+              "dur": 400,
+              "ease": "outCubic"
+            }
+          ]
+        },
+        {
+          "id": "them_row1",
+          "type": "text",
+          "content": "{{them1}}",
+          "font": "body",
+          "size": 4.8,
+          "weight": 400,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.2,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.07,
+            "top": 0.26,
+            "w": 0.86,
+            "h": 0.16
+          },
+          "formats": {
+            "square": {
+              "size": 3.8,
+              "minSize": 2
+            },
+            "og": {
+              "size": 4.4,
+              "minSize": 2.6,
+              "maxLines": 2,
+              "frame": {
+                "start": 0.07,
+                "top": 0.30000000000000004,
+                "w": 0.86,
+                "h": 0.15
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 1350,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "them_mark2",
+          "type": "shape",
+          "shape": "path",
+          "mirror": false,
+          "d": "M0.18 0.18 L0.82 0.82 M0.82 0.18 L0.18 0.82",
+          "stroke": {
+            "color": "$color.muted",
+            "width": 1.3
+          },
+          "frame": {
+            "start": 0.4,
+            "top": 0.44,
+            "w": 0.2,
+            "h": 0.08
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.4,
+                "top": 0.43,
+                "w": 0.2,
+                "h": 0.1
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.42,
+                "top": 0.46,
+                "w": 0.16,
+                "h": 0.1
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 1900,
+              "dur": 400,
+              "ease": "outCubic"
+            }
+          ]
+        },
+        {
+          "id": "them_row2",
+          "type": "text",
+          "content": "{{them2}}",
+          "font": "body",
+          "size": 4.8,
+          "weight": 400,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.2,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.07,
+            "top": 0.53,
+            "w": 0.86,
+            "h": 0.16
+          },
+          "formats": {
+            "square": {
+              "size": 3.8,
+              "minSize": 2
+            },
+            "og": {
+              "size": 4.4,
+              "minSize": 2.6,
+              "maxLines": 2,
+              "frame": {
+                "start": 0.07,
+                "top": 0.56,
+                "w": 0.86,
+                "h": 0.15
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 2050,
+              "dur": 350
+            }
+          ]
+        },
+        {
+          "id": "them_mark3",
+          "type": "shape",
+          "shape": "path",
+          "mirror": false,
+          "d": "M0.18 0.18 L0.82 0.82 M0.82 0.18 L0.18 0.82",
+          "stroke": {
+            "color": "$color.muted",
+            "width": 1.3
+          },
+          "frame": {
+            "start": 0.4,
+            "top": 0.71,
+            "w": 0.2,
+            "h": 0.08
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.4,
+                "top": 0.7,
+                "w": 0.2,
+                "h": 0.1
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.42,
+                "top": 0.72,
+                "w": 0.16,
+                "h": 0.1
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "drawIn",
+              "at": 2600,
+              "dur": 400,
+              "ease": "outCubic"
+            }
+          ]
+        },
+        {
+          "id": "them_row3",
+          "type": "text",
+          "content": "{{them3}}",
+          "font": "body",
+          "size": 4.8,
+          "weight": 400,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.2,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.07,
+            "top": 0.7999999999999999,
+            "w": 0.86,
+            "h": 0.16
+          },
+          "formats": {
+            "square": {
+              "size": 3.8,
+              "minSize": 2
+            },
+            "og": {
+              "size": 4.4,
+              "minSize": 2.6,
+              "maxLines": 2,
+              "frame": {
+                "start": 0.07,
+                "top": 0.82,
+                "w": 0.86,
+                "h": 0.15
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "fadeIn",
+              "at": 2750,
+              "dur": 350
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "end",
+          "at": 400,
+          "dur": 600,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "vs",
+      "type": "group",
+      "frame": {
+        "start": 0.43,
+        "top": 0.21,
+        "w": 0.14,
+        "h": 0.079
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.43,
+            "top": 0.165,
+            "w": 0.14,
+            "h": 0.14
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.6,
+            "top": 0.405,
+            "w": 0.1,
+            "h": 0.19
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "vs_bg",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.ink",
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "id": "vs_text",
+          "type": "text",
+          "font": "heading",
+          "size": 4,
+          "weight": 900,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2,
+          "maxLines": 1,
+          "content": {
+            "he": "מול",
+            "en": "VS",
+            "ar": "ضد"
+          },
+          "frame": {
+            "start": 0.12,
+            "top": 0.3,
+            "w": 0.76,
+            "h": 0.4
+          },
+          "formats": {
+            "og": {
+              "size": 3.6
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 900,
+          "dur": 450,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.89,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.968,
+            "h": 0.025
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.03,
+            "top": 0.94,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

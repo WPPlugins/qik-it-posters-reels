@@ -1,0 +1,1136 @@
+{
+  "schema": "qikit.template/1",
+  "id": "real-estate",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "נכס חדש",
+      "en": "New listing",
+      "ar": "عقار جديد"
+    },
+    "category": "product",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "ads",
+    "tags": [
+      "real-estate",
+      "listing",
+      "property",
+      "price"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 4800
+  },
+  "brand": {
+    "color": {
+      "primary": "#2F5D50",
+      "bg": "#F4EFE6",
+      "onPrimary": "#FFFFFF",
+      "ink": "#1C211F",
+      "muted": "#6B6A63"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.onPrimary",
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "tag": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 18,
+      "default": {
+        "he": "חדש בשוק",
+        "en": "New on the market",
+        "ar": "جديد في السوق"
+      },
+      "label": {
+        "he": "תגית על התמונה",
+        "en": "Tag on the photo",
+        "ar": "وسم على الصورة"
+      }
+    },
+    "title": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 50,
+      "default": {
+        "he": "דירת 4 חדרים עם מרפסת שמש",
+        "en": "4-room flat with a sunny balcony",
+        "ar": "شقة 4 غرف مع شرفة مشمسة"
+      },
+      "label": {
+        "he": "כותרת הנכס",
+        "en": "Listing title",
+        "ar": "عنوان العقار"
+      }
+    },
+    "place": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "רחוב הדקל, חיפה",
+        "en": "Palm Street, Haifa",
+        "ar": "شارع النخيل، حيفا"
+      },
+      "label": {
+        "he": "מיקום",
+        "en": "Location",
+        "ar": "الموقع"
+      }
+    },
+    "photo": {
+      "type": "image",
+      "source": "post.featured_image",
+      "optional": true
+    },
+    "rooms": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 5,
+      "default": {
+        "he": "4",
+        "en": "4",
+        "ar": "4"
+      },
+      "label": {
+        "he": "חדרים",
+        "en": "Rooms",
+        "ar": "غرف"
+      }
+    },
+    "area": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 6,
+      "default": {
+        "he": "112",
+        "en": "112",
+        "ar": "112"
+      },
+      "label": {
+        "he": "שטח במ\"ר",
+        "en": "Area (sq m)",
+        "ar": "المساحة (م²)"
+      }
+    },
+    "floor": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 6,
+      "default": {
+        "he": "3",
+        "en": "3",
+        "ar": "3"
+      },
+      "label": {
+        "he": "קומה",
+        "en": "Floor",
+        "ar": "الطابق"
+      }
+    },
+    "priceLabel": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 20,
+      "default": {
+        "he": "מחיר מבוקש",
+        "en": "Asking price",
+        "ar": "السعر المطلوب"
+      },
+      "label": {
+        "he": "כותרת המחיר",
+        "en": "Price label",
+        "ar": "عنوان السعر"
+      }
+    },
+    "price": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 16,
+      "default": {
+        "he": "₪2,450,000",
+        "en": "$720,000",
+        "ar": "2,450,000 ر.س"
+      },
+      "label": {
+        "he": "מחיר",
+        "en": "Price",
+        "ar": "السعر"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "photo_bg",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "opacity": 0.12,
+      "frame": {
+        "start": 0,
+        "top": 0,
+        "w": 1,
+        "h": 0.56
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 0.5
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 0.47,
+            "h": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "photo",
+      "type": "image",
+      "src": "{{photo}}",
+      "visibleIf": "photo",
+      "fit": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "frame": {
+        "start": 0,
+        "top": 0,
+        "w": 1,
+        "h": 0.56
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 0.5
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 0.47,
+            "h": 1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 0,
+          "dur": 500
+        },
+        {
+          "preset": "kenBurns",
+          "at": 0,
+          "dur": 6000
+        }
+      ]
+    },
+    {
+      "id": "no_photo",
+      "type": "shape",
+      "shape": "path",
+      "d": "M0.12 0.5 L0.5 0.14 L0.88 0.5 M0.24 0.4 L0.24 0.88 L0.76 0.88 L0.76 0.4 M0.42 0.88 L0.42 0.64 L0.58 0.64 L0.58 0.88",
+      "visibleIf": "!photo",
+      "stroke": {
+        "color": "$color.primary",
+        "width": 0.9
+      },
+      "frame": {
+        "start": 0.35,
+        "top": 0.1955,
+        "w": 0.3,
+        "h": 0.169
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.35,
+            "top": 0.08,
+            "w": 0.3,
+            "h": 0.3
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.143,
+            "top": 0.29,
+            "w": 0.183,
+            "h": 0.349
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 200,
+          "dur": 900
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "type": "group",
+      "frame": {
+        "start": 0.06,
+        "top": 0.05,
+        "w": 0.38,
+        "h": 0.042
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.05,
+            "w": 0.34,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.025,
+            "top": 0.07,
+            "w": 0.24,
+            "h": 0.11
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "tag_bg",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.primary",
+          "radius": 10,
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "id": "tag_text",
+          "type": "text",
+          "content": "{{tag}}",
+          "font": "heading",
+          "size": 4,
+          "weight": 800,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.2,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.08,
+            "top": 0.15,
+            "w": 0.84,
+            "h": 0.7
+          },
+          "formats": {
+            "square": {
+              "size": 3.6
+            },
+            "og": {
+              "size": 5
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "start",
+          "at": 700,
+          "dur": 500,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "sheet",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.bg",
+      "radius": 4,
+      "frame": {
+        "start": 0,
+        "top": 0.52,
+        "w": 1,
+        "h": 0.48
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0,
+            "top": 0.46,
+            "w": 1,
+            "h": 0.54
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.44,
+            "top": 0,
+            "w": 0.56,
+            "h": 1
+          }
+        }
+      },
+      "shadow": {
+        "color": "#00000026",
+        "y": -0.6,
+        "blur": 3
+      },
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 300,
+          "dur": 700,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "fit": "shrink",
+      "maxLines": 2,
+      "align": "start",
+      "font": "heading",
+      "size": 7,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 3.6,
+      "formats": {
+        "square": {
+          "size": 5.6,
+          "minSize": 3,
+          "frame": {
+            "start": 0.06,
+            "top": 0.485,
+            "w": 0.88,
+            "h": 0.085
+          }
+        },
+        "og": {
+          "size": 8.4,
+          "minSize": 4,
+          "frame": {
+            "start": 0.5,
+            "top": 0.07,
+            "w": 0.45,
+            "h": 0.2
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1000,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.07,
+        "top": 0.56,
+        "w": 0.86,
+        "h": 0.095
+      }
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "content": "{{place}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "body",
+      "size": 4.2,
+      "weight": 600,
+      "color": "$color.primary",
+      "minSize": 2.6,
+      "formats": {
+        "square": {
+          "size": 3.6,
+          "frame": {
+            "start": 0.06,
+            "top": 0.575,
+            "w": 0.88,
+            "h": 0.045
+          }
+        },
+        "og": {
+          "size": 5,
+          "frame": {
+            "start": 0.5,
+            "top": 0.27,
+            "w": 0.45,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1400,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.07,
+        "top": 0.66,
+        "w": 0.86,
+        "h": 0.035
+      }
+    },
+    {
+      "id": "rule1",
+      "type": "shape",
+      "shape": "line",
+      "mirror": true,
+      "opacity": 0.18,
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.3
+      },
+      "frame": {
+        "start": 0.07,
+        "top": 0.71,
+        "w": 0.86,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.63,
+            "w": 0.88,
+            "h": 0.001
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.5,
+            "top": 0.38,
+            "w": 0.45,
+            "h": 0.001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 1700,
+          "dur": 600
+        }
+      ]
+    },
+    {
+      "id": "rooms_value",
+      "type": "text",
+      "content": "{{rooms}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 3.4,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.06,
+            "top": 0.635,
+            "w": 0.28,
+            "h": 0.085
+          }
+        },
+        "og": {
+          "size": 8.4,
+          "minSize": 4,
+          "frame": {
+            "start": 0.5,
+            "top": 0.4,
+            "w": 0.14,
+            "h": 0.15
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2000,
+          "dur": 200
+        },
+        {
+          "preset": "counter",
+          "at": 2000,
+          "dur": 900,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.07,
+        "top": 0.725,
+        "w": 0.28,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "rooms_label",
+      "type": "text",
+      "content": {
+        "he": "חדרים",
+        "en": "rooms",
+        "ar": "غرف"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "body",
+      "size": 3.4,
+      "weight": 600,
+      "color": "$color.muted",
+      "minSize": 2.2,
+      "formats": {
+        "square": {
+          "size": 3.2,
+          "frame": {
+            "start": 0.06,
+            "top": 0.72,
+            "w": 0.28,
+            "h": 0.045
+          }
+        },
+        "og": {
+          "size": 4.2,
+          "frame": {
+            "start": 0.5,
+            "top": 0.55,
+            "w": 0.14,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2150,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.07,
+        "top": 0.785,
+        "w": 0.28,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "area_value",
+      "type": "text",
+      "content": "{{area}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 3.4,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.37,
+            "top": 0.635,
+            "w": 0.28,
+            "h": 0.085
+          }
+        },
+        "og": {
+          "size": 8.4,
+          "minSize": 4,
+          "frame": {
+            "start": 0.65,
+            "top": 0.4,
+            "w": 0.14,
+            "h": 0.15
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2250,
+          "dur": 200
+        },
+        {
+          "preset": "counter",
+          "at": 2250,
+          "dur": 900,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.38,
+        "top": 0.725,
+        "w": 0.28,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "area_label",
+      "type": "text",
+      "content": {
+        "he": "מ\"ר",
+        "en": "sq m",
+        "ar": "م²"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "body",
+      "size": 3.4,
+      "weight": 600,
+      "color": "$color.muted",
+      "minSize": 2.2,
+      "formats": {
+        "square": {
+          "size": 3.2,
+          "frame": {
+            "start": 0.37,
+            "top": 0.72,
+            "w": 0.28,
+            "h": 0.045
+          }
+        },
+        "og": {
+          "size": 4.2,
+          "frame": {
+            "start": 0.65,
+            "top": 0.55,
+            "w": 0.14,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2400,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.38,
+        "top": 0.785,
+        "w": 0.28,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "floor_value",
+      "type": "text",
+      "content": "{{floor}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 3.4,
+      "formats": {
+        "square": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.68,
+            "top": 0.635,
+            "w": 0.28,
+            "h": 0.085
+          }
+        },
+        "og": {
+          "size": 8.4,
+          "minSize": 4,
+          "frame": {
+            "start": 0.8,
+            "top": 0.4,
+            "w": 0.14,
+            "h": 0.15
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2500,
+          "dur": 200
+        },
+        {
+          "preset": "counter",
+          "at": 2500,
+          "dur": 900,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.69,
+        "top": 0.725,
+        "w": 0.28,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "floor_label",
+      "type": "text",
+      "content": {
+        "he": "קומה",
+        "en": "floor",
+        "ar": "الطابق"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "body",
+      "size": 3.4,
+      "weight": 600,
+      "color": "$color.muted",
+      "minSize": 2.2,
+      "formats": {
+        "square": {
+          "size": 3.2,
+          "frame": {
+            "start": 0.68,
+            "top": 0.72,
+            "w": 0.28,
+            "h": 0.045
+          }
+        },
+        "og": {
+          "size": 4.2,
+          "frame": {
+            "start": 0.8,
+            "top": 0.55,
+            "w": 0.14,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2650,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.69,
+        "top": 0.785,
+        "w": 0.28,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "rule2",
+      "type": "shape",
+      "shape": "line",
+      "mirror": true,
+      "opacity": 0.18,
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.3
+      },
+      "frame": {
+        "start": 0.07,
+        "top": 0.835,
+        "w": 0.86,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.78,
+            "w": 0.88,
+            "h": 0.001
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.5,
+            "top": 0.65,
+            "w": 0.45,
+            "h": 0.001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 2700,
+          "dur": 600
+        }
+      ]
+    },
+    {
+      "id": "price_label",
+      "type": "text",
+      "content": "{{priceLabel}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "body",
+      "size": 3.4,
+      "weight": 600,
+      "color": "$color.muted",
+      "minSize": 2.2,
+      "formats": {
+        "square": {
+          "size": 3.2,
+          "frame": {
+            "start": 0.06,
+            "top": 0.79,
+            "w": 0.88,
+            "h": 0.04
+          }
+        },
+        "og": {
+          "size": 4.2,
+          "frame": {
+            "start": 0.5,
+            "top": 0.67,
+            "w": 0.45,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2900,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.07,
+        "top": 0.845,
+        "w": 0.86,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "price",
+      "type": "text",
+      "content": "{{price}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 10,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 5,
+      "formats": {
+        "square": {
+          "size": 7.6,
+          "frame": {
+            "start": 0.06,
+            "top": 0.83,
+            "w": 0.88,
+            "h": 0.1
+          }
+        },
+        "og": {
+          "size": 10,
+          "minSize": 5,
+          "frame": {
+            "start": 0.5,
+            "top": 0.74,
+            "w": 0.45,
+            "h": 0.15
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3000,
+          "dur": 200
+        },
+        {
+          "preset": "counter",
+          "at": 3000,
+          "dur": 1300,
+          "ease": "outCubic"
+        },
+        {
+          "preset": "pulse",
+          "at": 4400,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.07,
+        "top": 0.875,
+        "w": 0.86,
+        "h": 0.065
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.955,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.5,
+            "top": 0.93,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

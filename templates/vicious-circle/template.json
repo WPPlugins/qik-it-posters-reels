@@ -1,0 +1,852 @@
+{
+  "schema": "qikit.template/1",
+  "id": "vicious-circle",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "המעגל שלא נגמר",
+      "en": "The circle that never ends",
+      "ar": "الدائرة التي لا تنتهي"
+    },
+    "category": "engagement",
+    "pack": "launch",
+    "tier": "pro",
+    "usage": "ads",
+    "tags": [
+      "loop",
+      "problem",
+      "pain-point",
+      "cycle",
+      "solution"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 2000,
+    "loop": true
+  },
+  "brand": {
+    "color": {
+      "primary": "#E63946",
+      "bg": "#F3EFE7",
+      "card": "#FFFFFF",
+      "ink": "#1D1D24",
+      "muted": "#6B6862"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.card",
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "heading": {
+      "type": "text",
+      "source": "ai.heading",
+      "maxChars": 30,
+      "default": {
+        "he": "מכירים את המעגל הזה?",
+        "en": "Know this circle?",
+        "ar": "هل تعرف هذه الدائرة؟"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Heading",
+        "ar": "العنوان"
+      }
+    },
+    "s1": {
+      "type": "text",
+      "source": "ai.step1",
+      "maxChars": 32,
+      "default": {
+        "he": "אין זמן לשיווק",
+        "en": "No time for marketing",
+        "ar": "لا وقت للتسويق"
+      },
+      "label": {
+        "he": "משפט 1",
+        "en": "Statement 1",
+        "ar": "الجملة 1"
+      }
+    },
+    "s2": {
+      "type": "text",
+      "source": "ai.step2",
+      "maxChars": 32,
+      "default": {
+        "he": "אין לקוחות חדשים",
+        "en": "No new customers",
+        "ar": "لا زبائن جدد"
+      },
+      "label": {
+        "he": "משפט 2",
+        "en": "Statement 2",
+        "ar": "الجملة 2"
+      }
+    },
+    "s3": {
+      "type": "text",
+      "source": "ai.step3",
+      "maxChars": 32,
+      "default": {
+        "he": "עובדים עוד יותר שעות",
+        "en": "Working even longer hours",
+        "ar": "نعمل ساعات أطول"
+      },
+      "label": {
+        "he": "משפט 3",
+        "en": "Statement 3",
+        "ar": "الجملة 3"
+      }
+    },
+    "cta": {
+      "type": "text",
+      "source": "ai.cta",
+      "maxChars": 26,
+      "default": {
+        "he": "יש דרך לצאת ממנו",
+        "en": "There is a way out",
+        "ar": "هناك طريقة للخروج"
+      },
+      "label": {
+        "he": "קריאה לפעולה",
+        "en": "Call to action",
+        "ar": "دعوة لاتخاذ إجراء"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "ring",
+      "type": "shape",
+      "shape": "ellipse",
+      "stroke": {
+        "color": "$color.ink",
+        "width": 0.5
+      },
+      "opacity": 0.3,
+      "frame": {
+        "start": 0.17592592592592593,
+        "top": 0.4114583333333333,
+        "w": 0.6481481481481481,
+        "h": 0.3645833333333333
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2361111111111111,
+            "top": 0.19907407407407407,
+            "w": 0.5277777777777778,
+            "h": 0.5277777777777778
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.12916666666666668,
+            "top": 0.19047619047619047,
+            "w": 0.3416666666666667,
+            "h": 0.6507936507936508
+          }
+        }
+      }
+    },
+    {
+      "id": "chev0",
+      "type": "group",
+      "rotation": 60,
+      "mirror": true,
+      "frame": {
+        "start": 0.1515332536837913,
+        "top": 0.3977374551971326,
+        "w": 0.6969334926324174,
+        "h": 0.3920250896057348
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2162485065710872,
+            "top": 0.17921146953405018,
+            "w": 0.5675029868578255,
+            "h": 0.5675029868578255
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.11630824372759856,
+            "top": 0.16598395630653695,
+            "w": 0.3673835125448029,
+            "h": 0.6997781191329578
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "chevm0",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.3 0.15 L0.7 0.5 L0.3 0.85",
+          "mirror": true,
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.6
+          },
+          "opacity": 0.55,
+          "frame": {
+            "start": 0.46499999999999997,
+            "top": 0,
+            "w": 0.07,
+            "h": 0.07
+          }
+        }
+      ]
+    },
+    {
+      "id": "chev1",
+      "type": "group",
+      "rotation": 180,
+      "mirror": true,
+      "frame": {
+        "start": 0.1515332536837913,
+        "top": 0.3977374551971326,
+        "w": 0.6969334926324174,
+        "h": 0.3920250896057348
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2162485065710872,
+            "top": 0.17921146953405018,
+            "w": 0.5675029868578255,
+            "h": 0.5675029868578255
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.11630824372759856,
+            "top": 0.16598395630653695,
+            "w": 0.3673835125448029,
+            "h": 0.6997781191329578
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "chevm1",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.3 0.15 L0.7 0.5 L0.3 0.85",
+          "mirror": true,
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.6
+          },
+          "opacity": 0.55,
+          "frame": {
+            "start": 0.46499999999999997,
+            "top": 0,
+            "w": 0.07,
+            "h": 0.07
+          }
+        }
+      ]
+    },
+    {
+      "id": "chev2",
+      "type": "group",
+      "rotation": 300,
+      "mirror": true,
+      "frame": {
+        "start": 0.1515332536837913,
+        "top": 0.3977374551971326,
+        "w": 0.6969334926324174,
+        "h": 0.3920250896057348
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2162485065710872,
+            "top": 0.17921146953405018,
+            "w": 0.5675029868578255,
+            "h": 0.5675029868578255
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.11630824372759856,
+            "top": 0.16598395630653695,
+            "w": 0.3673835125448029,
+            "h": 0.6997781191329578
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "chevm2",
+          "type": "shape",
+          "shape": "path",
+          "d": "M0.3 0.15 L0.7 0.5 L0.3 0.85",
+          "mirror": true,
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.6
+          },
+          "opacity": 0.55,
+          "frame": {
+            "start": 0.46499999999999997,
+            "top": 0,
+            "w": 0.07,
+            "h": 0.07
+          }
+        }
+      ]
+    },
+    {
+      "id": "heading",
+      "type": "text",
+      "content": "{{heading}}",
+      "font": "heading",
+      "size": 9,
+      "weight": 900,
+      "color": "$color.ink",
+      "align": "center",
+      "fit": "shrink",
+      "minSize": 5,
+      "maxLines": 2,
+      "frame": {
+        "start": 0.07407407407407407,
+        "top": 0.19791666666666666,
+        "w": 0.8518518518518519,
+        "h": 0.13541666666666666
+      },
+      "formats": {
+        "square": {
+          "size": 6,
+          "minSize": 3.6,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.32407407407407407,
+            "top": 0.2962962962962963,
+            "w": 0.35185185185185186,
+            "h": 0.2037037037037037
+          }
+        },
+        "og": {
+          "size": 9,
+          "minSize": 5,
+          "align": "start",
+          "frame": {
+            "start": 0.575,
+            "top": 0.19047619047619047,
+            "w": 0.38333333333333336,
+            "h": 0.3492063492063492
+          }
+        }
+      }
+    },
+    {
+      "id": "runner",
+      "type": "group",
+      "mirror": true,
+      "rotation": -60,
+      "frame": {
+        "start": 0.1515332536837913,
+        "top": 0.3977374551971326,
+        "w": 0.6969334926324174,
+        "h": 0.3920250896057348
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2162485065710872,
+            "top": 0.17921146953405018,
+            "w": 0.5675029868578255,
+            "h": 0.5675029868578255
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.11630824372759856,
+            "top": 0.16598395630653695,
+            "w": 0.3673835125448029,
+            "h": 0.6997781191329578
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "dot",
+          "type": "shape",
+          "shape": "ellipse",
+          "fill": "$color.primary",
+          "stroke": {
+            "color": "$color.card",
+            "width": 0.6
+          },
+          "shadow": {
+            "color": "#E63946AA",
+            "y": 0,
+            "blur": 3
+          },
+          "frame": {
+            "start": 0.46499999999999997,
+            "top": 0,
+            "w": 0.07,
+            "h": 0.07
+          }
+        }
+      ],
+      "animations": [
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                6000,
+                360
+              ]
+            ],
+            "ease": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "card1",
+      "type": "group",
+      "frame": {
+        "start": 0.33796296296296297,
+        "top": 0.359375,
+        "w": 0.32407407407407407,
+        "h": 0.10416666666666667
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3472222222222222,
+            "top": 0.12962962962962962,
+            "w": 0.3055555555555556,
+            "h": 0.1388888888888889
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.2,
+            "top": 0.10158730158730159,
+            "w": 0.2,
+            "h": 0.17777777777777778
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "cardbg1",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 3,
+          "fill": "$color.card",
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.4
+          },
+          "shadow": {
+            "color": "#00000022",
+            "y": 0.8,
+            "blur": 2.5
+          }
+        },
+        {
+          "id": "s1",
+          "type": "text",
+          "content": "{{s1}}",
+          "font": "heading",
+          "size": 5,
+          "weight": 800,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.6,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.12,
+            "w": 0.84,
+            "h": 0.76
+          },
+          "formats": {
+            "square": {
+              "size": 4.2
+            },
+            "og": {
+              "size": 4.6,
+              "minSize": 3
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "pulse",
+          "at": 650,
+          "dur": 700
+        }
+      ]
+    },
+    {
+      "id": "card2",
+      "type": "group",
+      "frame": {
+        "start": 0.618619343819031,
+        "top": 0.6328125,
+        "w": 0.32407407407407407,
+        "h": 0.10416666666666667
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.575756703776449,
+            "top": 0.5254629629629629,
+            "w": 0.3055555555555556,
+            "h": 0.1388888888888889
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.3479460064798416,
+            "top": 0.5896825396825396,
+            "w": 0.2,
+            "h": 0.17777777777777778
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "cardbg2",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 3,
+          "fill": "$color.card",
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.4
+          },
+          "shadow": {
+            "color": "#00000022",
+            "y": 0.8,
+            "blur": 2.5
+          }
+        },
+        {
+          "id": "s2",
+          "type": "text",
+          "content": "{{s2}}",
+          "font": "heading",
+          "size": 5,
+          "weight": 800,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.6,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.12,
+            "w": 0.84,
+            "h": 0.76
+          },
+          "formats": {
+            "square": {
+              "size": 4.2
+            },
+            "og": {
+              "size": 4.6,
+              "minSize": 3
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "pulse",
+          "at": 2650,
+          "dur": 700
+        }
+      ]
+    },
+    {
+      "id": "card3",
+      "type": "group",
+      "frame": {
+        "start": 0.05730658210689491,
+        "top": 0.6328125000000001,
+        "w": 0.32407407407407407,
+        "h": 0.10416666666666667
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.11868774066799541,
+            "top": 0.525462962962963,
+            "w": 0.3055555555555556,
+            "h": 0.1388888888888889
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05205399352015843,
+            "top": 0.5896825396825398,
+            "w": 0.2,
+            "h": 0.17777777777777778
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "cardbg3",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 3,
+          "fill": "$color.card",
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.4
+          },
+          "shadow": {
+            "color": "#00000022",
+            "y": 0.8,
+            "blur": 2.5
+          }
+        },
+        {
+          "id": "s3",
+          "type": "text",
+          "content": "{{s3}}",
+          "font": "heading",
+          "size": 5,
+          "weight": 800,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.6,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.12,
+            "w": 0.84,
+            "h": 0.76
+          },
+          "formats": {
+            "square": {
+              "size": 4.2
+            },
+            "og": {
+              "size": 4.6,
+              "minSize": 3
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "pulse",
+          "at": 4650,
+          "dur": 700
+        }
+      ]
+    },
+    {
+      "id": "ctaPill",
+      "type": "group",
+      "frame": {
+        "start": 0.26851851851851855,
+        "top": 0.5234375,
+        "w": 0.46296296296296297,
+        "h": 0.06770833333333333
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.26851851851851855,
+            "top": 0.8333333333333334,
+            "w": 0.46296296296296297,
+            "h": 0.09259259259259259
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.575,
+            "top": 0.6031746031746031,
+            "w": 0.31666666666666665,
+            "h": 0.14285714285714285
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "ctabg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 50,
+          "fill": "$color.primary"
+        },
+        {
+          "id": "cta",
+          "type": "text",
+          "content": "{{cta}}",
+          "font": "heading",
+          "size": 5.6,
+          "weight": 800,
+          "color": "$color.card",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2.8,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.08,
+            "top": 0.18,
+            "w": 0.84,
+            "h": 0.64
+          },
+          "formats": {
+            "square": {
+              "size": 4.4
+            },
+            "og": {
+              "size": 5.6,
+              "minSize": 3.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.9,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.95,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.64,
+            "top": 0.9,
+            "w": 0.32,
+            "h": 0.05
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "schema": "qikit.template/1",
+  "id": "myth-fact",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "מיתוס מול עובדה",
+      "en": "Myth vs fact",
+      "ar": "خرافة أم حقيقة"
+    },
+    "category": "structure",
+    "pack": "launch",
+    "tier": "pro",
+    "usage": "organic",
+    "tags": [
+      "myth",
+      "fact",
+      "education",
+      "structure"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5000
+  },
+  "brand": {
+    "color": {
+      "primary": "#E8412C",
+      "bg": "#F1EEE8",
+      "card": "#FFFFFF",
+      "ink": "#151515",
+      "muted": "#6C6862",
+      "onPrimary": "#FFFFFF"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.card",
+      "color.ink",
+      "color.muted",
+      "color.onPrimary"
+    ]
+  },
+  "fields": {
+    "topic": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "מיתוס נפוץ על חנויות אונליין",
+        "en": "A common myth about online shops",
+        "ar": "خرافة شائعة عن المتاجر الإلكترونية"
+      },
+      "label": {
+        "he": "נושא",
+        "en": "Topic",
+        "ar": "الموضوع"
+      }
+    },
+    "myth": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 70,
+      "default": {
+        "he": "אתר יפה זה מספיק כדי למכור",
+        "en": "A pretty website is enough to sell",
+        "ar": "الموقع الجميل يكفي للبيع"
+      },
+      "label": {
+        "he": "המיתוס",
+        "en": "The myth",
+        "ar": "الخرافة"
+      }
+    },
+    "fact": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 100,
+      "default": {
+        "he": "מוכרים תמונות טובות, מחיר ברור ודרך קצרה לקופה. העיצוב רק עוזר.",
+        "en": "Good photos, a clear price and a short way to checkout sell. Design only helps.",
+        "ar": "ما يبيع هو الصور الجيدة والسعر الواضح والطريق القصير إلى الدفع. التصميم يساعد فقط."
+      },
+      "label": {
+        "he": "העובדה",
+        "en": "The fact",
+        "ar": "الحقيقة"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "topic",
+      "type": "text",
+      "content": "{{topic}}",
+      "fit": "shrink",
+      "align": "start",
+      "font": "body",
+      "size": 4.4,
+      "weight": 700,
+      "color": "$color.muted",
+      "minSize": 2.6,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 3.6,
+          "frame": {
+            "start": 0.06,
+            "top": 0.035,
+            "w": 0.88,
+            "h": 0.065
+          }
+        },
+        "og": {
+          "size": 5.6,
+          "frame": {
+            "start": 0.03,
+            "top": 0.05,
+            "w": 0.94,
+            "h": 0.1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 0,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.07,
+        "top": 0.085,
+        "w": 0.86,
+        "h": 0.05
+      }
+    },
+    {
+      "id": "myth_card",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 3,
+      "shadow": {
+        "color": "#0000001A",
+        "x": 0,
+        "y": 0.6,
+        "blur": 2
+      },
+      "frame": {
+        "start": 0.07,
+        "top": 0.16,
+        "w": 0.86,
+        "h": 0.3
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.12,
+            "w": 0.88,
+            "h": 0.34
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.03,
+            "top": 0.18,
+            "w": 0.455,
+            "h": 0.74
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "start",
+          "at": 200,
+          "dur": 500,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "myth_label",
+      "type": "group",
+      "frame": {
+        "start": 0.12,
+        "top": 0.19,
+        "w": 0.24,
+        "h": 0.045
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.1,
+            "top": 0.15,
+            "w": 0.22,
+            "h": 0.065
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.24,
+            "w": 0.16,
+            "h": 0.11
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "myth_label_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 5,
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          },
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.4
+          }
+        },
+        {
+          "id": "myth_label_text",
+          "type": "text",
+          "content": {
+            "he": "מיתוס",
+            "en": "MYTH",
+            "ar": "خرافة"
+          },
+          "font": "heading",
+          "size": 4,
+          "weight": 900,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.06,
+            "top": 0.12,
+            "w": 0.88,
+            "h": 0.76
+          },
+          "formats": {
+            "square": {
+              "size": 3.4
+            },
+            "og": {
+              "size": 5.2
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 500,
+          "dur": 400,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "type": "text",
+      "content": "{{myth}}",
+      "fit": "shrink",
+      "align": "start",
+      "font": "heading",
+      "size": 7.6,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 4,
+      "maxLines": 3,
+      "formats": {
+        "square": {
+          "size": 5.8,
+          "minSize": 3.2,
+          "frame": {
+            "start": 0.1,
+            "top": 0.235,
+            "w": 0.8,
+            "h": 0.2
+          }
+        },
+        "og": {
+          "size": 9.4,
+          "minSize": 4,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.06,
+            "top": 0.39,
+            "w": 0.395,
+            "h": 0.46
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 600,
+          "dur": 700
+        },
+        {
+          "keyframes": {
+            "prop": "opacity",
+            "values": [
+              [
+                0,
+                1
+              ],
+              [
+                2000,
+                1
+              ],
+              [
+                2300,
+                0.4
+              ]
+            ]
+          }
+        }
+      ],
+      "frame": {
+        "start": 0.12,
+        "top": 0.255,
+        "w": 0.76,
+        "h": 0.18
+      }
+    },
+    {
+      "id": "strike",
+      "type": "shape",
+      "shape": "line",
+      "rotation": -5,
+      "stroke": {
+        "color": "$color.primary",
+        "width": 1.3
+      },
+      "frame": {
+        "start": 0.1,
+        "top": 0.345,
+        "w": 0.8,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.09,
+            "top": 0.335,
+            "w": 0.82,
+            "h": 0.001
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.62,
+            "w": 0.415,
+            "h": 0.001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 1700,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "fact_card",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.ink",
+      "radius": 3,
+      "frame": {
+        "start": 0.07,
+        "top": 0.5,
+        "w": 0.86,
+        "h": 0.34
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.5,
+            "w": 0.88,
+            "h": 0.42
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.515,
+            "top": 0.18,
+            "w": 0.455,
+            "h": 0.74
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 2500,
+          "dur": 500,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "fact_label",
+      "type": "group",
+      "frame": {
+        "start": 0.12,
+        "top": 0.535,
+        "w": 0.24,
+        "h": 0.045
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.1,
+            "top": 0.535,
+            "w": 0.22,
+            "h": 0.065
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.545,
+            "top": 0.24,
+            "w": 0.16,
+            "h": 0.11
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "fact_label_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 5,
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          },
+          "fill": "$color.primary"
+        },
+        {
+          "id": "fact_label_text",
+          "type": "text",
+          "content": {
+            "he": "עובדה",
+            "en": "FACT",
+            "ar": "حقيقة"
+          },
+          "font": "heading",
+          "size": 4,
+          "weight": 900,
+          "color": "$color.onPrimary",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 2,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.06,
+            "top": 0.12,
+            "w": 0.88,
+            "h": 0.76
+          },
+          "formats": {
+            "square": {
+              "size": 3.4
+            },
+            "og": {
+              "size": 5.2
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2900,
+          "dur": 400,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "fact",
+      "type": "text",
+      "content": "{{fact}}",
+      "fit": "shrink",
+      "align": "start",
+      "font": "heading",
+      "size": 6.6,
+      "weight": 700,
+      "color": "$color.onPrimary",
+      "minSize": 3.6,
+      "maxLines": 4,
+      "formats": {
+        "square": {
+          "size": 5.2,
+          "minSize": 3,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.1,
+            "top": 0.62,
+            "w": 0.8,
+            "h": 0.27
+          }
+        },
+        "og": {
+          "size": 8,
+          "minSize": 3.6,
+          "maxLines": 5,
+          "frame": {
+            "start": 0.545,
+            "top": 0.39,
+            "w": 0.395,
+            "h": 0.48
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 3000,
+          "dur": 1000
+        }
+      ],
+      "frame": {
+        "start": 0.12,
+        "top": 0.605,
+        "w": 0.76,
+        "h": 0.21
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.9,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.955,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.03,
+            "top": 0.935,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

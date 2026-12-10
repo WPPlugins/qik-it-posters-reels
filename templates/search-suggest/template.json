@@ -1,0 +1,780 @@
+{
+  "schema": "qikit.template/1",
+  "id": "search-suggest",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "שורת חיפוש",
+      "en": "Search suggestions",
+      "ar": "شريط البحث"
+    },
+    "category": "familiar-ui",
+    "pack": "launch",
+    "tier": "pro",
+    "usage": "organic",
+    "tags": [
+      "pattern-interrupt",
+      "search"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 4800
+  },
+  "brand": {
+    "color": {
+      "primary": "#C2410C",
+      "bg": "#EFEDE8",
+      "panel": "#FFFFFF",
+      "ink": "#1F2328",
+      "muted": "#6B7280",
+      "tint": "#FBE5D6"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.panel",
+      "color.ink"
+    ]
+  },
+  "fields": {
+    "query": {
+      "type": "text",
+      "source": "ai.hook",
+      "maxChars": 24,
+      "default": {
+        "he": "איך לבחור",
+        "en": "how to choose",
+        "ar": "كيف تختار"
+      },
+      "label": {
+        "he": "מה מחפשים",
+        "en": "Search query",
+        "ar": "عبارة البحث"
+      }
+    },
+    "s1": {
+      "type": "text",
+      "source": "ai.suggest",
+      "maxChars": 32,
+      "default": {
+        "he": "איך לבחור מחשב נייד",
+        "en": "how to choose a laptop",
+        "ar": "كيف تختار حاسوبًا محمولًا"
+      },
+      "label": {
+        "he": "הצעה 1",
+        "en": "Suggestion 1",
+        "ar": "اقتراح 1"
+      }
+    },
+    "s2": {
+      "type": "text",
+      "source": "ai.suggest",
+      "maxChars": 32,
+      "default": {
+        "he": "איך לבחור מזרן",
+        "en": "how to choose a mattress",
+        "ar": "كيف تختار مرتبة"
+      },
+      "label": {
+        "he": "הצעה 2",
+        "en": "Suggestion 2",
+        "ar": "اقتراح 2"
+      }
+    },
+    "s3": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 40,
+      "default": {
+        "he": "איך לבחור את הקפה המושלם למשרד",
+        "en": "how to choose the perfect office coffee",
+        "ar": "كيف تختار القهوة المثالية للمكتب"
+      },
+      "label": {
+        "he": "הצעה 3",
+        "en": "Suggestion 3",
+        "ar": "اقتراح 3"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "bar",
+      "type": "group",
+      "frame": {
+        "start": 0.05,
+        "top": 0.28,
+        "w": 0.9,
+        "h": 0.08
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.2,
+            "h": 0.11
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.12,
+            "w": 0.84,
+            "h": 0.17
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "bar_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 6,
+          "fill": "$color.panel",
+          "stroke": {
+            "color": "$color.primary",
+            "width": 0.4
+          },
+          "shadow": {
+            "color": "#0000002E",
+            "y": 0.6,
+            "blur": 2.4
+          }
+        },
+        {
+          "id": "mq_ring",
+          "type": "shape",
+          "shape": "ellipse",
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.6
+          },
+          "frame": {
+            "start": 0.05,
+            "top": 0.31,
+            "w": 0.04,
+            "h": 0.25
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.05,
+                "top": 0.3,
+                "w": 0.04,
+                "h": 0.32
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.045,
+                "top": 0.3,
+                "w": 0.036,
+                "h": 0.36
+              }
+            }
+          }
+        },
+        {
+          "id": "mq_handle",
+          "type": "shape",
+          "shape": "line",
+          "mirror": true,
+          "stroke": {
+            "color": "$color.ink",
+            "width": 0.6
+          },
+          "frame": {
+            "start": 0.083,
+            "top": 0.53,
+            "w": 0.016,
+            "h": 0.11
+          },
+          "formats": {
+            "square": {
+              "frame": {
+                "start": 0.083,
+                "top": 0.57,
+                "w": 0.016,
+                "h": 0.14
+              }
+            },
+            "og": {
+              "frame": {
+                "start": 0.076,
+                "top": 0.62,
+                "w": 0.015,
+                "h": 0.15
+              }
+            }
+          }
+        },
+        {
+          "id": "q_txt",
+          "type": "text",
+          "content": "{{query}}",
+          "font": "body",
+          "size": 5.6,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 4,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.13,
+            "top": 0.15,
+            "w": 0.8,
+            "h": 0.7
+          },
+          "formats": {
+            "og": {
+              "size": 6.2,
+              "minSize": 4.4
+            }
+          },
+          "animations": [
+            {
+              "preset": "typewriter",
+              "at": 500,
+              "dur": 1200
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "preset": "scaleIn",
+          "at": 0,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "panel",
+      "type": "group",
+      "frame": {
+        "start": 0.05,
+        "top": 0.38,
+        "w": 0.9,
+        "h": 0.34
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.34,
+            "h": 0.44
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.32,
+            "w": 0.84,
+            "h": 0.52
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "panel_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 4,
+          "fill": "$color.panel",
+          "shadow": {
+            "color": "#00000024",
+            "y": 0.8,
+            "blur": 3
+          }
+        },
+        {
+          "id": "row0",
+          "type": "group",
+          "frame": {
+            "start": 0,
+            "top": 0.06,
+            "w": 1,
+            "h": 0.28
+          },
+          "children": [
+            {
+              "id": "m0_ring",
+              "type": "shape",
+              "shape": "ellipse",
+              "stroke": {
+                "color": "$color.muted",
+                "width": 0.5
+              },
+              "frame": {
+                "start": 0.05,
+                "top": 0.36,
+                "w": 0.034,
+                "h": 0.18
+              },
+              "formats": {
+                "square": {
+                  "frame": {
+                    "start": 0.05,
+                    "top": 0.33,
+                    "w": 0.036,
+                    "h": 0.27
+                  }
+                },
+                "og": {
+                  "frame": {
+                    "start": 0.05,
+                    "top": 0.3,
+                    "w": 0.034,
+                    "h": 0.4
+                  }
+                }
+              }
+            },
+            {
+              "id": "m0_handle",
+              "type": "shape",
+              "shape": "line",
+              "mirror": true,
+              "stroke": {
+                "color": "$color.muted",
+                "width": 0.5
+              },
+              "frame": {
+                "start": 0.078,
+                "top": 0.52,
+                "w": 0.013,
+                "h": 0.08
+              },
+              "formats": {
+                "square": {
+                  "frame": {
+                    "start": 0.08,
+                    "top": 0.57,
+                    "w": 0.014,
+                    "h": 0.11
+                  }
+                },
+                "og": {
+                  "frame": {
+                    "start": 0.078,
+                    "top": 0.67,
+                    "w": 0.013,
+                    "h": 0.15
+                  }
+                }
+              }
+            },
+            {
+              "id": "s0_txt",
+              "type": "text",
+              "content": "{{s1}}",
+              "font": "body",
+              "size": 5,
+              "weight": 400,
+              "color": "$color.ink",
+              "align": "start",
+              "fit": "shrink",
+              "minSize": 3.6,
+              "maxLines": 1,
+              "frame": {
+                "start": 0.13,
+                "top": 0.1,
+                "w": 0.82,
+                "h": 0.8
+              },
+              "formats": {
+                "og": {
+                  "size": 5.6,
+                  "minSize": 4
+                }
+              }
+            }
+          ],
+          "animations": [
+            {
+              "preset": "slideIn",
+              "from": "top",
+              "at": 2000,
+              "dur": 400
+            }
+          ]
+        },
+        {
+          "id": "row1",
+          "type": "group",
+          "frame": {
+            "start": 0,
+            "top": 0.36,
+            "w": 1,
+            "h": 0.28
+          },
+          "children": [
+            {
+              "id": "m1_ring",
+              "type": "shape",
+              "shape": "ellipse",
+              "stroke": {
+                "color": "$color.muted",
+                "width": 0.5
+              },
+              "frame": {
+                "start": 0.05,
+                "top": 0.36,
+                "w": 0.034,
+                "h": 0.18
+              },
+              "formats": {
+                "square": {
+                  "frame": {
+                    "start": 0.05,
+                    "top": 0.33,
+                    "w": 0.036,
+                    "h": 0.27
+                  }
+                },
+                "og": {
+                  "frame": {
+                    "start": 0.05,
+                    "top": 0.3,
+                    "w": 0.034,
+                    "h": 0.4
+                  }
+                }
+              }
+            },
+            {
+              "id": "m1_handle",
+              "type": "shape",
+              "shape": "line",
+              "mirror": true,
+              "stroke": {
+                "color": "$color.muted",
+                "width": 0.5
+              },
+              "frame": {
+                "start": 0.078,
+                "top": 0.52,
+                "w": 0.013,
+                "h": 0.08
+              },
+              "formats": {
+                "square": {
+                  "frame": {
+                    "start": 0.08,
+                    "top": 0.57,
+                    "w": 0.014,
+                    "h": 0.11
+                  }
+                },
+                "og": {
+                  "frame": {
+                    "start": 0.078,
+                    "top": 0.67,
+                    "w": 0.013,
+                    "h": 0.15
+                  }
+                }
+              }
+            },
+            {
+              "id": "s1_txt",
+              "type": "text",
+              "content": "{{s2}}",
+              "font": "body",
+              "size": 5,
+              "weight": 400,
+              "color": "$color.ink",
+              "align": "start",
+              "fit": "shrink",
+              "minSize": 3.6,
+              "maxLines": 1,
+              "frame": {
+                "start": 0.13,
+                "top": 0.1,
+                "w": 0.82,
+                "h": 0.8
+              },
+              "formats": {
+                "og": {
+                  "size": 5.6,
+                  "minSize": 4
+                }
+              }
+            }
+          ],
+          "animations": [
+            {
+              "preset": "slideIn",
+              "from": "top",
+              "at": 2250,
+              "dur": 400
+            }
+          ]
+        },
+        {
+          "id": "row2",
+          "type": "group",
+          "frame": {
+            "start": 0,
+            "top": 0.6599999999999999,
+            "w": 1,
+            "h": 0.28
+          },
+          "children": [
+            {
+              "id": "hl",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 2.5,
+              "fill": "$color.tint",
+              "frame": {
+                "start": 0.02,
+                "top": 0.04,
+                "w": 0.96,
+                "h": 0.92
+              }
+            },
+            {
+              "id": "m2_ring",
+              "type": "shape",
+              "shape": "ellipse",
+              "stroke": {
+                "color": "$color.muted",
+                "width": 0.5
+              },
+              "frame": {
+                "start": 0.05,
+                "top": 0.36,
+                "w": 0.034,
+                "h": 0.18
+              },
+              "formats": {
+                "square": {
+                  "frame": {
+                    "start": 0.05,
+                    "top": 0.33,
+                    "w": 0.036,
+                    "h": 0.27
+                  }
+                },
+                "og": {
+                  "frame": {
+                    "start": 0.05,
+                    "top": 0.3,
+                    "w": 0.034,
+                    "h": 0.4
+                  }
+                }
+              }
+            },
+            {
+              "id": "m2_handle",
+              "type": "shape",
+              "shape": "line",
+              "mirror": true,
+              "stroke": {
+                "color": "$color.muted",
+                "width": 0.5
+              },
+              "frame": {
+                "start": 0.078,
+                "top": 0.52,
+                "w": 0.013,
+                "h": 0.08
+              },
+              "formats": {
+                "square": {
+                  "frame": {
+                    "start": 0.08,
+                    "top": 0.57,
+                    "w": 0.014,
+                    "h": 0.11
+                  }
+                },
+                "og": {
+                  "frame": {
+                    "start": 0.078,
+                    "top": 0.67,
+                    "w": 0.013,
+                    "h": 0.15
+                  }
+                }
+              }
+            },
+            {
+              "id": "s2_txt",
+              "type": "text",
+              "content": "{{s3}}",
+              "font": "body",
+              "size": 5,
+              "weight": 700,
+              "color": "$color.ink",
+              "align": "start",
+              "fit": "shrink",
+              "minSize": 3.6,
+              "maxLines": 1,
+              "frame": {
+                "start": 0.13,
+                "top": 0.1,
+                "w": 0.82,
+                "h": 0.8
+              },
+              "formats": {
+                "og": {
+                  "size": 5.6,
+                  "minSize": 4
+                }
+              }
+            }
+          ],
+          "animations": [
+            {
+              "preset": "slideIn",
+              "from": "top",
+              "at": 2500,
+              "dur": 400
+            },
+            {
+              "preset": "pulse",
+              "at": 3500,
+              "dur": 600
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1850,
+          "dur": 250
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "חיפוש ב־QIK-IT",
+        "en": "Search by QIK-IT",
+        "ar": "بحث من QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.74,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.81,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "top": 0.88,
+            "h": 0.06
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2800,
+          "dur": 400
+        }
+      ]
+    }
+  ]
+}

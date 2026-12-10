@@ -1,0 +1,1158 @@
+{
+  "schema": "qikit.template/1",
+  "id": "sale-countdown",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "המבצע נגמר בעוד",
+      "en": "The sale ends in",
+      "ar": "العرض ينتهي خلال"
+    },
+    "category": "sale",
+    "pack": "launch",
+    "tier": "pro",
+    "usage": "ads",
+    "tags": [
+      "sale",
+      "countdown",
+      "urgency",
+      "product",
+      "site-data"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 7000,
+    "fps": 30,
+    "poster": 5600
+  },
+  "brand": {
+    "color": {
+      "primary": "#FF5A36",
+      "bg": "#121317",
+      "card": "#25272E",
+      "ink": "#F7F5F0",
+      "muted": "#9095A0",
+      "dark": "#121317"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.bg",
+      "color.card",
+      "color.ink",
+      "color.muted",
+      "color.dark"
+    ]
+  },
+  "fields": {
+    "days": {
+      "type": "text",
+      "source": "product.sale_days_left",
+      "maxChars": 3,
+      "default": "3",
+      "label": {
+        "he": "ימים שנשארו",
+        "en": "Days left",
+        "ar": "الأيام المتبقية"
+      }
+    },
+    "when": {
+      "type": "choice",
+      "source": "product.sale_last_day",
+      "optional": true,
+      "label": {
+        "he": "היום האחרון",
+        "en": "Last day",
+        "ar": "اليوم الأخير"
+      },
+      "options": {
+        "today": {
+          "he": "היום",
+          "en": "Today",
+          "ar": "اليوم"
+        },
+        "tomorrow": {
+          "he": "מחר",
+          "en": "Tomorrow",
+          "ar": "غداً"
+        }
+      }
+    },
+    "end": {
+      "type": "text",
+      "source": "product.sale_end",
+      "maxChars": 24,
+      "optional": true,
+      "default": {
+        "he": "11 בדצמבר",
+        "en": "December 11",
+        "ar": "11 ديسمبر"
+      },
+      "label": {
+        "he": "תאריך הסיום",
+        "en": "End date",
+        "ar": "تاريخ الانتهاء"
+      }
+    },
+    "photo": {
+      "type": "image",
+      "source": "product.image",
+      "optional": true
+    },
+    "title": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 50,
+      "default": {
+        "he": "נעלי ריצה קלות",
+        "en": "Light running shoes",
+        "ar": "حذاء جري خفيف"
+      },
+      "label": {
+        "he": "שם המוצר",
+        "en": "Product name",
+        "ar": "اسم المنتج"
+      }
+    },
+    "price": {
+      "type": "text",
+      "source": "product.price",
+      "maxChars": 16,
+      "default": {
+        "he": "₪249",
+        "en": "$69",
+        "ar": "249 ر.س"
+      },
+      "label": {
+        "he": "מחיר במבצע",
+        "en": "Sale price",
+        "ar": "سعر العرض"
+      }
+    },
+    "regular": {
+      "type": "text",
+      "source": "product.regular_price",
+      "maxChars": 16,
+      "optional": true,
+      "label": {
+        "he": "מחיר רגיל",
+        "en": "Regular price",
+        "ar": "السعر العادي"
+      }
+    },
+    "cta": {
+      "type": "text",
+      "source": "ai.cta",
+      "maxChars": 22,
+      "default": {
+        "he": "לקנות לפני שנגמר",
+        "en": "Get it before it ends",
+        "ar": "اشترِه قبل أن ينتهي"
+      },
+      "label": {
+        "he": "קריאה לפעולה",
+        "en": "Call to action",
+        "ar": "دعوة لاتخاذ إجراء"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "kicker",
+      "type": "text",
+      "content": {
+        "he": "המבצע נגמר בעוד",
+        "en": "The sale ends in",
+        "ar": "العرض ينتهي خلال"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 5.4,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 5,
+          "align": "start",
+          "frame": {
+            "start": 0.08,
+            "top": 0.06,
+            "w": 0.84,
+            "h": 0.065
+          }
+        },
+        "og": {
+          "size": 6.4,
+          "align": "start",
+          "frame": {
+            "start": 0.05,
+            "top": 0.08,
+            "w": 0.45,
+            "h": 0.1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 0,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.105,
+        "w": 0.8,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "card",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 3,
+      "shadow": {
+        "color": "#00000066",
+        "y": 1.2,
+        "blur": 3
+      },
+      "frame": {
+        "start": 0.27,
+        "top": 0.165,
+        "w": 0.46,
+        "h": 0.2
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.15,
+            "w": 0.38,
+            "h": 0.36
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.22,
+            "w": 0.24,
+            "h": 0.48
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "scaleIn",
+          "at": 300,
+          "dur": 500,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "days",
+      "type": "text",
+      "content": "{{days}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 26,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 6,
+      "visibleIf": "!when",
+      "formats": {
+        "square": {
+          "size": 24,
+          "frame": {
+            "start": 0.08,
+            "top": 0.1968,
+            "w": 0.38,
+            "h": 0.29519999999999996
+          }
+        },
+        "og": {
+          "size": 24,
+          "frame": {
+            "start": 0.05,
+            "top": 0.2824,
+            "w": 0.24,
+            "h": 0.39359999999999995
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 700,
+          "dur": 500,
+          "ease": "outBack"
+        },
+        {
+          "preset": "pulse",
+          "at": 1700,
+          "dur": 900,
+          "repeat": 3
+        }
+      ],
+      "frame": {
+        "start": 0.27,
+        "top": 0.191,
+        "w": 0.46,
+        "h": 0.164
+      }
+    },
+    {
+      "id": "today",
+      "type": "text",
+      "content": {
+        "he": "היום",
+        "en": "TODAY",
+        "ar": "اليوم"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 13,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 6,
+      "visibleIf": "when=today",
+      "formats": {
+        "square": {
+          "size": 11,
+          "frame": {
+            "start": 0.08,
+            "top": 0.1968,
+            "w": 0.38,
+            "h": 0.29519999999999996
+          }
+        },
+        "og": {
+          "size": 13,
+          "frame": {
+            "start": 0.05,
+            "top": 0.2824,
+            "w": 0.24,
+            "h": 0.39359999999999995
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 700,
+          "dur": 500,
+          "ease": "outBack"
+        },
+        {
+          "preset": "pulse",
+          "at": 1700,
+          "dur": 900,
+          "repeat": 3
+        }
+      ],
+      "frame": {
+        "start": 0.27,
+        "top": 0.191,
+        "w": 0.46,
+        "h": 0.164
+      }
+    },
+    {
+      "id": "tomorrow",
+      "type": "text",
+      "content": {
+        "he": "מחר",
+        "en": "TMRW",
+        "ar": "غداً"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 13,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 6,
+      "visibleIf": "when=tomorrow",
+      "formats": {
+        "square": {
+          "size": 11,
+          "frame": {
+            "start": 0.08,
+            "top": 0.1968,
+            "w": 0.38,
+            "h": 0.29519999999999996
+          }
+        },
+        "og": {
+          "size": 13,
+          "frame": {
+            "start": 0.05,
+            "top": 0.2824,
+            "w": 0.24,
+            "h": 0.39359999999999995
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 700,
+          "dur": 500,
+          "ease": "outBack"
+        },
+        {
+          "preset": "pulse",
+          "at": 1700,
+          "dur": 900,
+          "repeat": 3
+        }
+      ],
+      "frame": {
+        "start": 0.27,
+        "top": 0.191,
+        "w": 0.46,
+        "h": 0.164
+      }
+    },
+    {
+      "id": "hinge",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.bg",
+      "opacity": 0.85,
+      "frame": {
+        "start": 0.27,
+        "top": 0.2629166666666667,
+        "w": 0.46,
+        "h": 0.004166666666666667
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.32629629629629625,
+            "w": 0.38,
+            "h": 0.007407407407407408
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.45365079365079364,
+            "w": 0.24,
+            "h": 0.012698412698412698
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 300,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "label_days",
+      "type": "text",
+      "content": {
+        "he": "ימים",
+        "en": "days",
+        "ar": "أيام"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 5.6,
+      "weight": 800,
+      "color": "$color.primary",
+      "minSize": 3,
+      "visibleIf": "!when",
+      "formats": {
+        "square": {
+          "size": 5.2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.53,
+            "w": 0.38,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.05,
+            "top": 0.72,
+            "w": 0.24,
+            "h": 0.09
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1100,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.375,
+        "w": 0.8,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "label_today",
+      "type": "text",
+      "content": {
+        "he": "יום אחרון!",
+        "en": "Last day!",
+        "ar": "اليوم الأخير!"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 5.6,
+      "weight": 800,
+      "color": "$color.primary",
+      "minSize": 3,
+      "visibleIf": "when=today",
+      "formats": {
+        "square": {
+          "size": 5.2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.53,
+            "w": 0.38,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.05,
+            "top": 0.72,
+            "w": 0.24,
+            "h": 0.09
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1100,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.375,
+        "w": 0.8,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "label_tomorrow",
+      "type": "text",
+      "content": {
+        "he": "נגמר מחר!",
+        "en": "Ends tomorrow!",
+        "ar": "ينتهي غداً!"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 5.6,
+      "weight": 800,
+      "color": "$color.primary",
+      "minSize": 3,
+      "visibleIf": "when=tomorrow",
+      "formats": {
+        "square": {
+          "size": 5.2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.53,
+            "w": 0.38,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "size": 6.4,
+          "frame": {
+            "start": 0.05,
+            "top": 0.72,
+            "w": 0.24,
+            "h": 0.09
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1100,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.375,
+        "w": 0.8,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "end",
+      "type": "text",
+      "content": {
+        "he": "עד {{end}}",
+        "en": "Until {{end}}",
+        "ar": "حتى {{end}}"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "body",
+      "size": 3.6,
+      "weight": 600,
+      "color": "$color.muted",
+      "minSize": 2.4,
+      "visibleIf": "end",
+      "formats": {
+        "square": {
+          "size": 3.4,
+          "frame": {
+            "start": 0.08,
+            "top": 0.605,
+            "w": 0.38,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "align": "start",
+          "frame": {
+            "start": 0.31,
+            "top": 0.42,
+            "w": 0.22,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1300,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.422,
+        "w": 0.8,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "photo",
+      "type": "image",
+      "src": "{{photo}}",
+      "visibleIf": "photo",
+      "fit": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "radius": 2.4,
+      "frame": {
+        "start": 0.1,
+        "top": 0.47,
+        "w": 0.8,
+        "h": 0.215
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.52,
+            "top": 0.15,
+            "w": 0.4,
+            "h": 0.5
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.55,
+            "top": 0.08,
+            "w": 0.4,
+            "h": 0.56
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 900,
+          "dur": 500
+        },
+        {
+          "preset": "kenBurns",
+          "at": 0,
+          "dur": 7000
+        }
+      ]
+    },
+    {
+      "id": "no_photo",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.card",
+      "radius": 2.4,
+      "visibleIf": "!photo",
+      "frame": {
+        "start": 0.1,
+        "top": 0.47,
+        "w": 0.8,
+        "h": 0.215
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.52,
+            "top": 0.15,
+            "w": 0.4,
+            "h": 0.5
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.55,
+            "top": 0.08,
+            "w": 0.4,
+            "h": 0.56
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 900,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "glass",
+      "type": "shape",
+      "shape": "path",
+      "d": "M0.22 0.06 L0.78 0.06 M0.22 0.94 L0.78 0.94 M0.28 0.06 C0.28 0.32 0.5 0.4 0.5 0.5 C0.5 0.6 0.28 0.68 0.28 0.94 M0.72 0.06 C0.72 0.32 0.5 0.4 0.5 0.5 C0.5 0.6 0.72 0.68 0.72 0.94 M0.36 0.86 L0.64 0.86",
+      "visibleIf": "!photo",
+      "stroke": {
+        "color": "$color.primary",
+        "width": 0.8
+      },
+      "frame": {
+        "start": 0.3611111111111111,
+        "top": 0.499375,
+        "w": 0.2777777777777778,
+        "h": 0.15625
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.5811111111111111,
+            "top": 0.2611111111111111,
+            "w": 0.2777777777777778,
+            "h": 0.2777777777777778
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.6625,
+            "top": 0.19333333333333333,
+            "w": 0.175,
+            "h": 0.3333333333333333
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 1000,
+          "dur": 900
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 5,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 2.8,
+      "formats": {
+        "square": {
+          "size": 4.4,
+          "frame": {
+            "start": 0.52,
+            "top": 0.67,
+            "w": 0.4,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "size": 5.6,
+          "align": "start",
+          "frame": {
+            "start": 0.55,
+            "top": 0.66,
+            "w": 0.4,
+            "h": 0.09
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1500,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.7,
+        "w": 0.8,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "price",
+      "type": "text",
+      "content": "{{price}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 4,
+      "formats": {
+        "square": {
+          "size": 7,
+          "frame": {
+            "start": 0.52,
+            "top": 0.74,
+            "w": 0.4,
+            "h": 0.09
+          }
+        },
+        "og": {
+          "size": 9,
+          "align": "start",
+          "frame": {
+            "start": 0.55,
+            "top": 0.76,
+            "w": 0.4,
+            "h": 0.12
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 1800,
+          "dur": 450,
+          "ease": "outBack"
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.748,
+        "w": 0.8,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "was",
+      "type": "text",
+      "content": {
+        "he": "במקום {{regular}}",
+        "en": "Was {{regular}}",
+        "ar": "بدلاً من {{regular}}"
+      },
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "body",
+      "size": 3.2,
+      "color": "$color.muted",
+      "minSize": 2.2,
+      "visibleIf": "regular",
+      "formats": {
+        "square": {
+          "size": 3,
+          "frame": {
+            "start": 0.52,
+            "top": 0.835,
+            "w": 0.4,
+            "h": 0.045
+          }
+        },
+        "og": {
+          "size": 4.2,
+          "align": "start",
+          "frame": {
+            "start": 0.31,
+            "top": 0.52,
+            "w": 0.22,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2000,
+          "dur": 400
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.805,
+        "w": 0.8,
+        "h": 0.025
+      }
+    },
+    {
+      "id": "pill",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.primary",
+      "radius": 99,
+      "frame": {
+        "start": 0.25,
+        "top": 0.845,
+        "w": 0.5,
+        "h": 0.05
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.8,
+            "w": 0.38,
+            "h": 0.09
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.31,
+            "top": 0.66,
+            "w": 0.22,
+            "h": 0.14
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2400,
+          "dur": 450
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "text",
+      "content": "{{cta}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 4.2,
+      "weight": 800,
+      "color": "$color.dark",
+      "minSize": 2.4,
+      "formats": {
+        "square": {
+          "size": 4,
+          "frame": {
+            "start": 0.1,
+            "top": 0.82,
+            "w": 0.34,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 4.6,
+          "frame": {
+            "start": 0.325,
+            "top": 0.69,
+            "w": 0.19,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2550,
+          "dur": 300
+        }
+      ],
+      "frame": {
+        "start": 0.28,
+        "top": 0.856,
+        "w": 0.44,
+        "h": 0.028
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.925,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.37,
+            "top": 0.94,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

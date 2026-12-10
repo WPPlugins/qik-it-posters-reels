@@ -1,0 +1,372 @@
+{
+  "schema": "qikit.template/1",
+  "id": "group-chat",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "קבוצת צ'אט",
+      "en": "Group chat",
+      "ar": "دردشة جماعية"
+    },
+    "category": "familiar-ui",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "pattern-interrupt",
+      "chat"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": {
+        "gradient": "linear",
+        "angle": 180,
+        "stops": [
+          [
+            0,
+            "$color.bg"
+          ],
+          [
+            1,
+            "#000000"
+          ]
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "duration": 7000,
+    "fps": 30,
+    "poster": 6000
+  },
+  "brand": {
+    "color": {
+      "bg": "#0B141A",
+      "text": "#FFFFFF",
+      "muted": "#8696A0",
+      "in": "#202C33",
+      "out": "#005C4B"
+    },
+    "font": {
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.in",
+      "color.out"
+    ]
+  },
+  "fields": {
+    "group": {
+      "type": "text",
+      "source": "site.name",
+      "maxChars": 30,
+      "default": {
+        "he": "הצוות",
+        "en": "The team",
+        "ar": "الفريق"
+      },
+      "label": {
+        "he": "שם הקבוצה",
+        "en": "Group name",
+        "ar": "اسم المجموعة"
+      }
+    },
+    "messages": {
+      "type": "list",
+      "source": "ai.chat",
+      "min": 2,
+      "max": 6,
+      "item": {
+        "from": "enum:in|out",
+        "name": "text",
+        "text": "text"
+      },
+      "default": [
+        {
+          "from": "in",
+          "name": {
+            "he": "דנה",
+            "en": "Dana",
+            "ar": "دانة"
+          },
+          "text": {
+            "he": "ראית את הפוסט החדש?",
+            "en": "Did you see the new post?",
+            "ar": "هل رأيت المنشور الجديد؟"
+          }
+        },
+        {
+          "from": "out",
+          "name": {
+            "he": "אני",
+            "en": "Me",
+            "ar": "أنا"
+          },
+          "text": {
+            "he": "עכשיו! ממש טוב",
+            "en": "Just now! It is really good",
+            "ar": "الآن! إنه رائع حقاً"
+          }
+        },
+        {
+          "from": "in",
+          "name": {
+            "he": "יוני",
+            "en": "Yoni",
+            "ar": "يوسف"
+          },
+          "text": {
+            "he": "תשלחו לי קישור",
+            "en": "Send me the link",
+            "ar": "أرسلوا لي الرابط"
+          }
+        },
+        {
+          "from": "out",
+          "name": {
+            "he": "אני",
+            "en": "Me",
+            "ar": "أنا"
+          },
+          "text": {
+            "he": "שולח עכשיו",
+            "en": "Sending it now",
+            "ar": "أرسله الآن"
+          }
+        }
+      ]
+    },
+    "photo": {
+      "type": "image",
+      "source": "post.featured_image",
+      "optional": true
+    }
+  },
+  "assets": {
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "photo",
+      "type": "image",
+      "src": "{{photo}}",
+      "visibleIf": "photo",
+      "fit": "cover",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "filter": {
+        "darken": 0.6
+      }
+    },
+    {
+      "id": "header",
+      "type": "text",
+      "content": "{{group}}",
+      "font": "body",
+      "size": 4.5,
+      "color": "$color.text",
+      "align": "start",
+      "frame": {
+        "start": 0.06,
+        "top": 0.15,
+        "w": 0.88,
+        "h": 0.04
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "top": 0.1,
+            "h": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "feed",
+      "type": "group",
+      "layout": "stack",
+      "gap": 2,
+      "repeat": "messages",
+      "frame": {
+        "start": 0.06,
+        "top": 0.22,
+        "w": 0.88,
+        "h": 0.58
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "top": 0.25,
+            "h": 0.6
+          }
+        }
+      },
+      "variants": {
+        "by": "from",
+        "cases": {
+          "in": [
+            {
+              "id": "in_bg",
+              "type": "shape",
+              "shape": "rect",
+              "fill": "$color.in",
+              "radius": 3,
+              "mirror": true,
+              "frame": {
+                "start": 0,
+                "top": 0,
+                "w": 0.82,
+                "h": 1
+              }
+            },
+            {
+              "id": "in_name",
+              "type": "text",
+              "content": "{{item.name}}",
+              "font": "body",
+              "size": 2.6,
+              "color": "$color.muted",
+              "align": "start",
+              "frame": {
+                "start": 0.05,
+                "top": 0.08,
+                "w": 0.72,
+                "h": 0.25
+              }
+            },
+            {
+              "id": "in_txt",
+              "type": "text",
+              "content": "{{item.text}}",
+              "font": "body",
+              "size": 3.5,
+              "color": "$color.text",
+              "align": "start",
+              "frame": {
+                "start": 0.05,
+                "top": 0.35,
+                "w": 0.72,
+                "h": 0.55
+              }
+            }
+          ],
+          "out": [
+            {
+              "id": "out_bg",
+              "type": "shape",
+              "shape": "rect",
+              "fill": "$color.out",
+              "radius": 3,
+              "mirror": true,
+              "frame": {
+                "start": 0.18,
+                "top": 0,
+                "w": 0.82,
+                "h": 1
+              }
+            },
+            {
+              "id": "out_txt",
+              "type": "text",
+              "content": "{{item.text}}",
+              "font": "body",
+              "size": 3.5,
+              "color": "$color.text",
+              "align": "start",
+              "frame": {
+                "start": 0.23,
+                "top": 0.2,
+                "w": 0.72,
+                "h": 0.6
+              }
+            }
+          ]
+        }
+      },
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 300,
+          "dur": 400,
+          "stagger": 700,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "content": {
+        "he": "נשלח מ־QIK-IT",
+        "en": "Sent from QIK-IT",
+        "ar": "أُرسلت من QIK-IT"
+      },
+      "align": "center",
+      "frame": {
+        "start": 0.3,
+        "top": 0.82,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "og": {
+          "frame": {
+            "top": 0.9,
+            "h": 0.05
+          }
+        }
+      }
+    }
+  ]
+}

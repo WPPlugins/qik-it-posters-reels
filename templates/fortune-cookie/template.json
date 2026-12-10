@@ -1,0 +1,593 @@
+{
+  "schema": "qikit.template/1",
+  "id": "fortune-cookie",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "עוגיית מזל",
+      "en": "Fortune cookie",
+      "ar": "كعكة الحظ"
+    },
+    "category": "engagement",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "fortune",
+      "cookie",
+      "fun",
+      "coupon"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5000
+  },
+  "brand": {
+    "color": {
+      "bg": "#B8322A",
+      "paper": "#FFF8EC",
+      "ink": "#2A1A0E",
+      "cookie": "#E8B15D",
+      "crust": "#A8682A"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.paper",
+      "color.ink",
+      "color.cookie",
+      "color.crust"
+    ]
+  },
+  "fields": {
+    "kicker": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 30,
+      "default": {
+        "he": "העוגייה שלך נפתחה",
+        "en": "Your cookie just cracked",
+        "ar": "انفتحت كعكتك"
+      },
+      "label": {
+        "he": "כותרת קטנה",
+        "en": "Kicker",
+        "ar": "عنوان صغير"
+      }
+    },
+    "message": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 70,
+      "default": {
+        "he": "השבוע מחכה לך הפתעה טובה בקופה",
+        "en": "A good surprise waits for you at checkout this week",
+        "ar": "مفاجأة جميلة بانتظارك عند الدفع هذا الأسبوع"
+      },
+      "label": {
+        "he": "המסר בפתק",
+        "en": "Message on the slip",
+        "ar": "الرسالة على الورقة"
+      }
+    },
+    "extra": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 30,
+      "optional": true,
+      "default": {
+        "he": "קוד: LUCKY15",
+        "en": "Code: LUCKY15",
+        "ar": "الرمز: LUCKY15"
+      },
+      "label": {
+        "he": "שורה נוספת (לא חובה)",
+        "en": "Extra line (optional)",
+        "ar": "سطر إضافي (اختياري)"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "kicker",
+      "type": "text",
+      "content": "{{kicker}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "body",
+      "size": 4.6,
+      "weight": 700,
+      "color": "$color.paper",
+      "minSize": 2.6,
+      "maxLines": 1,
+      "opacity": 0.85,
+      "formats": {
+        "square": {
+          "size": 3.8,
+          "frame": {
+            "start": 0.08,
+            "top": 0.035,
+            "w": 0.84,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 5.4,
+          "align": "start",
+          "frame": {
+            "start": 0.44,
+            "top": 0.1,
+            "w": 0.52,
+            "h": 0.09
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 0,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.18,
+        "w": 0.84,
+        "h": 0.04
+      }
+    },
+    {
+      "id": "half_start",
+      "type": "shape",
+      "shape": "path",
+      "d": "M1 0.12 C0.55 0.02 0.04 0.28 0.04 0.72 C0.3 0.96 0.7 0.96 1 0.86 L0.93 0.72 L1 0.58 L0.92 0.44 L1 0.3 L0.94 0.2 Z",
+      "mirror": true,
+      "fill": "$color.cookie",
+      "stroke": {
+        "color": "$color.crust",
+        "width": 0.6
+      },
+      "frame": {
+        "start": 0.15,
+        "top": 0.26,
+        "w": 0.35,
+        "h": 0.17
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.24,
+            "top": 0.1,
+            "w": 0.26,
+            "h": 0.24
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.3,
+            "w": 0.17,
+            "h": 0.33
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 0,
+          "dur": 500
+        },
+        {
+          "preset": "shake",
+          "at": 600,
+          "dur": 600
+        },
+        {
+          "keyframes": {
+            "prop": "x",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1300,
+                0
+              ],
+              [
+                2000,
+                -7
+              ]
+            ],
+            "ease": "outBack"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1300,
+                0
+              ],
+              [
+                2000,
+                -16
+              ]
+            ],
+            "ease": "outBack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "half_end",
+      "type": "shape",
+      "shape": "path",
+      "d": "M0 0.12 C0.45 0.02 0.96 0.28 0.96 0.72 C0.7 0.96 0.3 0.96 0 0.86 L0.07 0.72 L0 0.58 L0.08 0.44 L0 0.3 L0.06 0.2 Z",
+      "mirror": true,
+      "fill": "$color.cookie",
+      "stroke": {
+        "color": "$color.crust",
+        "width": 0.6
+      },
+      "frame": {
+        "start": 0.5,
+        "top": 0.26,
+        "w": 0.35,
+        "h": 0.17
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.5,
+            "top": 0.1,
+            "w": 0.26,
+            "h": 0.24
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.22,
+            "top": 0.3,
+            "w": 0.17,
+            "h": 0.33
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 0,
+          "dur": 500
+        },
+        {
+          "preset": "shake",
+          "at": 600,
+          "dur": 600
+        },
+        {
+          "keyframes": {
+            "prop": "x",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1300,
+                0
+              ],
+              [
+                2000,
+                7
+              ]
+            ],
+            "ease": "outBack"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1300,
+                0
+              ],
+              [
+                2000,
+                16
+              ]
+            ],
+            "ease": "outBack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slip",
+      "type": "group",
+      "rotation": -2,
+      "frame": {
+        "start": 0.06,
+        "top": 0.49,
+        "w": 0.88,
+        "h": 0.2
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.4,
+            "w": 0.88,
+            "h": 0.3
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.44,
+            "top": 0.22,
+            "w": 0.52,
+            "h": 0.48
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "slip_paper",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.paper",
+          "radius": 0.6,
+          "shadow": {
+            "color": "#00000033",
+            "y": 0.8,
+            "blur": 2
+          },
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "id": "message",
+          "type": "text",
+          "content": "{{message}}",
+          "font": "heading",
+          "size": 7.4,
+          "weight": 800,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 3.2,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.07,
+            "top": 0.12,
+            "w": 0.86,
+            "h": 0.76
+          },
+          "formats": {
+            "square": {
+              "size": 5.8,
+              "minSize": 3
+            },
+            "og": {
+              "size": 7.4,
+              "minSize": 3.6
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1600,
+          "dur": 200
+        },
+        {
+          "preset": "maskReveal",
+          "from": "start",
+          "at": 1600,
+          "dur": 900,
+          "ease": "outCubic"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "type": "text",
+      "content": "{{extra}}",
+      "fit": "shrink",
+      "align": "center",
+      "font": "heading",
+      "size": 7.4,
+      "weight": 900,
+      "color": "$color.cookie",
+      "minSize": 3.2,
+      "maxLines": 1,
+      "visibleIf": "extra",
+      "formats": {
+        "square": {
+          "size": 5.4,
+          "frame": {
+            "start": 0.08,
+            "top": 0.76,
+            "w": 0.84,
+            "h": 0.09
+          }
+        },
+        "og": {
+          "size": 6.6,
+          "align": "start",
+          "frame": {
+            "start": 0.44,
+            "top": 0.76,
+            "w": 0.52,
+            "h": 0.12
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2800,
+          "dur": 500
+        },
+        {
+          "preset": "pulse",
+          "at": 3500,
+          "dur": 600
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.74,
+        "w": 0.84,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.paper",
+      "opacity": 0.7,
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.37,
+            "top": 0.93,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

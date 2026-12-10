@@ -1,0 +1,577 @@
+{
+  "schema": "qikit.template/1",
+  "id": "push-notification",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "התראה",
+      "en": "Push notification",
+      "ar": "إشعار"
+    },
+    "category": "familiar-ui",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "pattern-interrupt",
+      "notification"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": {
+        "gradient": "linear",
+        "angle": 180,
+        "stops": [
+          [
+            0,
+            "$color.bg"
+          ],
+          [
+            1,
+            "#05070B"
+          ]
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 4500
+  },
+  "brand": {
+    "color": {
+      "primary": "#2F6BFF",
+      "bg": "#18233A",
+      "text": "#FFFFFF",
+      "dim": "#C3CCDA",
+      "card": "#F2F4F7",
+      "ink": "#14171C",
+      "muted": "#5B6270"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.card",
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "app": {
+      "type": "text",
+      "source": "site.name",
+      "maxChars": 24,
+      "default": {
+        "he": "החנות שלך",
+        "en": "Your shop",
+        "ar": "متجرك"
+      },
+      "label": {
+        "he": "שם האפליקציה",
+        "en": "App name",
+        "ar": "اسم التطبيق"
+      }
+    },
+    "title": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 50,
+      "default": {
+        "he": "המבצע מתחיל עכשיו",
+        "en": "The sale starts now",
+        "ar": "التخفيضات تبدأ الآن"
+      },
+      "label": {
+        "he": "כותרת ההתראה",
+        "en": "Notification title",
+        "ar": "عنوان الإشعار"
+      }
+    },
+    "text": {
+      "type": "text",
+      "source": "post.excerpt",
+      "maxChars": 110,
+      "default": {
+        "he": "20% הנחה על כל הקולקציה החדשה, רק עד חצות.",
+        "en": "20% off the whole new collection, until midnight only.",
+        "ar": "خصم 20% على المجموعة الجديدة كلها، حتى منتصف الليل فقط."
+      },
+      "label": {
+        "he": "טקסט ההתראה",
+        "en": "Notification text",
+        "ar": "نص الإشعار"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "clock",
+      "type": "text",
+      "content": "9:41",
+      "font": "heading",
+      "size": 20,
+      "weight": 300,
+      "color": "$color.text",
+      "align": "center",
+      "frame": {
+        "start": 0.1,
+        "top": 0.16,
+        "w": 0.8,
+        "h": 0.1
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.07,
+            "h": 0.16
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.2,
+            "w": 0.34,
+            "h": 0.32
+          },
+          "align": "start",
+          "size": 24
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 0,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "date",
+      "type": "text",
+      "font": "body",
+      "size": 3.6,
+      "color": "$color.dim",
+      "align": "center",
+      "content": {
+        "he": "יום שלישי, 7 בדצמבר",
+        "en": "Tuesday, December 7",
+        "ar": "الثلاثاء، 7 ديسمبر"
+      },
+      "frame": {
+        "start": 0.1,
+        "top": 0.26,
+        "w": 0.8,
+        "h": 0.03
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.23,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.06,
+            "top": 0.53,
+            "w": 0.34,
+            "h": 0.1
+          },
+          "align": "start",
+          "size": 4.6
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 150,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "type": "group",
+      "frame": {
+        "start": 0.05,
+        "top": 0.36,
+        "w": 0.9,
+        "h": 0.25
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.36,
+            "h": 0.38
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.44,
+            "top": 0.2,
+            "w": 0.5,
+            "h": 0.52
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "card_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 4,
+          "fill": "$color.card",
+          "shadow": {
+            "color": "#00000066",
+            "y": 1.2,
+            "blur": 4
+          }
+        },
+        {
+          "id": "icon",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 2.4,
+          "fill": "$color.primary",
+          "frame": {
+            "start": 0.05,
+            "top": 0.08,
+            "w": 0.11,
+            "h": 0.22
+          },
+          "formats": {
+            "og": {
+              "frame": {
+                "h": 0.21
+              }
+            }
+          }
+        },
+        {
+          "id": "bolt",
+          "type": "shape",
+          "shape": "path",
+          "mirror": false,
+          "fill": "#FFFFFF",
+          "d": "M0.58 0 L0.12 0.58 L0.46 0.58 L0.4 1 L0.88 0.4 L0.54 0.4 Z",
+          "frame": {
+            "start": 0.08,
+            "top": 0.125,
+            "w": 0.05,
+            "h": 0.13
+          },
+          "formats": {
+            "og": {
+              "frame": {
+                "top": 0.115,
+                "h": 0.13
+              }
+            }
+          }
+        },
+        {
+          "id": "app",
+          "type": "text",
+          "content": "{{app}}",
+          "font": "body",
+          "size": 3.4,
+          "weight": 600,
+          "color": "$color.muted",
+          "align": "start",
+          "fit": "ellipsis",
+          "maxLines": 1,
+          "frame": {
+            "start": 0.2,
+            "top": 0.08,
+            "w": 0.52,
+            "h": 0.12
+          },
+          "formats": {
+            "og": {
+              "size": 4.2
+            }
+          }
+        },
+        {
+          "id": "when",
+          "type": "text",
+          "font": "body",
+          "size": 3.4,
+          "color": "$color.muted",
+          "align": "end",
+          "content": {
+            "he": "עכשיו",
+            "en": "now",
+            "ar": "الآن"
+          },
+          "frame": {
+            "start": 0.72,
+            "top": 0.08,
+            "w": 0.23,
+            "h": 0.12
+          },
+          "formats": {
+            "og": {
+              "size": 4.2
+            }
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "content": "{{title}}",
+          "font": "heading",
+          "size": 5,
+          "weight": 700,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 3.6,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.2,
+            "top": 0.22,
+            "w": 0.75,
+            "h": 0.3
+          },
+          "formats": {
+            "og": {
+              "size": 6.2,
+              "minSize": 4.6
+            }
+          }
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "content": "{{text}}",
+          "font": "body",
+          "size": 4.2,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 3,
+          "maxLines": 3,
+          "frame": {
+            "start": 0.2,
+            "top": 0.53,
+            "w": 0.75,
+            "h": 0.4
+          },
+          "formats": {
+            "og": {
+              "size": 5,
+              "minSize": 3.8
+            }
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "top",
+          "at": 700,
+          "dur": 600,
+          "ease": "outBack"
+        },
+        {
+          "preset": "pulse",
+          "at": 1700,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.dim",
+      "align": "center",
+      "content": {
+        "he": "התראה מ־QIK-IT",
+        "en": "Notification by QIK-IT",
+        "ar": "إشعار من QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.63,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.76,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.44,
+            "top": 0.78,
+            "w": 0.5,
+            "h": 0.06
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1400,
+          "dur": 500
+        }
+      ]
+    },
+    {
+      "id": "hint",
+      "type": "text",
+      "font": "body",
+      "size": 3,
+      "color": "$color.dim",
+      "align": "center",
+      "content": {
+        "he": "החליקו למעלה כדי לפתוח",
+        "en": "Swipe up to open",
+        "ar": "اسحب للأعلى للفتح"
+      },
+      "frame": {
+        "start": 0.2,
+        "top": 0.79,
+        "w": 0.6,
+        "h": 0.03
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.84,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "visible": false
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2200,
+          "dur": 500
+        },
+        {
+          "preset": "float",
+          "at": 2700,
+          "dur": 1100,
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "type": "shape",
+      "shape": "rect",
+      "radius": 1,
+      "fill": "$color.text",
+      "opacity": 0.85,
+      "frame": {
+        "start": 0.35,
+        "top": 0.835,
+        "w": 0.3,
+        "h": 0.006
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.91,
+            "h": 0.01
+          }
+        },
+        "og": {
+          "visible": false
+        }
+      }
+    }
+  ]
+}

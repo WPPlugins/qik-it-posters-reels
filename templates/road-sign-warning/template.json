@@ -1,0 +1,301 @@
+{
+  "schema": "qikit.template/1",
+  "id": "road-sign-warning",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "שלט אזהרה",
+      "en": "Warning Sign",
+      "ar": "لافتة تحذير"
+    },
+    "category": "familiar-ui",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "ads",
+    "tags": [
+      "pattern-interrupt",
+      "sign"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 4500
+  },
+  "brand": {
+    "color": {
+      "primary": "#E63946",
+      "accent": "#FFD60A",
+      "bg": "#1B1B1B",
+      "text": "#FFFFFF",
+      "ink": "#111111"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.accent",
+      "color.ink"
+    ]
+  },
+  "fields": {
+    "sign": {
+      "type": "text",
+      "source": "ai.hook",
+      "maxChars": 14,
+      "default": {
+        "he": "עצור!",
+        "en": "Stop!",
+        "ar": "قف!"
+      },
+      "label": {
+        "he": "מילת אזהרה",
+        "en": "Warning word",
+        "ar": "كلمة التحذير"
+      }
+    },
+    "title": {
+      "type": "text",
+      "source": "post.title",
+      "maxChars": 70,
+      "default": {
+        "he": "זה הפוסט שלא תרצו לפספס",
+        "en": "The post you don't want to miss",
+        "ar": "المنشور الذي لا تريد أن يفوتك"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Title",
+        "ar": "العنوان"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "triangle": {
+      "type": "svg",
+      "file": "warning-triangle.svg",
+      "license": "own",
+      "source": "own"
+    }
+  },
+  "layers": [
+    {
+      "id": "sign",
+      "type": "group",
+      "mirror": false,
+      "frame": {
+        "start": 0.5,
+        "top": 0.38,
+        "w": 0.72,
+        "h": 0.4
+      },
+      "anchor": [
+        "center",
+        "center"
+      ],
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.42,
+            "w": 0.6,
+            "h": 0.55
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.25,
+            "top": 0.5,
+            "w": 0.34,
+            "h": 0.78
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "tri",
+          "type": "shape",
+          "shape": "path",
+          "src": "assets.triangle",
+          "fill": "$color.accent",
+          "stroke": {
+            "color": "$color.ink",
+            "width": 2.2
+          }
+        },
+        {
+          "id": "word",
+          "type": "text",
+          "content": "{{sign}}",
+          "font": "heading",
+          "size": 11,
+          "color": "$color.ink",
+          "align": "center",
+          "fit": "shrink",
+          "minSize": 6,
+          "maxLines": 1,
+          "frame": {
+            "start": 0.24,
+            "top": 0.56,
+            "w": 0.52,
+            "h": 0.2
+          }
+        },
+        {
+          "id": "badge",
+          "type": "text",
+          "role": "badge",
+          "font": "body",
+          "content": {
+            "he": "שלט מס' QK-1 · QIK-IT",
+            "en": "Sign No. QK-1 · QIK-IT",
+            "ar": "لافتة رقم QK-1 · QIK-IT"
+          },
+          "size": 1.8,
+          "color": "$color.ink",
+          "align": "center",
+          "frame": {
+            "start": 0.3,
+            "top": 0.8,
+            "w": 0.4,
+            "h": 0.05
+          }
+        }
+      ],
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 200,
+          "dur": 500,
+          "ease": "outBack"
+        },
+        {
+          "preset": "shake",
+          "at": 1200,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "content": "{{title}}",
+      "font": "heading",
+      "size": 6,
+      "color": "$color.text",
+      "align": "center",
+      "fit": "shrink",
+      "minSize": 4,
+      "maxLines": 3,
+      "frame": {
+        "start": 0.08,
+        "top": 0.66,
+        "w": 0.84,
+        "h": 0.16
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "top": 0.76
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.48,
+            "top": 0.3,
+            "w": 0.46,
+            "h": 0.4
+          },
+          "align": "start"
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 1800,
+          "dur": 1600
+        }
+      ]
+    }
+  ]
+}

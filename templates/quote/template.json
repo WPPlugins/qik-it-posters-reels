@@ -1,0 +1,444 @@
+{
+  "schema": "qikit.template/1",
+  "id": "quote",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "ציטוט",
+      "en": "Quote",
+      "ar": "اقتباس"
+    },
+    "category": "post",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "quote",
+      "testimonial",
+      "words",
+      "type"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5000
+  },
+  "brand": {
+    "color": {
+      "primary": "#D94F30",
+      "bg": "#F7F3EA",
+      "ink": "#141414",
+      "muted": "#6B665D"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "quote": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 140,
+      "default": {
+        "he": "אנחנו לא מוכרים קפה. אנחנו מוכרים את חמש הדקות הכי שקטות ביום שלכם.",
+        "en": "We don't sell coffee. We sell the five quietest minutes of your day.",
+        "ar": "نحن لا نبيع القهوة. نبيع أهدأ خمس دقائق في يومكم."
+      },
+      "label": {
+        "he": "הציטוט (ציטוט אמיתי בלבד)",
+        "en": "The quote (real quotes only)",
+        "ar": "الاقتباس (اقتباسات حقيقية فقط)"
+      }
+    },
+    "author": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 40,
+      "default": {
+        "he": "מתוך המניפסט שלנו",
+        "en": "From our manifesto",
+        "ar": "من بياننا"
+      },
+      "label": {
+        "he": "מי אמר",
+        "en": "Who said it",
+        "ar": "من قالها"
+      }
+    },
+    "role": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 50,
+      "optional": true,
+      "default": {
+        "he": "הבית הקטן לקפה",
+        "en": "The little coffee house",
+        "ar": "بيت القهوة الصغير"
+      },
+      "label": {
+        "he": "תפקיד או מקור (לא חובה)",
+        "en": "Role or source (optional)",
+        "ar": "الصفة أو المصدر (اختياري)"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "mark",
+      "type": "shape",
+      "shape": "path",
+      "d": "M0.04 0.96 L0.04 0.56 C0.04 0.26 0.18 0.08 0.4 0.02 L0.44 0.14 C0.3 0.2 0.23 0.32 0.23 0.5 L0.42 0.5 L0.42 0.96 Z M0.58 0.96 L0.58 0.56 C0.58 0.26 0.72 0.08 0.94 0.02 L0.98 0.14 C0.84 0.2 0.77 0.32 0.77 0.5 L0.96 0.5 L0.96 0.96 Z",
+      "mirror": true,
+      "fill": "$color.primary",
+      "frame": {
+        "start": 0.08,
+        "top": 0.23,
+        "w": 0.22,
+        "h": 0.1
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.08,
+            "w": 0.16,
+            "h": 0.13
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.1,
+            "w": 0.09,
+            "h": 0.17
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "scaleIn",
+          "at": 0,
+          "dur": 500,
+          "ease": "outBack"
+        }
+      ]
+    },
+    {
+      "id": "quote",
+      "type": "text",
+      "content": "{{quote}}",
+      "fit": "shrink",
+      "maxLines": 6,
+      "align": "start",
+      "font": "heading",
+      "size": 8.4,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 4,
+      "formats": {
+        "square": {
+          "size": 6.8,
+          "minSize": 3.4,
+          "maxLines": 5,
+          "frame": {
+            "start": 0.08,
+            "top": 0.24,
+            "w": 0.84,
+            "h": 0.45
+          }
+        },
+        "og": {
+          "size": 10.5,
+          "minSize": 4.4,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.1,
+            "w": 0.78,
+            "h": 0.56
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 500,
+          "dur": 2200
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.36,
+        "w": 0.84,
+        "h": 0.36
+      }
+    },
+    {
+      "id": "rule",
+      "type": "shape",
+      "shape": "line",
+      "mirror": true,
+      "stroke": {
+        "color": "$color.primary",
+        "width": 0.9
+      },
+      "frame": {
+        "start": 0.08,
+        "top": 0.75,
+        "w": 0.14,
+        "h": 0.001
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.73,
+            "w": 0.12,
+            "h": 0.001
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.17,
+            "top": 0.72,
+            "w": 0.07,
+            "h": 0.001
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "drawIn",
+          "at": 2900,
+          "dur": 400
+        }
+      ]
+    },
+    {
+      "id": "author",
+      "type": "text",
+      "content": "{{author}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "heading",
+      "size": 5.2,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "frame": {
+            "start": 0.08,
+            "top": 0.75,
+            "w": 0.84,
+            "h": 0.06
+          }
+        },
+        "og": {
+          "size": 6,
+          "frame": {
+            "start": 0.17,
+            "top": 0.75,
+            "w": 0.6,
+            "h": 0.08
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3100,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.765,
+        "w": 0.84,
+        "h": 0.04
+      }
+    },
+    {
+      "id": "role",
+      "type": "text",
+      "content": "{{role}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "start",
+      "font": "body",
+      "size": 4.2,
+      "weight": 600,
+      "color": "$color.muted",
+      "minSize": 2.6,
+      "visibleIf": "role",
+      "formats": {
+        "square": {
+          "size": 3.8,
+          "frame": {
+            "start": 0.08,
+            "top": 0.815,
+            "w": 0.84,
+            "h": 0.05
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "frame": {
+            "start": 0.17,
+            "top": 0.84,
+            "w": 0.6,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3300,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.81,
+        "w": 0.84,
+        "h": 0.035
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.37,
+            "top": 0.93,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3931 @@
+{
+  "schema": "qikit.template/1",
+  "id": "followers-thanks",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "תודה לעוקבים",
+      "en": "Thanks, followers",
+      "ar": "شكرًا للمتابعين"
+    },
+    "category": "engagement",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "milestone",
+      "followers",
+      "thanks",
+      "celebration"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": "$color.bg"
+    }
+  },
+  "timeline": {
+    "duration": 6000,
+    "fps": 30,
+    "poster": 5000
+  },
+  "brand": {
+    "color": {
+      "primary": "#FF5A36",
+      "second": "#2BB3A3",
+      "third": "#FFC23D",
+      "bg": "#FFF8E7",
+      "ink": "#1A1A1A",
+      "muted": "#6B655C"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.ink",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "kicker": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 24,
+      "default": {
+        "he": "וואו. עברנו את",
+        "en": "Wow. We just passed",
+        "ar": "واو. تجاوزنا"
+      },
+      "label": {
+        "he": "כותרת קטנה",
+        "en": "Kicker",
+        "ar": "عنوان صغير"
+      }
+    },
+    "count": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 10,
+      "default": {
+        "he": "1,000",
+        "en": "1,000",
+        "ar": "1,000"
+      },
+      "label": {
+        "he": "המספר (רץ מ-0)",
+        "en": "The number (counts up from 0)",
+        "ar": "الرقم (يعدّ من 0)"
+      }
+    },
+    "unit": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 24,
+      "default": {
+        "he": "עוקבים",
+        "en": "followers",
+        "ar": "متابع"
+      },
+      "label": {
+        "he": "של מה",
+        "en": "Of what",
+        "ar": "من ماذا"
+      }
+    },
+    "message": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 80,
+      "default": {
+        "he": "תודה שאתם כאן. זה רק ההתחלה.",
+        "en": "Thank you for being here. This is just the start.",
+        "ar": "شكرًا لوجودكم هنا. هذه مجرد البداية."
+      },
+      "label": {
+        "he": "הודעת תודה",
+        "en": "Thank-you message",
+        "ar": "رسالة الشكر"
+      }
+    },
+    "sign": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 30,
+      "optional": true,
+      "default": {
+        "he": "כל הצוות",
+        "en": "The whole team",
+        "ar": "كل الفريق"
+      },
+      "label": {
+        "he": "חתימה (לא חובה)",
+        "en": "Signature (optional)",
+        "ar": "التوقيع (اختياري)"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "bit1",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 0,
+      "frame": {
+        "start": 0.5825,
+        "top": 0.2425,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2103,
+            "top": 0.0903,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.847,
+            "top": 0.5361,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2200,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2200,
+                -14
+              ],
+              [
+                3100,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2200,
+                0
+              ],
+              [
+                3800,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit2",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 53,
+      "frame": {
+        "start": 0.4846,
+        "top": 0.8941,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.937,
+            "top": 0.3058,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1487,
+            "top": 0.4391,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2237,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2237,
+                -14
+              ],
+              [
+                3137,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2237,
+                0
+              ],
+              [
+                3837,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit3",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 106,
+      "frame": {
+        "start": 0.4488,
+        "top": 0.8802,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.0709,
+            "top": 0.9194,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9397,
+            "top": 0.3114,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2274,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2274,
+                -14
+              ],
+              [
+                3174,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2274,
+                0
+              ],
+              [
+                3874,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit4",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 159,
+      "frame": {
+        "start": 0.7177,
+        "top": 0.2384,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.078,
+            "top": 0.6414,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9133,
+            "top": 0.21,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2311,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2311,
+                -14
+              ],
+              [
+                3211,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2311,
+                0
+              ],
+              [
+                3911,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit5",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 32,
+      "frame": {
+        "start": 0.523,
+        "top": 0.9248,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.7342,
+            "top": 0.0376,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.5848,
+            "top": 0.0342,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2348,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2348,
+                -14
+              ],
+              [
+                3248,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2348,
+                0
+              ],
+              [
+                3948,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit6",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 85,
+      "frame": {
+        "start": 0.3603,
+        "top": 0.124,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2283,
+            "top": 0.1066,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.8295,
+            "top": 0.5672,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2385,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2385,
+                -14
+              ],
+              [
+                3285,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2385,
+                0
+              ],
+              [
+                3985,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit7",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 138,
+      "frame": {
+        "start": 0.0964,
+        "top": 0.0677,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.4034,
+            "top": 0.8525,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.0628,
+            "top": 0.158,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2422,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2422,
+                -14
+              ],
+              [
+                3322,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2422,
+                0
+              ],
+              [
+                4022,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit8",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 11,
+      "frame": {
+        "start": 0.0664,
+        "top": 0.8022,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.942,
+            "top": 0.4034,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.4294,
+            "top": 0.0595,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2459,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2459,
+                -14
+              ],
+              [
+                3359,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2459,
+                0
+              ],
+              [
+                4059,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit9",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 64,
+      "frame": {
+        "start": 0.1687,
+        "top": 0.8493,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3453,
+            "top": 0.9107,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.3701,
+            "top": 0.0312,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2496,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2496,
+                -14
+              ],
+              [
+                3396,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2496,
+                0
+              ],
+              [
+                4096,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit10",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 117,
+      "frame": {
+        "start": 0.7628,
+        "top": 0.803,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3642,
+            "top": 0.9243,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9406,
+            "top": 0.5449,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2533,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2533,
+                -14
+              ],
+              [
+                3433,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2533,
+                0
+              ],
+              [
+                4133,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit11",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 170,
+      "frame": {
+        "start": 0.7575,
+        "top": 0.2098,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.0394,
+            "top": 0.7276,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9402,
+            "top": 0.324,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2570,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2570,
+                -14
+              ],
+              [
+                3470,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2570,
+                0
+              ],
+              [
+                4170,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit12",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 43,
+      "frame": {
+        "start": 0.2103,
+        "top": 0.8557,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.9629,
+            "top": 0.3148,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.8288,
+            "top": 0.3468,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2607,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2607,
+                -14
+              ],
+              [
+                3507,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2607,
+                0
+              ],
+              [
+                4207,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit13",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 96,
+      "frame": {
+        "start": 0.9211,
+        "top": 0.1292,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.7375,
+            "top": 0.0332,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.0669,
+            "top": 0.7515,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2644,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2644,
+                -14
+              ],
+              [
+                3544,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2644,
+                0
+              ],
+              [
+                4244,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit14",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 149,
+      "frame": {
+        "start": 0.2271,
+        "top": 0.8463,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.0735,
+            "top": 0.1415,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.0906,
+            "top": 0.675,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2681,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2681,
+                -14
+              ],
+              [
+                3581,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2681,
+                0
+              ],
+              [
+                4281,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit15",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 22,
+      "frame": {
+        "start": 0.1166,
+        "top": 0.9211,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.348,
+            "top": 0.898,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.5607,
+            "top": 0.0393,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2718,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2718,
+                -14
+              ],
+              [
+                3618,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2718,
+                0
+              ],
+              [
+                4318,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit16",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 75,
+      "frame": {
+        "start": 0.9408,
+        "top": 0.6256,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.035,
+            "top": 0.0493,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1736,
+            "top": 0.217,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2755,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2755,
+                -14
+              ],
+              [
+                3655,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2755,
+                0
+              ],
+              [
+                4355,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit17",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 128,
+      "frame": {
+        "start": 0.26,
+        "top": 0.0547,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.8692,
+            "top": 0.928,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1416,
+            "top": 0.5106,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2792,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2792,
+                -14
+              ],
+              [
+                3692,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2792,
+                0
+              ],
+              [
+                4392,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit18",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 1,
+      "frame": {
+        "start": 0.5837,
+        "top": 0.9247,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.9206,
+            "top": 0.1805,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.081,
+            "top": 0.1162,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2229,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2229,
+                -14
+              ],
+              [
+                3129,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2229,
+                0
+              ],
+              [
+                3829,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit19",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 54,
+      "frame": {
+        "start": 0.3541,
+        "top": 0.1632,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.4989,
+            "top": 0.08,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1822,
+            "top": 0.0672,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2266,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2266,
+                -14
+              ],
+              [
+                3166,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2266,
+                0
+              ],
+              [
+                3866,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit20",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 107,
+      "frame": {
+        "start": 0.692,
+        "top": 0.1327,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.1419,
+            "top": 0.847,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9339,
+            "top": 0.0544,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2303,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2303,
+                -14
+              ],
+              [
+                3203,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2303,
+                0
+              ],
+              [
+                3903,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit21",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 160,
+      "frame": {
+        "start": 0.8548,
+        "top": 0.9158,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.9357,
+            "top": 0.8927,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1883,
+            "top": 0.3067,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2340,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2340,
+                -14
+              ],
+              [
+                3240,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2340,
+                0
+              ],
+              [
+                3940,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit22",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 33,
+      "frame": {
+        "start": 0.2322,
+        "top": 0.8385,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.089,
+            "top": 0.4175,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9557,
+            "top": 0.7252,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2377,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2377,
+                -14
+              ],
+              [
+                3277,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2377,
+                0
+              ],
+              [
+                3977,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit23",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 86,
+      "frame": {
+        "start": 0.6926,
+        "top": 0.044,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.0345,
+            "top": 0.89,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.336,
+            "top": 0.9294,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2414,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2414,
+                -14
+              ],
+              [
+                3314,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2414,
+                0
+              ],
+              [
+                4014,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit24",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 139,
+      "frame": {
+        "start": 0.3763,
+        "top": 0.1143,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.6355,
+            "top": 0.9126,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9291,
+            "top": 0.6945,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2451,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2451,
+                -14
+              ],
+              [
+                3351,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2451,
+                0
+              ],
+              [
+                4051,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit25",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 12,
+      "frame": {
+        "start": 0.0889,
+        "top": 0.0773,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.9584,
+            "top": 0.5639,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.0364,
+            "top": 0.337,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2488,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2488,
+                -14
+              ],
+              [
+                3388,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2488,
+                0
+              ],
+              [
+                4088,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit26",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 65,
+      "frame": {
+        "start": 0.2039,
+        "top": 0.1103,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.1996,
+            "top": 0.813,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1174,
+            "top": 0.7523,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2525,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2525,
+                -14
+              ],
+              [
+                3425,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2525,
+                0
+              ],
+              [
+                4125,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit27",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 118,
+      "frame": {
+        "start": 0.3387,
+        "top": 0.1339,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.0417,
+            "top": 0.5336,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9032,
+            "top": 0.7972,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2562,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2562,
+                -14
+              ],
+              [
+                3462,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2562,
+                0
+              ],
+              [
+                4162,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit28",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 171,
+      "frame": {
+        "start": 0.9459,
+        "top": 0.7537,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.7782,
+            "top": 0.8075,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1264,
+            "top": 0.4476,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2599,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2599,
+                -14
+              ],
+              [
+                3499,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2599,
+                0
+              ],
+              [
+                4199,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit29",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 44,
+      "frame": {
+        "start": 0.263,
+        "top": 0.8069,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3738,
+            "top": 0.8501,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.8731,
+            "top": 0.92,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2636,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2636,
+                -14
+              ],
+              [
+                3536,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2636,
+                0
+              ],
+              [
+                4236,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit30",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 97,
+      "frame": {
+        "start": 0.8034,
+        "top": 0.875,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.039,
+            "top": 0.2917,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9503,
+            "top": 0.4973,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2673,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2673,
+                -14
+              ],
+              [
+                3573,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2673,
+                0
+              ],
+              [
+                4273,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit31",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 150,
+      "frame": {
+        "start": 0.2442,
+        "top": 0.8975,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.5155,
+            "top": 0.094,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.8098,
+            "top": 0.7905,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2710,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2710,
+                -14
+              ],
+              [
+                3610,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2710,
+                0
+              ],
+              [
+                4310,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit32",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 23,
+      "frame": {
+        "start": 0.8277,
+        "top": 0.9021,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2676,
+            "top": 0.9147,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1124,
+            "top": 0.3456,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2747,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2747,
+                -14
+              ],
+              [
+                3647,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2747,
+                0
+              ],
+              [
+                4347,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit33",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 76,
+      "frame": {
+        "start": 0.9564,
+        "top": 0.5472,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.1465,
+            "top": 0.884,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.8622,
+            "top": 0.8281,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2784,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2784,
+                -14
+              ],
+              [
+                3684,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2784,
+                0
+              ],
+              [
+                4384,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit34",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 129,
+      "frame": {
+        "start": 0.3791,
+        "top": 0.2105,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.2997,
+            "top": 0.0636,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.183,
+            "top": 0.63,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2221,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2221,
+                -14
+              ],
+              [
+                3121,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2221,
+                0
+              ],
+              [
+                3821,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit35",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 2,
+      "frame": {
+        "start": 0.4181,
+        "top": 0.1335,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.8791,
+            "top": 0.0316,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.147,
+            "top": 0.2962,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2258,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2258,
+                -14
+              ],
+              [
+                3158,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2258,
+                0
+              ],
+              [
+                3858,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit36",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 55,
+      "frame": {
+        "start": 0.3768,
+        "top": 0.242,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.5332,
+            "top": 0.0718,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9599,
+            "top": 0.3695,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2295,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2295,
+                -14
+              ],
+              [
+                3195,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2295,
+                0
+              ],
+              [
+                3895,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit37",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 108,
+      "frame": {
+        "start": 0.2881,
+        "top": 0.0408,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.9211,
+            "top": 0.6943,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1099,
+            "top": 0.7215,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2332,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2332,
+                -14
+              ],
+              [
+                3232,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2332,
+                0
+              ],
+              [
+                3932,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit38",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 161,
+      "frame": {
+        "start": 0.7961,
+        "top": 0.7951,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.065,
+            "top": 0.692,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.8331,
+            "top": 0.7551,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2369,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2369,
+                -14
+              ],
+              [
+                3269,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2369,
+                0
+              ],
+              [
+                3969,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit39",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 34,
+      "frame": {
+        "start": 0.6641,
+        "top": 0.9091,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.0593,
+            "top": 0.9058,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.8378,
+            "top": 0.5497,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2406,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2406,
+                -14
+              ],
+              [
+                3306,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2406,
+                0
+              ],
+              [
+                4006,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit40",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 87,
+      "frame": {
+        "start": 0.3144,
+        "top": 0.8085,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.9579,
+            "top": 0.9053,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9142,
+            "top": 0.272,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2443,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2443,
+                -14
+              ],
+              [
+                3343,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2443,
+                0
+              ],
+              [
+                4043,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit41",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 140,
+      "frame": {
+        "start": 0.791,
+        "top": 0.8037,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.903,
+            "top": 0.6424,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.938,
+            "top": 0.8983,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2480,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2480,
+                -14
+              ],
+              [
+                3380,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2480,
+                0
+              ],
+              [
+                4080,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit42",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.third",
+      "rotation": 13,
+      "frame": {
+        "start": 0.859,
+        "top": 0.8384,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.9358,
+            "top": 0.0515,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.847,
+            "top": 0.6158,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2517,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2517,
+                -14
+              ],
+              [
+                3417,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2517,
+                0
+              ],
+              [
+                4117,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit43",
+      "type": "shape",
+      "shape": "ellipse",
+      "fill": "$color.primary",
+      "rotation": 66,
+      "frame": {
+        "start": 0.6469,
+        "top": 0.9248,
+        "w": 0.028,
+        "h": 0.0158
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.6905,
+            "top": 0.1088,
+            "w": 0.028,
+            "h": 0.028
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.9673,
+            "top": 0.5172,
+            "w": 0.0147,
+            "h": 0.028
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2554,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2554,
+                -14
+              ],
+              [
+                3454,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2554,
+                0
+              ],
+              [
+                4154,
+                -90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bit44",
+      "type": "shape",
+      "shape": "rect",
+      "fill": "$color.second",
+      "rotation": 119,
+      "frame": {
+        "start": 0.6391,
+        "top": 0.2155,
+        "w": 0.046,
+        "h": 0.0113
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.9335,
+            "top": 0.6936,
+            "w": 0.046,
+            "h": 0.02
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.1327,
+            "top": 0.4403,
+            "w": 0.0241,
+            "h": 0.02
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 2591,
+          "dur": 350
+        },
+        {
+          "keyframes": {
+            "prop": "y",
+            "values": [
+              [
+                0,
+                -14
+              ],
+              [
+                2591,
+                -14
+              ],
+              [
+                3491,
+                0
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        },
+        {
+          "keyframes": {
+            "prop": "rotation",
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                2591,
+                0
+              ],
+              [
+                4191,
+                90
+              ]
+            ],
+            "ease": "outCubic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kicker",
+      "type": "text",
+      "content": "{{kicker}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 6,
+      "weight": 800,
+      "color": "$color.ink",
+      "minSize": 3.2,
+      "formats": {
+        "square": {
+          "size": 5.4,
+          "frame": {
+            "start": 0.12,
+            "top": 0.14,
+            "w": 0.76,
+            "h": 0.07
+          }
+        },
+        "og": {
+          "size": 6,
+          "frame": {
+            "start": 0.22,
+            "top": 0.1,
+            "w": 0.56,
+            "h": 0.1
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 0,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.3,
+        "w": 0.84,
+        "h": 0.05
+      }
+    },
+    {
+      "id": "count",
+      "type": "text",
+      "content": "{{count}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 26,
+      "weight": 900,
+      "color": "$color.primary",
+      "minSize": 10,
+      "formats": {
+        "square": {
+          "size": 22,
+          "minSize": 9,
+          "frame": {
+            "start": 0.1,
+            "top": 0.22,
+            "w": 0.8,
+            "h": 0.23
+          }
+        },
+        "og": {
+          "size": 22,
+          "minSize": 9,
+          "frame": {
+            "start": 0.21,
+            "top": 0.2,
+            "w": 0.58,
+            "h": 0.3
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 500,
+          "dur": 200
+        },
+        {
+          "preset": "counter",
+          "at": 500,
+          "dur": 1800,
+          "ease": "outCubic"
+        },
+        {
+          "preset": "zoomPunch",
+          "at": 2300,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.06,
+        "top": 0.36,
+        "w": 0.88,
+        "h": 0.14
+      }
+    },
+    {
+      "id": "unit",
+      "type": "text",
+      "content": "{{unit}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 8,
+      "weight": 900,
+      "color": "$color.ink",
+      "minSize": 4,
+      "formats": {
+        "square": {
+          "size": 7,
+          "frame": {
+            "start": 0.12,
+            "top": 0.45,
+            "w": 0.76,
+            "h": 0.09
+          }
+        },
+        "og": {
+          "size": 7,
+          "frame": {
+            "start": 0.22,
+            "top": 0.5,
+            "w": 0.56,
+            "h": 0.12
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 2100,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.5,
+        "w": 0.84,
+        "h": 0.06
+      }
+    },
+    {
+      "id": "message",
+      "type": "text",
+      "content": "{{message}}",
+      "fit": "shrink",
+      "maxLines": 3,
+      "align": "center",
+      "font": "body",
+      "size": 5.4,
+      "weight": 600,
+      "color": "$color.ink",
+      "minSize": 3,
+      "formats": {
+        "square": {
+          "size": 4.6,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.12,
+            "top": 0.57,
+            "w": 0.76,
+            "h": 0.13
+          }
+        },
+        "og": {
+          "size": 5,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.22,
+            "top": 0.64,
+            "w": 0.56,
+            "h": 0.15
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "wordByWord",
+          "at": 2800,
+          "dur": 900
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.6,
+        "w": 0.8,
+        "h": 0.1
+      }
+    },
+    {
+      "id": "sign",
+      "type": "text",
+      "content": "{{sign}}",
+      "fit": "shrink",
+      "maxLines": 1,
+      "align": "center",
+      "font": "heading",
+      "size": 4.4,
+      "weight": 800,
+      "color": "$color.second",
+      "minSize": 2.6,
+      "visibleIf": "sign",
+      "formats": {
+        "square": {
+          "size": 4,
+          "frame": {
+            "start": 0.12,
+            "top": 0.72,
+            "w": 0.76,
+            "h": 0.06
+          }
+        },
+        "og": {
+          "size": 4.4,
+          "frame": {
+            "start": 0.22,
+            "top": 0.8,
+            "w": 0.56,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 3800,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.1,
+        "top": 0.72,
+        "w": 0.8,
+        "h": 0.04
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.37,
+            "top": 0.93,
+            "w": 0.26,
+            "h": 0.04
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 2600,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}

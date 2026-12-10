@@ -1,0 +1,618 @@
+{
+  "schema": "qikit.template/1",
+  "id": "did-you-know",
+  "version": "1.0.0",
+  "minEngine": "1.0",
+  "meta": {
+    "name": {
+      "he": "האם ידעת?",
+      "en": "Did you know?",
+      "ar": "هل تعلم؟"
+    },
+    "category": "content",
+    "pack": "launch",
+    "tier": "free",
+    "usage": "organic",
+    "tags": [
+      "did-you-know",
+      "tip",
+      "professional",
+      "advice",
+      "highlight"
+    ]
+  },
+  "canvas": {
+    "formats": [
+      {
+        "id": "story",
+        "w": 1080,
+        "h": 1920,
+        "safe": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "id": "square",
+        "w": 1080,
+        "h": 1080,
+        "safe": [
+          0.06,
+          0.06
+        ]
+      },
+      {
+        "id": "og",
+        "w": 1200,
+        "h": 630,
+        "safe": [
+          0.05,
+          0.08
+        ]
+      }
+    ],
+    "default": "story",
+    "background": {
+      "fill": {
+        "gradient": "radial",
+        "stops": [
+          [
+            0,
+            "#2E3D43"
+          ],
+          [
+            1,
+            "$color.bg"
+          ]
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "duration": 7000,
+    "fps": 30,
+    "poster": 6500
+  },
+  "brand": {
+    "color": {
+      "primary": "#F5C842",
+      "bg": "#192226",
+      "text": "#F4F1EA",
+      "paper": "#FBF9F3",
+      "ink": "#1C2326",
+      "margin": "#E07A6B",
+      "muted": "#8C9A9E"
+    },
+    "font": {
+      "heading": [
+        "assets.font_heading",
+        "assets.font_heading_ar"
+      ],
+      "body": [
+        "assets.font_body",
+        "assets.font_body_ar"
+      ]
+    },
+    "locked": [
+      "color.text",
+      "color.paper",
+      "color.ink",
+      "color.margin",
+      "color.muted"
+    ]
+  },
+  "fields": {
+    "heading": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 20,
+      "default": {
+        "he": "הידעת?",
+        "en": "Did you know?",
+        "ar": "هل تعلم؟"
+      },
+      "label": {
+        "he": "כותרת",
+        "en": "Heading",
+        "ar": "العنوان"
+      }
+    },
+    "question": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 80,
+      "default": {
+        "he": "מה הדבר הראשון שכדאי לקרוא בחוזה לפני שחותמים?",
+        "en": "What should you read first in a contract before you sign?",
+        "ar": "ما أول ما يجب قراءته في العقد قبل التوقيع؟"
+      },
+      "label": {
+        "he": "השאלה",
+        "en": "Question",
+        "ar": "السؤال"
+      }
+    },
+    "tip": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 24,
+      "default": {
+        "he": "טיפ מקצועי",
+        "en": "Pro tip",
+        "ar": "نصيحة مهنية"
+      },
+      "label": {
+        "he": "תווית",
+        "en": "Label",
+        "ar": "التسمية"
+      }
+    },
+    "answer": {
+      "type": "text",
+      "source": "manual",
+      "maxChars": 140,
+      "default": {
+        "he": "את *סעיף היציאה.* שם מסתתרות רוב ההפתעות, ושם הכי קל לתקן לפני החתימה.",
+        "en": "The *exit clause.* That is where most surprises hide, and where they are easiest to fix before you sign.",
+        "ar": "*بند الإنهاء.* هناك تختبئ معظم المفاجآت، وهناك يسهل تعديلها قبل التوقيع."
+      },
+      "label": {
+        "he": "התשובה (*מילים* = מרקר)",
+        "en": "Answer (*words* = highlighter)",
+        "ar": "الإجابة (*كلمات* = تمييز)"
+      }
+    },
+    "site": {
+      "type": "text",
+      "source": "site.name",
+      "maxChars": 30,
+      "default": {
+        "he": "שם המשרד",
+        "en": "Your firm",
+        "ar": "اسم المكتب"
+      },
+      "label": {
+        "he": "חתימה",
+        "en": "Signature",
+        "ar": "التوقيع"
+      }
+    }
+  },
+  "assets": {
+    "font_heading": {
+      "type": "font",
+      "file": "heading-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_heading_ar": {
+      "type": "font",
+      "file": "heading-ar-900.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    },
+    "font_body": {
+      "type": "font",
+      "file": "body-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "hebrew",
+        "latin"
+      ]
+    },
+    "font_body_ar": {
+      "type": "font",
+      "file": "body-ar-400.woff2",
+      "license": "OFL-1.1",
+      "source": "free",
+      "scripts": [
+        "arabic"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "heading",
+      "type": "text",
+      "content": "{{heading}}",
+      "font": "heading",
+      "size": 11,
+      "weight": 900,
+      "color": "$color.primary",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 5,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 9,
+          "frame": {
+            "start": 0.08,
+            "top": 0.06,
+            "w": 0.84,
+            "h": 0.1
+          }
+        },
+        "og": {
+          "size": 11,
+          "minSize": 5,
+          "frame": {
+            "start": 0.05,
+            "top": 0.12,
+            "w": 0.42,
+            "h": 0.14
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "popIn",
+          "at": 200,
+          "dur": 450,
+          "ease": "outBack"
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.14,
+        "w": 0.84,
+        "h": 0.07
+      }
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "content": "{{question}}",
+      "font": "heading",
+      "size": 7,
+      "weight": 900,
+      "color": "$color.text",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 3.6,
+      "maxLines": 3,
+      "lineHeight": 1.15,
+      "formats": {
+        "square": {
+          "size": 5.6,
+          "minSize": 3.2,
+          "maxLines": 2,
+          "frame": {
+            "start": 0.08,
+            "top": 0.17,
+            "w": 0.84,
+            "h": 0.13
+          }
+        },
+        "og": {
+          "size": 7.4,
+          "minSize": 3.6,
+          "maxLines": 4,
+          "frame": {
+            "start": 0.05,
+            "top": 0.3,
+            "w": 0.42,
+            "h": 0.44
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 700,
+          "dur": 450
+        },
+        {
+          "preset": "slideIn",
+          "from": "start",
+          "at": 700,
+          "dur": 500,
+          "ease": "outCubic"
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.225,
+        "w": 0.84,
+        "h": 0.13
+      }
+    },
+    {
+      "id": "paper",
+      "type": "group",
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 1400,
+          "dur": 350
+        },
+        {
+          "preset": "slideIn",
+          "from": "bottom",
+          "at": 1400,
+          "dur": 600,
+          "ease": "outCubic"
+        }
+      ],
+      "children": [
+        {
+          "id": "paper_bg",
+          "type": "shape",
+          "shape": "rect",
+          "radius": 1.2,
+          "fill": "$color.paper",
+          "shadow": {
+            "color": "#00000059",
+            "x": 0,
+            "y": 1.5,
+            "blur": 4
+          },
+          "frame": {
+            "start": 0,
+            "top": 0,
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "id": "margin",
+          "type": "shape",
+          "shape": "rect",
+          "fill": "$color.margin",
+          "frame": {
+            "start": 0.085,
+            "top": 0,
+            "w": 0.005,
+            "h": 1
+          },
+          "formats": {
+            "og": {
+              "frame": {
+                "start": 0.085,
+                "top": 0,
+                "w": 0.007,
+                "h": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "tip",
+          "type": "group",
+          "frame": {
+            "start": 0.14,
+            "top": 0.09,
+            "w": 0.46,
+            "h": 0.115
+          },
+          "formats": {
+            "og": {
+              "frame": {
+                "start": 0.14,
+                "top": 0.08,
+                "w": 0.6,
+                "h": 0.13
+              }
+            }
+          },
+          "animations": [
+            {
+              "preset": "popIn",
+              "at": 1900,
+              "dur": 350,
+              "ease": "outBack"
+            }
+          ],
+          "children": [
+            {
+              "id": "tip_bg",
+              "type": "shape",
+              "shape": "rect",
+              "radius": 50,
+              "fill": "$color.ink"
+            },
+            {
+              "id": "tip_text",
+              "type": "text",
+              "content": "{{tip}}",
+              "font": "body",
+              "size": 4.4,
+              "weight": 700,
+              "color": "$color.paper",
+              "align": "center",
+              "fit": "shrink",
+              "minSize": 2,
+              "maxLines": 1,
+              "frame": {
+                "start": 0.08,
+                "top": 0.14,
+                "w": 0.84,
+                "h": 0.72
+              },
+              "formats": {
+                "square": {
+                  "size": 3.8
+                },
+                "og": {
+                  "size": 4.2,
+                  "minSize": 2.2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "type": "text",
+          "content": "{{answer}}",
+          "font": "heading",
+          "size": 7.6,
+          "weight": 900,
+          "color": "$color.ink",
+          "align": "start",
+          "fit": "shrink",
+          "minSize": 3.4,
+          "maxLines": 6,
+          "lineHeight": 1.2,
+          "frame": {
+            "start": 0.14,
+            "top": 0.27,
+            "w": 0.78,
+            "h": 0.64
+          },
+          "highlight": {
+            "fill": "$color.primary",
+            "color": "$color.ink"
+          },
+          "formats": {
+            "square": {
+              "size": 6,
+              "maxLines": 5
+            },
+            "og": {
+              "size": 6.6,
+              "minSize": 3.4,
+              "maxLines": 6
+            }
+          },
+          "animations": [
+            {
+              "preset": "wordByWord",
+              "at": 2200,
+              "dur": 1600
+            },
+            {
+              "preset": "highlightSweep",
+              "at": 3950,
+              "dur": 700
+            }
+          ]
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.39,
+        "w": 0.84,
+        "h": 0.42
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.08,
+            "top": 0.33,
+            "w": 0.84,
+            "h": 0.53
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.52,
+            "top": 0.1,
+            "w": 0.43,
+            "h": 0.76
+          }
+        }
+      }
+    },
+    {
+      "id": "site",
+      "type": "text",
+      "content": "{{site}}",
+      "font": "body",
+      "size": 4.2,
+      "weight": 700,
+      "color": "$color.text",
+      "align": "start",
+      "fit": "shrink",
+      "minSize": 2.4,
+      "maxLines": 1,
+      "formats": {
+        "square": {
+          "size": 3.6,
+          "frame": {
+            "start": 0.08,
+            "top": 0.89,
+            "w": 0.6,
+            "h": 0.045
+          }
+        },
+        "og": {
+          "size": 4.6,
+          "minSize": 2.6,
+          "frame": {
+            "start": 0.05,
+            "top": 0.78,
+            "w": 0.42,
+            "h": 0.07
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 4650,
+          "dur": 500
+        }
+      ],
+      "frame": {
+        "start": 0.08,
+        "top": 0.835,
+        "w": 0.84,
+        "h": 0.03
+      }
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "role": "badge",
+      "font": "body",
+      "size": 1.8,
+      "color": "$color.muted",
+      "align": "center",
+      "content": {
+        "he": "נוצר עם QIK-IT",
+        "en": "Made with QIK-IT",
+        "ar": "صُنع باستخدام QIK-IT"
+      },
+      "frame": {
+        "start": 0.3,
+        "top": 0.92,
+        "w": 0.4,
+        "h": 0.02
+      },
+      "formats": {
+        "square": {
+          "frame": {
+            "start": 0.3,
+            "top": 0.955,
+            "w": 0.4,
+            "h": 0.03
+          }
+        },
+        "og": {
+          "frame": {
+            "start": 0.05,
+            "top": 0.9,
+            "w": 0.3,
+            "h": 0.05
+          }
+        }
+      },
+      "animations": [
+        {
+          "preset": "fadeIn",
+          "at": 4650,
+          "dur": 500
+        }
+      ]
+    }
+  ]
+}
