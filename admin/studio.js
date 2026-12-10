@@ -64,7 +64,8 @@ function sourcedValue(f) {
   if (v === undefined || v === null || v === false) return '';
   return !filled(v) && f.optional ? null : v;
 }
-const tplUrl = (id, file) => `${config.base}templates/${id}/${file}`;
+// A template's folder: its own URL when another plugin registered it (config.tplBase), else templates/<id>/.
+const tplUrl = (id, file) => `${config.tplBase?.[id] || `${config.base}templates/${id}/`}${file}`;
 
 // Preview build: the generic font files (heading-900.woff2, body-ar-400.woff2...) are stood in by the
 // plugin's own OFL fonts (Heebo for hebrew+latin, Noto Sans Arabic for arabic); any other font file

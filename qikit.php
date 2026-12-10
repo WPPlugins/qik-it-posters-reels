@@ -3,7 +3,7 @@
  * Plugin Name:       QIK-IT Posters & Reels
  * Plugin URI:        https://wp.qik-it.com/
  * Description:       Turn a post into a designed poster (PNG) or a short video reel (MP4), right in your browser, and save it to the media library.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            QIK-IT
@@ -15,8 +15,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const QIKIT_VERSION   = '1.0.3';
-const QIKIT_TEMPLATES = array( 'road-sign-warning', 'group-chat', 'push-notification', 'search-suggest', 'sticky-note', 'price-tag', 'receipt', 'headline', 'boarding-pass', 'terminal', 'sale-price', 'us-vs-them', 'top-five', 'big-number', 'coupon', 'chalkboard-menu', 'quiz', 'just-me', 'blog-post', 'back-in-stock', 'myth-fact', 'breaking-news', 'steps', 'percent-ring', 'event', 'loading-bar', 'real-estate', 'free-shipping', 'hidden-message', 'real-cost', 'dictionary', 'slot-machine', 'fortune-cookie', 'goal-thermometer', 'gauge', 'seasonal-sale', 'bar-chart', 'dish-of-the-day', 'recipe', 'faq', 'followers-thanks', 'business-birthday', 'quote', 'not-found', 'post-in-30s', 'sale-countdown', 'month-recap', 'weekly-podium', 'timeline', 'do-dont', 'how-long', 'one-in-ten', 'workout', 'donation-impact', 'handwritten-note', 'scratch-card', 'pick-a-door', 'save-this', 'vicious-circle', 'out-of-office', 'customer-note', 'year-in-numbers', 'new-year-resolutions', 'open-question', 'common-mistakes', 'notice-board', 'weather-forecast', 'unpopular-opinion', 'should-you-flowchart', 'shipping-label', 'post-carousel', 'meet-the-team', 'scoreboard', 'holiday-greeting', 'card-stack', 'customer-types', 'care-label', 'fill-the-blank', 'did-you-know', 'lesson-in-a-minute', 'sudden-zoom', 'route-map', 'countdown-321', 'rotating-word', 'postcard', 'love-label', 'book-page', 'kinetic-words', 'bingo', 'before-after' );
+const QIKIT_VERSION   = '1.0.4';
+const QIKIT_TEMPLATES = array( 'road-sign-warning', 'group-chat', 'push-notification', 'sticky-note', 'price-tag', 'headline', 'sale-price', 'top-five', 'big-number', 'coupon', 'quiz', 'blog-post', 'back-in-stock', 'myth-fact', 'breaking-news', 'steps', 'percent-ring', 'event', 'free-shipping', 'bar-chart', 'recipe', 'faq', 'followers-thanks', 'quote', 'timeline', 'do-dont', 'save-this', 'open-question', 'meet-the-team', 'holiday-greeting' );
 const QIKIT_OG_META   = '_qikit_og_image';
 const QIKIT_OPTION    = 'qikit_settings';
 // Per user: how many Studio files they saved, and whether the review request was answered.
@@ -58,13 +58,47 @@ function qikit_pick_lang( $value, $lang ) {
 	return (string) reset( $value );
 }
 
+/**
+ * Template id => array( 'dir' => folder path with a trailing slash, 'url' => folder URL with a trailing slash ).
+ * The templates shipped in templates/, plus any that another plugin registers with the
+ * 'qikit_template_sources' filter (a template folder holds template.json and its own assets).
+ * Ids already shipped here are never replaced. The site data the Studio passes to templates (post
+ * headings, last month's counts, best sellers) stays in this plugin on purpose: it is the Studio's
+ * data layer for templates from any source, nothing in it is locked or licensed.
+ */
+function qikit_template_sources() {
+	$sources = array();
+	foreach ( QIKIT_TEMPLATES as $id ) {
+		$sources[ $id ] = array(
+			'dir' => plugin_dir_path( __FILE__ ) . 'templates/' . $id . '/',
+			'url' => plugins_url( 'templates/' . $id . '/', __FILE__ ),
+		);
+	}
+	$extra = apply_filters( 'qikit_template_sources', array() );
+	if ( is_array( $extra ) ) {
+		foreach ( $extra as $id => $src ) {
+			if ( isset( $sources[ $id ] ) || ! preg_match( '/^[a-z0-9-]+$/', (string) $id ) || ! isset( $src['dir'], $src['url'] ) ) {
+				continue;
+			}
+			$sources[ $id ] = array(
+				'dir' => trailingslashit( (string) $src['dir'] ),
+				'url' => trailingslashit( (string) $src['url'] ),
+			);
+		}
+	}
+	return $sources;
+}
+
 /** Template id => display name, from each template's meta.name. */
-function qikit_template_names() {
+function qikit_template_names( $sources ) {
 	$lang  = qikit_site_lang();
 	$names = array();
-	foreach ( QIKIT_TEMPLATES as $id ) {
-		$file = plugin_dir_path( __FILE__ ) . 'templates/' . $id . '/template.json';
+	foreach ( $sources as $id => $src ) {
+		$file = $src['dir'] . 'template.json';
 		$json = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+		if ( null === $json ) {
+			continue;
+		}
 		$names[ $id ] = isset( $json['meta']['name'] ) ? qikit_pick_lang( $json['meta']['name'], $lang ) : $id;
 	}
 	return $names;
@@ -250,9 +284,17 @@ function qikit_render_studio() {
 	}
 	$settings = qikit_settings();
 	$post     = qikit_studio_post();
+	$sources  = qikit_template_sources();
 	$config   = array(
 		'base'      => plugins_url( '/', __FILE__ ),
-		'templates' => qikit_template_names(),
+		'templates' => qikit_template_names( $sources ),
+		// Folder URL per template: templates registered by another plugin load from that plugin.
+		'tplBase'   => array_map(
+			function ( $src ) {
+				return esc_url_raw( $src['url'] );
+			},
+			$sources
+		),
 		'lang'      => qikit_site_lang(),
 		'media'     => esc_url_raw( rest_url( 'wp/v2/media' ) ),
 		'og'        => esc_url_raw( rest_url( 'qikit/v1/og' ) ),
